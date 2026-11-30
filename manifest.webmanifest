@@ -1,0 +1,20 @@
+{
+  "name": "Haven Server Manager",
+  "short_name": "Haven",
+  "description": "Manage websites, bots, and game servers with live push notifications.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#10151d",
+  "theme_color": "#10151d",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+
+

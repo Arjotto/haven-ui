@@ -1,0 +1,98 @@
+window.HavenGameUI = (() => {
+  let profiles = [];
+  const steamTypes = ['valheim','ark','palworld','rust','steamcmd'];
+  const mcTypes = ['minecraft','paper','purpur','fabric','velocity'];
+  function steamFields(config = {}, prefix = 'game') {
+    return `<div><label for="${prefix}-branch">Steam branch (optional)</label><input id="${prefix}-branch" name="steamBranch" value="${esc(config.branch || '')}" placeholder="Default public release" maxlength="100"></div><div><label for="${prefix}-username">Steam login name (optional)</label><input id="${prefix}-username" name="steamUsername" value="${esc(config.username || '')}" autocomplete="off" maxlength="64" placeholder="Anonymous download"></div><p class="fine-print full">Account-only downloads need an existing SteamCMD login on this PC under the same Windows account. Complete Steam Guard in SteamCMD first. Haven does not store your Steam password.</p>`;
+  }
+  async function open() {
+    profiles = await api('/game-profiles');
+    showModal(modalHead('NEW GAME SERVER','Create a game server') + `<form id="game-form"><div class="modal-bento-section"><div class="plan-section-title"><h3>Server setup</h3><span class="subtle-pill">Dedicated server</span></div><div class="form-grid">
+      <div><label for="game-type">Game</label><select name="type" id="game-type">${profiles.map(p => `<option value="${esc(p.id)}">${esc(p.name)}${p.appId ? ' · SteamCMD' : p.id === 'minecraft' ? ' · latest official release' : ''}</option>`).join('')}</select></div>
+      <div><label for="game-name">Server name</label><input name="name" id="game-name" required placeholder="My survival world" maxlength="80"></div>
+      <div><label for="game-port">Primary port</label><input name="port" id="game-port" type="number" min="1024" max="65533" value="25565" required></div>
+      <div id="minecraft-memory"><label for="game-memory">Minecraft memory limit (GB)</label><input name="memory" id="game-memory" type="number" min="1" max="128" value="4" required></div>
+      <div id="valheim-password" hidden><label for="game-password">Valheim password</label><input name="password" id="game-password" type="password" minlength="5" maxlength="64" placeholder="At least 5 letters or digits"><small>Stored locally with the launch arguments.</small></div>
+      <div class="full" id="minecraft-version"><label for="game-version" id="game-version-label">Minecraft version (blank = latest release)</label><input id="game-version" name="version" placeholder="e.g. 1.21.4"></div>
+      <div class="full checkbox-row" id="minecraft-eula"><label><input name="acceptEula" type="checkbox"> I accept the <a href="https://www.minecraft.net/eula" target="_blank" rel="noopener noreferrer">Minecraft EULA</a>.</label></div>
+      <fieldset class="full" id="steam-custom" hidden disabled><div class="form-grid">
+        <div><label for="steam-app-id">Dedicated-server App ID</label><input id="steam-app-id" name="appId" inputmode="numeric" pattern="[1-9][0-9]{0,9}" required placeholder="Steam server tool App ID"></div>
+        <div><label for="steam-protocol">Transport protocol</label><select id="steam-protocol" name="protocol"><option value="udp">UDP</option><option value="tcp">TCP</option></select></div>
+        <div class="full"><label for="steam-executable">Server executable (relative to install folder)</label><input id="steam-executable" name="executable" required placeholder="bin/server.exe"><small>Use the Windows server executable or a script that stays in the foreground.</small></div>
+        <div class="full"><label for="steam-arguments">Launch arguments (JSON array)</label><textarea id="steam-arguments" name="args" rows="2" spellcheck="false">[]</textarea><small>Use {port}, {name} and {directory} where needed. Review the game’s own port and save configuration.</small></div>
+        <div class="full"><label for="steam-stop">Shutdown console command (optional)</label><input id="steam-stop" name="stopInput" maxlength="200" placeholder="For example: quit"><small>Haven sends Ctrl+C when no command is supplied. Verify that it saves the world before scheduling updates.</small></div>
+      </div></fieldset>
+      <details class="full" id="steam-options" hidden><summary>Steam download options</summary><div class="form-grid">${steamFields()}</div><p class="fine-print">Use the SteamCMD copy in Haven’s data/tools/steamcmd folder for the initial login. A Steam account must own any required licenses. Private branches that require passwords must be prepared outside Haven.</p></details>
+      </div></div><div class="notice" id="game-hint"></div><p class="fine-print">Installed in the Haven data directory. Start the server manually after installation and review its world backup paths.</p>
+      <div class="modal-actions"><button class="button" type="button" data-action="import-game">${icon('folder')}Import existing folder</button><div class="inline"><button class="button" type="button" data-action="close">Cancel</button><button class="button primary" type="submit">Download & create ${icon('arrow')}</button></div></div></form>`,true);
+    select();
+  }
+  function select() {
+    const type = $('#game-type').value, minecraft = mcTypes.includes(type), velocity = type === 'velocity', custom = type === 'steamcmd';
+    const profile = profiles.find(p => p.id === type);
+    if (profile) $('#game-port').value = profile.port;
+    for (const id of ['minecraft-memory','minecraft-version']) {
+      const section = $('#' + id); section.hidden = !minecraft;
+      section.querySelectorAll('input').forEach(input => input.disabled = !minecraft);
+    }
+    const eula = $('#minecraft-eula');
+    eula.hidden = !minecraft || velocity;
+    eula.querySelectorAll('input').forEach(input => input.disabled = !minecraft || velocity);
+    const verLabel = $('#game-version-label');
+    if (verLabel) verLabel.textContent = velocity ? 'Velocity version (blank = latest stable)' : 'Minecraft version (blank = latest release)';
+    $('#game-version').placeholder = velocity ? 'e.g. 3.4.0-SNAPSHOT' : 'e.g. 1.21.4';
+    $('#valheim-password').hidden = type !== 'valheim';
+    $('#game-password').disabled = type !== 'valheim';
+    $('#game-password').required = type === 'valheim';
+    $('#steam-custom').hidden = !custom; $('#steam-custom').disabled = !custom;
+    $('#steam-options').hidden = minecraft;
+    $('#steam-options').querySelectorAll('input').forEach(input => input.disabled = minecraft);
+    if (profile) $('#game-hint').textContent = profile.hint;
+  }
+  function collect(form, data) {
+    const custom = data.type === 'steamcmd';
+    return {...data,...(custom ? {args:JSON.parse(data.args || '[]')} : {}),branch:data.steamBranch || '',username:data.steamUsername || '',acceptEula:data.acceptEula === 'on'};
+  }
+  function syncServiceSteamFields(form) {
+    const holder = form?.querySelector('#service-steam-fields');
+    if (!holder) return;
+    const type = form.querySelector('#service-type')?.value || '';
+    const isSteam = steamTypes.includes(type);
+    holder.hidden = !isSteam;
+    const appInput = holder.querySelector('#service-steam-app');
+    if (appInput && isSteam && !appInput.value) {
+      appInput.value = ({valheim:'896660',ark:'376030',palworld:'2394010',rust:'258550'})[type] || '';
+    }
+    holder.querySelectorAll('input').forEach(input => {
+      input.disabled = !isSteam;
+      if (input.id === 'service-steam-app') input.required = isSteam;
+    });
+  }
+  function mountService(form, service) {
+    (form.querySelector('#service-advanced-details') || form.querySelector('details')).insertAdjacentHTML('beforeend',`<div id="service-steam-fields" class="form-grid" ${steamTypes.includes(service.type) ? '' : 'hidden'}><div class="full"><h3>SteamCMD updates</h3></div><div class="full"><label for="service-steam-app">Dedicated-server App ID</label><input id="service-steam-app" name="steamAppId" value="${esc(service.steam?.appId || ({valheim:'896660',ark:'376030',palworld:'2394010',rust:'258550'})[service.type] || '')}" inputmode="numeric" pattern="[1-9][0-9]{0,9}"></div>${steamFields(service.steam,'service-steam')}</div>`);
+    syncServiceSteamFields(form);
+  }
+  function serviceConfig(data) {
+    return steamTypes.includes(data.type) && data.steamAppId ? {steam:{appId:data.steamAppId,branch:data.steamBranch,username:data.steamUsername}} : {};
+  }
+  document.addEventListener('change',event => {
+    if (event.target.id === 'game-type') select();
+    if (event.target.id === 'service-type') syncServiceSteamFields(event.target.closest('#service-form'));
+  });
+  document.addEventListener('click', async event => {
+    const btn = event.target.closest('[data-action="cancel-game-job"]');
+    if (!btn || btn.disabled) return;
+    btn.disabled = true;
+    try {
+      await api(`/games/jobs/${btn.dataset.id}/cancel`, 'POST', {});
+      await refresh();
+      toast('Game installation cancelled.');
+    } catch (err) {
+      toast(err.message, true);
+    } finally {
+      if (btn.isConnected) btn.disabled = false;
+    }
+  });
+  return {open,collect,mountService,serviceConfig};
+})();
+
