@@ -1,40 +1,36 @@
-/* Sileo-inspired toast notifications, custom tooltips (all 6 positional variants), and topbar status island. */
+/* Toast notifications, custom tooltips and the topbar status island. */
 window.HavenSileo = (() => {
   const NAV_HINTS = {
-    overview: ['Overview', 'Live host utilization & all managed projects'],
-    websites: ['Websites', 'Start, stop, deploy & link domains for web apps'],
-    games: ['Game servers', 'Dedicated servers, join addresses & world backups'],
-    operations: ['Updates & backups', 'Automated GitHub releases, snapshots & recovery'],
-    domains: ['Domains & DNS', 'Cloudflare zones, DNS records & Spaceship domains'],
-    network: ['Connections', 'Cloudflare Tunnels, Caddy routes & local ports'],
-    traffic: ['Website traffic', 'Cloudflare requests, visitors & bandwidth'],
-    settings: ['App settings', 'Windows startup, manager updates & credentials'],
+    overview: ['Projects', 'Websites, game servers & bots on this computer'],
+    monitor: ['Monitoring', 'CPU, memory, network & 24-hour uptime'],
+    operations: ['Updates & backups', 'GitHub updates, backups & restores'],
+    domains: ['Public access', 'Domains, DNS, tunnels & website traffic'],
+    settings: ['Settings', 'Windows startup, Stuurhut updates & credentials'],
   };
   const STATE_HINTS = {
-    running: ['Running', 'Process is active and verified by Haven'],
-    stopped: ['Stopped', 'Process is not running · ready to start'],
-    starting: ['Starting', 'Launching process and waiting for readiness'],
-    stopping: ['Stopping', 'Gracefully shutting down owned processes'],
-    external: ['Unmanaged', 'Port is occupied by an unverified process'],
-    unverified: ['Readiness unverified', 'Haven cannot yet match the responding endpoint to this service'],
-    unhealthy: ['Unhealthy', 'Health check endpoint did not respond as expected'],
-    retrying: ['Restart scheduled', 'Haven will automatically restart this project'],
+    running: ['Online', 'Process is active and verified by Stuurhut'],
+    stopped: ['Offline', 'Ready to start'],
+    starting: ['Starting', 'Waiting for the process to be ready'],
+    stopping: ['Stopping', 'Shutting down its processes'],
+    external: ['Unmanaged', 'Port is in use by a process Stuurhut does not manage'],
+    unverified: ['Readiness unverified', 'Stuurhut cannot yet match the responding endpoint to this project'],
+    unhealthy: ['Unhealthy', 'The health check did not respond as expected'],
+    retrying: ['Restart scheduled', 'Stuurhut will restart this project'],
     error: ['Needs attention', 'Check the project logs or configuration'],
   };
   const ACTION_HINTS = {
-    start: 'Launch this project under Haven',
-    stop: 'Gracefully stop all owned processes',
-    restart: 'Stop and relaunch with readiness verification',
+    start: 'Launch this project under Stuurhut',
+    stop: 'Shut down all its processes',
+    restart: 'Stop, start again and wait until it is ready',
     logs: 'Open live console output and log history',
     edit: 'Configure startup command, folder, port & env',
-    'ops-updates': 'Check GitHub commits or trigger an update',
+    'ops-updates': 'Check GitHub for commits or update now',
     'ops-config': 'Configure automatic updates & scheduled backups',
     'take-ownership': 'Adopt or restart the process on this port',
-    'force-stop': 'Cancel the running action and force-stop owned processes',
+    'force-stop': 'Cancel the running action and force-stop its processes',
   };
 
-  /* Exact Sileo layout constants (packages/sileo/src/constants.ts & sileo.tsx) */
-  const TOAST_W = 350, TOAST_H_PILL = 40, TOAST_RX = 16, TOAST_BLUR = 8;
+  /* Layout of the tooltip and island shapes */
   const TIP_W = 380, TIP_H_PILL = 32, TIP_RX = 14, TIP_BLUR = 7;
   const ISLAND_W = 268, ISLAND_H_PILL = 32, ISLAND_RX = 15, ISLAND_BLUR = 7.5;
   const HOVER_DELAY = 450;
@@ -43,7 +39,8 @@ window.HavenSileo = (() => {
   let mounted = false, tipEl = null, tipRefs = null, tipSpring = null, activeTarget = null, activeTargetKey = '';
   let hoverTimer = 0, stageTimer = 0, hideTimer = 0, collapseTimer = 0, openRaf = 0, tipOpen = false;
   let curTipExpand = 'bottom', curTipAlign = 'center', curTipBodyH = 38;
-  let lastPointer = { x: -1, y: -1 };
+  let lastPointer = { x: -1, y: -1 }, lastNavKeyAt = 0;
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)');
   const suppressedNodes = new Set();
   const suppressedSvgTitles = new Map();
   let islandEl = null, islandRefs = null, islandSpring = null, islandExpanded = false, islandTimer = 0;
@@ -115,7 +112,7 @@ window.HavenSileo = (() => {
     return { title: text, body: '', sep: '' };
   }
 
-  /* Exact GooeyDefs filter from packages/sileo/src/sileo.tsx */
+  /* Gooey SVG filters for the tooltip and the island */
   function ensureFilters() {
     if (document.getElementById('sileo-svg-defs')) return;
     const holder = document.createElement('div');
@@ -123,11 +120,6 @@ window.HavenSileo = (() => {
     holder.setAttribute('aria-hidden', 'true');
     holder.innerHTML = `<svg id="sileo-svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
       <defs>
-        <filter id="sileo-goo" filterUnits="userSpaceOnUse" x="-20" y="-20" width="400" height="220" color-interpolation-filters="sRGB">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="${TOAST_BLUR}" result="blur"/>
-          <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -10" result="goo"/>
-          <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
-        </filter>
         <filter id="sileo-goo-tip" filterUnits="userSpaceOnUse" x="-18" y="-18" width="380" height="200" color-interpolation-filters="sRGB">
           <feGaussianBlur in="SourceGraphic" stdDeviation="${TIP_BLUR}" result="blur"/>
           <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -10" result="goo"/>
@@ -143,168 +135,89 @@ window.HavenSileo = (() => {
     document.body.append(holder);
   }
 
-  /* ---------- 1. Sileo Toasts (top-center, expand="bottom") ---------- */
-  function toast(message, error = false) {
-    ensureFilters();
-    const container = $($('#modal')?.open ? '#modal-toasts' : '#toasts');
-    if (!container) return;
-    const rawKey = `${error ? 'err' : 'ok'}:${String(message || '').trim()}`;
-    const existing = [...container.querySelectorAll('.sileo-toast:not(.is-leaving)')].find(node => node.dataset.sileoRaw === rawKey);
-    if (existing && existing._sileoBump) { existing._sileoBump(); return; }
-    const { title, body, sep } = splitMessage(message);
-    const tone = error ? 'error' : /queued|starting|restarting|cloning|checking|recalculated/i.test(title) ? 'info' : 'success';
-    const glyph = error ? 'close' : tone === 'info' ? 'activity' : 'shield';
-    const fallbackHint = error ? 'Check the settings or logs and try again' : 'Saved to your local Haven workspace';
+  /* ---------- 1. Toasts: flat cards, newest at the bottom ----------
+     Tone comes from the error flag and the wording: error (red), warning
+     (amber), info (blue, for work that has started) or success (green).
+     The bar along the bottom shows how long the toast stays; hovering or
+     focusing it pauses the countdown. Repeats bump a "×2" counter. */
+  const TOAST_TIME = { success: 3200, info: 3200, warning: 7000, error: 10000 };
+  const TOAST_GLYPH = { success: 'check', info: 'activity', warning: 'info', error: 'close' };
+  const TOAST_MAX = 4;
 
-    const el = document.createElement('div');
-    el.className = `toast sileo-toast sileo-tone-${tone} ${error ? 'error' : ''}`;
-    el.dataset.sileoRaw = rawKey;
-    el.setAttribute('data-sileo-toast', tone);
-    el.setAttribute('data-expanded', 'false');
-    el.innerHTML = `<svg class="sileo-canvas" width="${TOAST_W}" height="165" viewBox="0 0 ${TOAST_W} 165" aria-hidden="true">
-        <g filter="url(#sileo-goo)">
-          <rect class="sileo-blob sileo-blob-pill" x="85" y="0" width="180" height="${TOAST_H_PILL}" rx="${TOAST_RX}" ry="${TOAST_RX}"/>
-          <rect class="sileo-blob sileo-blob-body" x="0" y="${TOAST_H_PILL}" width="${TOAST_W}" height="0" rx="${TOAST_RX}" ry="${TOAST_RX}"/>
-        </g>
-      </svg>
-      <div class="sileo-content">
-        <div class="sileo-pill" data-sileo-pill>
-          <span class="sileo-badge" data-sileo-badge aria-hidden="true">${icon(glyph)}</span>
-          <span class="sileo-title" data-sileo-header>${esc(title)}</span>
-        </div>
-        <div class="sileo-body" data-sileo-body>${body ? `<span class="sileo-desc" data-sileo-description>${esc(sep)}${esc(body)}</span>` : `<span class="sileo-desc sileo-hint" aria-hidden="true">${esc(fallbackHint)}</span>`}</div>
-      </div>`;
-    container.append(el);
-
-    const pillRect = el.querySelector('.sileo-blob-pill');
-    const bodyRect = el.querySelector('.sileo-blob-body');
-    const pillEl = el.querySelector('.sileo-pill');
-    const bodyEl = el.querySelector('.sileo-body');
-
-    const pillW = Math.min(TOAST_W - 24, Math.max(140, pillEl.scrollWidth + 14));
-    const pillX = (TOAST_W - pillW) / 2;
-    const hasBody = Boolean(body);
-    const expandedContent = Math.max(46, (bodyEl?.scrollHeight || 36) + 4);
-    const openPillH = TOAST_H_PILL + TOAST_BLUR * 3;
-
-    const spring = createSpring({
-      pillX,
-      pillW,
-      pillH: TOAST_H_PILL,
-      bodyH: 0,
-      dragX: 0,
-      dragY: -8,
-      scale: 0.95,
-      pillProgress: 0,
-      bodyProgress: 0,
-    }, 300, 32);
-
-    spring.bind(s => {
-      const pp = clamp(s.pillProgress.val, 0, 1);
-      const bp = clamp(s.bodyProgress.val, 0, 1);
-      pillRect.setAttribute('x', s.pillX.val.toFixed(1));
-      pillRect.setAttribute('y', '0');
-      pillRect.setAttribute('width', Math.max(40, s.pillW.val).toFixed(1));
-      pillRect.setAttribute('height', Math.max(TOAST_H_PILL, s.pillH.val).toFixed(1));
-      bodyRect.setAttribute('x', '0');
-      bodyRect.setAttribute('y', String(TOAST_H_PILL));
-      bodyRect.setAttribute('width', String(TOAST_W));
-      bodyRect.setAttribute('height', Math.max(0, s.bodyH.val).toFixed(1));
-      bodyRect.setAttribute('opacity', bp > 0.01 ? '1' : '0');
-
-      setFrame(el, {
-        transform: `translate3d(${s.dragX.val.toFixed(1)}px, ${s.dragY.val.toFixed(1)}px, 0) scale(${s.scale.val.toFixed(3)})`,
-        opacity: pp,
-      });
-      setFrame(pillEl, {
-        transform: `translate3d(0, ${(bp * 2.5).toFixed(1)}px, 0) scale(${(1 - bp * 0.08).toFixed(3)})`,
-        opacity: pp,
-      });
-      setFrame(bodyEl, {
-        opacity: clamp((bp - 0.18) * 1.25, 0, 1),
-      });
-    });
-
-    function morphBody(open) {
-      el.setAttribute('data-expanded', open ? 'true' : 'false');
-      spring.set({
-        pillH: open ? openPillH : TOAST_H_PILL,
-        bodyH: open ? expandedContent : 0,
-        bodyProgress: open ? 1 : 0,
-      }, { stiffness: 280, damping: 30 });
-    }
-
-    requestAnimationFrame(() => {
-      el.classList.add('is-ready');
-      spring.set({ dragY: 0, scale: 1, pillProgress: 1 }, { stiffness: 320, damping: 34 });
-    });
-
-    let bodyStageTimer = 0;
-    if (hasBody) {
-      bodyStageTimer = setTimeout(() => morphBody(true), 150);
-    }
-
-    let duration = error ? 10000 : 4500, remaining = duration, startedAt = Date.now(), timer = 0, closed = false;
-    function dismiss() {
-      if (closed) return;
-      closed = true;
-      clearTimeout(timer);
-      clearTimeout(bodyStageTimer);
-      morphBody(false);
-      setTimeout(() => {
-        el.classList.add('is-leaving');
-        spring.set({ dragY: -8, scale: 0.95, pillProgress: 0 }, { stiffness: 330, damping: 35 });
-      }, hasBody ? 130 : 10);
-      setTimeout(() => { spring.stop(); el.remove(); }, hasBody ? 310 : 190);
-    }
-    timer = setTimeout(dismiss, remaining);
-    el._sileoBump = () => {
-      if (closed) return;
-      clearTimeout(timer);
-      startedAt = Date.now();
-      remaining = duration;
-      timer = setTimeout(dismiss, remaining);
-    };
-
-    el.addEventListener('pointerenter', () => {
-      clearTimeout(timer);
-      remaining = Math.max(1500, remaining - (Date.now() - startedAt));
-      morphBody(true);
-    });
-    el.addEventListener('pointerleave', () => {
-      startedAt = Date.now();
-      if (!hasBody) morphBody(false);
-      timer = setTimeout(dismiss, remaining);
-    el._sileoBump = () => {
-      if (closed) return;
-      clearTimeout(timer);
-      startedAt = Date.now();
-      remaining = duration;
-      timer = setTimeout(dismiss, remaining);
-    };
-    });
-
-    let dragStart = null;
-    el.addEventListener('pointerdown', e => {
-      if (e.button !== 0) return;
-      dragStart = { x: e.clientX, y: e.clientY };
-      el.setPointerCapture?.(e.pointerId);
-    });
-    el.addEventListener('pointermove', e => {
-      if (!dragStart) return;
-      const dx = e.clientX - dragStart.x, dy = Math.min(20, e.clientY - dragStart.y);
-      spring.set({ dragX: dx * 0.8, dragY: dy * 0.4, scale: 0.98 }, { stiffness: 360, damping: 36 });
-    });
-    el.addEventListener('pointerup', e => {
-      if (!dragStart) return;
-      const dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
-      dragStart = null;
-      if (Math.hypot(dx, dy) < 6 || Math.abs(dx) > 56 || dy < -32) dismiss();
-      else spring.set({ dragX: 0, dragY: 0, scale: 1 }, { stiffness: 310, damping: 34 });
-    });
+  function toastTone(text, error) {
+    if (error) return 'error';
+    if (/not granted|unavailable|could ?n[o']t|failed|denied|blocked|missing|warning|expir/i.test(text)) return 'warning';
+    if (/queued|starting|restarting|stopping|cloning|checking|recalculated|updating|deploying/i.test(text)) return 'info';
+    return 'success';
   }
 
-  /* ---------- 2. Custom Sileo Tooltips (All 6 Positional Variants) ---------- */
+  function toast(message, error = false) {
+    const container = $($('#modal')?.open ? '#modal-toasts' : '#toasts');
+    if (!container) return;
+    const raw = String(message || '').trim();
+    const tone = toastTone(raw, error);
+    const key = `${tone}:${raw}`;
+    const existing = [...container.querySelectorAll('.haven-toast:not(.is-leaving)')].find(node => node.dataset.toastKey === key);
+    if (existing?._bump) { existing._bump(); return; }
+    const { title, body } = splitMessage(raw);
+
+    const el = document.createElement('div');
+    el.className = `haven-toast tone-${tone}`;
+    el.dataset.toastKey = key;
+    el.setAttribute('role', tone === 'error' ? 'alert' : 'status');
+    el.innerHTML = `<span class="haven-toast-icon" aria-hidden="true">${icon(TOAST_GLYPH[tone])}</span>
+      <div class="haven-toast-text"><strong>${esc(title)}</strong>${body ? `<span>${esc(body)}</span>` : ''}</div>
+      <span class="haven-toast-count" hidden></span>
+      <button type="button" class="haven-toast-close" aria-label="Dismiss notification">${icon('close')}</button>
+      <span class="haven-toast-progress is-${tone}" aria-hidden="true"></span>`;
+    container.append(el);
+    // Keep the stack short: the oldest toast makes room.
+    const live = [...container.querySelectorAll('.haven-toast:not(.is-leaving)')];
+    if (live.length > TOAST_MAX) live.slice(0, live.length - TOAST_MAX).forEach(node => node._dismiss?.());
+    requestAnimationFrame(() => el.classList.add('is-in'));
+
+    const progress = el.querySelector('.haven-toast-progress');
+    const duration = TOAST_TIME[tone];
+    let remaining = duration, startedAt = Date.now(), timer = 0, closed = false, paused = false, count = 1;
+    const run = () => { clearTimeout(timer); startedAt = Date.now(); timer = setTimeout(dismiss, remaining); };
+    function dismiss() {
+      if (closed) return;
+      closed = true; clearTimeout(timer);
+      el.classList.add('is-leaving'); el.classList.remove('is-in');
+      setTimeout(() => el.remove(), 220);
+    }
+    function pause() {
+      if (paused || closed) return;
+      paused = true; clearTimeout(timer);
+      remaining = Math.max(1200, remaining - (Date.now() - startedAt));
+      el.classList.add('is-paused');
+    }
+    function resume() {
+      if (!paused || closed || el.matches(':hover') || el.contains(document.activeElement)) return;
+      paused = false; el.classList.remove('is-paused'); run();
+    }
+    el._dismiss = dismiss;
+    el._bump = () => {
+      if (closed) return;
+      count += 1;
+      const badge = el.querySelector('.haven-toast-count');
+      badge.textContent = `×${count}`; badge.hidden = false;
+      remaining = duration;
+      progress.classList.remove(`is-${tone}`); void progress.offsetWidth; progress.classList.add(`is-${tone}`);
+      el.classList.remove('is-bumped'); void el.offsetWidth; el.classList.add('is-bumped');
+      if (!paused) run();
+    };
+    el.addEventListener('pointerenter', pause);
+    el.addEventListener('pointerleave', () => setTimeout(resume, 0));
+    el.addEventListener('focusin', pause);
+    el.addEventListener('focusout', () => setTimeout(resume, 0));
+    el.querySelector('.haven-toast-close').addEventListener('click', dismiss);
+    // A confirmation goes away when tapped.
+    if (tone === 'success' || tone === 'info') el.addEventListener('click', dismiss);
+    run();
+  }
+
+  /* ---------- 2. Tooltips: a pill that expands into a body, above or below the target ---------- */
   function ensureTooltip() {
     if (tipEl) return;
     ensureFilters();
@@ -326,7 +239,6 @@ window.HavenSileo = (() => {
     tipRefs = {
       pill: tipEl.querySelector('.sileo-tip-pill'),
       body: tipEl.querySelector('.sileo-tip-body'),
-      inner: tipEl.querySelector('.sileo-tooltip-inner'),
       pillBox: tipEl.querySelector('.sileo-tooltip-pill'),
       subBox: tipEl.querySelector('.sileo-tooltip-body'),
       title: tipEl.querySelector('.sileo-tooltip-title'),
@@ -412,7 +324,7 @@ window.HavenSileo = (() => {
   }
 
   function resolveTooltipData(el) {
-    if (!el || el.closest('#sileo-tooltip, .sileo-toast, .sileo-island, .haven-dropdown-menu')) return null;
+    if (!el || el.closest('#sileo-tooltip, .haven-toast, .sileo-island, .haven-dropdown-menu')) return null;
     suppressNativeTitles(el);
     if (el.id === 'build-info') {
       const raw = el.getAttribute('data-sileo-title') || el.getAttribute('title') || '';
@@ -425,15 +337,15 @@ window.HavenSileo = (() => {
       return { title, sub, tone: 'lavender' };
     }
     if (el.classList.contains('status')) {
-      if (el.closest('.dash-card')) return null;
+      if (el.closest('.dash-card, .project-row')) return null;
       const key = [...el.classList].find(c => STATE_HINTS[c]);
       if (key) return { title: STATE_HINTS[key][0], sub: STATE_HINTS[key][1], tone: key === 'running' ? 'lime' : key === 'error' || key === 'unhealthy' ? 'coral' : 'cyan' };
     }
     if (el.dataset.projectChart) {
       const metric = el.dataset.projectChart;
       return {
-        title: `${metric.toUpperCase()} history`,
-        sub: metric === 'cpu' ? 'Percentage of total host CPU' : metric === 'memory' ? 'Working set RAM used by project' : 'Live receiving & sending throughput',
+        title: `${metric === 'cpu' ? 'CPU' : metric === 'memory' ? 'Memory' : 'Network'} history`,
+        sub: metric === 'cpu' ? 'Share of total CPU on this computer' : metric === 'memory' ? 'RAM used by this project' : 'Data received & sent per second',
         tone: metric === 'memory' ? 'cyan' : metric === 'network' ? 'lime' : 'lavender',
       };
     }
@@ -473,10 +385,10 @@ window.HavenSileo = (() => {
       return { title: 'Access settings', sub: 'Configure Cloudflare Access & allowed emails', tone: 'lavender' };
     }
     if (el.hasAttribute('data-haven-tunnel')) {
-      return { title: 'Domain & tunnel', sub: 'Publish Haven securely through Cloudflare', tone: 'cyan' };
+      return { title: 'Domain & tunnel', sub: 'Reach Stuurhut remotely through Cloudflare', tone: 'cyan' };
     }
     if (el.hasAttribute('data-haven-updates')) {
-      return { title: 'Update settings', sub: 'Configure Haven automatic updates & branch', tone: 'lime' };
+      return { title: 'Update settings', sub: 'Automatic Stuurhut updates & branch', tone: 'lime' };
     }
     const raw = el.getAttribute('data-tooltip') || el.getAttribute('data-sileo-title') || el.getAttribute('title') || '';
     if (raw) {
@@ -488,10 +400,10 @@ window.HavenSileo = (() => {
       return { title: parts.title, sub: parts.body, tone: el.disabled ? 'amber' : 'lavender' };
     }
     if (el.dataset.openProject && el.classList.contains('card-open')) {
-      return { title: 'Open bento view', sub: 'Live metrics, console, ports & behavior switches', tone: 'lavender' };
+      return { title: 'Open details', sub: 'Live metrics, console & ports', tone: 'lavender' };
     }
     if (el.dataset.projectDomainLink) {
-      return { title: el.textContent.trim() || 'Link domain', sub: 'Connect a Cloudflare hostname & automatic tunnel', tone: 'cyan' };
+      return { title: el.textContent.trim() || 'Link domain', sub: 'Connect a Cloudflare domain & tunnel', tone: 'cyan' };
     }
     return null;
   }
@@ -502,7 +414,7 @@ window.HavenSileo = (() => {
     if (el.dataset.page) return `nav:${el.dataset.page}`;
     const scope = el.closest('[data-service-id]')?.dataset.serviceId
       || el.closest('[data-project-id]')?.dataset.projectId
-      || el.closest('.project-card')?.getAttribute('aria-label')
+      || el.closest('.project-card, .project-row')?.getAttribute('aria-label')
       || el.closest('[data-open-project]')?.dataset.openProject
       || el.closest('.bento')?.getAttribute('aria-label')
       || el.closest('.panel, .card')?.getAttribute('aria-label')
@@ -619,7 +531,6 @@ window.HavenSileo = (() => {
     tipEl.dataset.hasSub = 'false';
     tipRefs.title.textContent = info.title;
     tipRefs.sub.textContent = info.sub || '';
-    tipEl.classList.remove('is-collapsing');
     tipEl.classList.add('is-visible');
 
     const hasSub = Boolean(info.sub);
@@ -631,9 +542,7 @@ window.HavenSileo = (() => {
     const rect = el.getBoundingClientRect();
     const isSidebar = Boolean(el.closest('.sidebar'));
     const vw = window.innerWidth, vh = window.innerHeight;
-    const mainEl = document.querySelector('.main');
-    const mainLeft = mainEl && vw > 760 ? mainEl.getBoundingClientRect().left : 0;
-    const minLeftEdge = Math.max(12, mainLeft + 10);
+    const minLeftEdge = 12;
     const maxRightEdge = vw - 12;
     const halfW = maxW / 2;
     const elCenterX = rect.left + rect.width / 2;
@@ -689,8 +598,6 @@ window.HavenSileo = (() => {
     curTipAlign = align;
     curTipExpand = expand;
 
-    const posName = `${expand === 'bottom' ? 'top' : 'bottom'}-${align}`;
-    tipEl.dataset.position = posName;
     tipEl.dataset.align = align;
     tipEl.dataset.expand = expand;
 
@@ -763,13 +670,13 @@ window.HavenSileo = (() => {
       clearTimeout(collapseTimer); collapseTimer = 0;
       tipOpen = false;
       tipEl.dataset.hasSub = 'false';
-      tipEl.classList.remove('is-visible', 'is-collapsing');
+      tipEl.classList.remove('is-visible');
       tipSpring.set({ scale: 0.94, pillProgress: 0, bodyProgress: 0, bodyH: 0 }, true);
       return;
     }
     if (!tipOpen) {
       if (!collapseTimer && !hideTimer && tipEl.classList.contains('is-visible')) {
-        tipEl.classList.remove('is-visible', 'is-collapsing');
+        tipEl.classList.remove('is-visible');
         tipSpring.set({ scale: 0.94, pillProgress: 0, bodyProgress: 0, bodyH: 0 }, true);
       }
       return;
@@ -778,7 +685,6 @@ window.HavenSileo = (() => {
     clearTimeout(collapseTimer); collapseTimer = 0;
     tipOpen = false;
     tipEl.dataset.hasSub = 'false';
-    tipEl.classList.add('is-collapsing');
     const closedPillY = curTipExpand === 'bottom' ? 0 : curTipBodyH;
     const closedBodyY = curTipExpand === 'bottom' ? TIP_H_PILL : curTipBodyH;
     tipSpring.set({
@@ -797,7 +703,7 @@ window.HavenSileo = (() => {
       }, { stiffness: 330, damping: 35 });
       hideTimer = setTimeout(() => {
         hideTimer = 0;
-        if (!tipOpen) tipEl?.classList.remove('is-visible', 'is-collapsing');
+        if (!tipOpen) tipEl?.classList.remove('is-visible');
       }, 140);
     }, 85);
   }
@@ -884,6 +790,38 @@ window.HavenSileo = (() => {
       islandExpanded = false;
       syncIsland();
     });
+    // Where the sidebar's "Managing this computer" block is hidden (phone, narrow window), the dot opens it as a small card.
+    const sidebarBlockHidden = () => { const w = document.querySelector('.workspace'); return !w || !w.offsetParent; };
+    const closePop = () => { const pop = document.getElementById('machine-pop'); if (!pop) return; pop.remove(); conn.setAttribute('aria-expanded', 'false'); };
+    const openPop = () => {
+      const sys = (typeof state !== 'undefined' && state && state.system) || {};
+      const services = ((typeof state !== 'undefined' && state && state.services) || []).filter(s => !s.cloudflareTunnel);
+      const running = services.filter(s => ['running', 'unverified'].includes(s.state)).length;
+      const offline = conn.classList.contains('offline');
+      const pop = document.createElement('div');
+      pop.id = 'machine-pop'; pop.className = 'machine-pop' + (offline ? ' is-offline' : ''); pop.setAttribute('role', 'status');
+      pop.innerHTML = `<div class="machine-pop-head"><span class="machine-dot"></span><div><strong>${esc(sys.hostname || 'This computer')}</strong><small>Managing this computer</small></div></div>`
+        + `<p>${esc(islandRefs.label ? islandRefs.label.textContent : '')}</p>`
+        + `<dl><div><dt>Active</dt><dd>${running}/${services.length}</dd></div><div><dt>CPU</dt><dd>${percent(sys.cpu)}</dd></div><div><dt>RAM</dt><dd>${bytes(sys.memoryUsed)}</dd></div></dl>`;
+      // Admins online: the same list as the sidebar block, without its footnote.
+      const presence = window.HavenAdminUI && window.HavenAdminUI.presence ? window.HavenAdminUI.presence() : null;
+      if (presence) {
+        const tmp = document.createElement('div'); tmp.innerHTML = presence.html;
+        const head = tmp.querySelector('.presence-head'), list = tmp.querySelector('.presence-list');
+        if (head && list) { const sec = document.createElement('div'); sec.className = 'machine-pop-admins'; sec.append(head, list); pop.append(sec); }
+      }
+      document.body.append(pop);
+      conn.setAttribute('aria-expanded', 'true');
+    };
+    conn.setAttribute('role', 'button'); conn.tabIndex = 0;
+    conn.setAttribute('aria-label', 'This computer and connection'); conn.setAttribute('aria-expanded', 'false');
+    const togglePop = () => { if (document.getElementById('machine-pop')) closePop(); else if (sidebarBlockHidden()) openPop(); };
+    conn.addEventListener('click', togglePop);
+    conn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePop(); } });
+    document.addEventListener('pointerdown', e => { if (!e.target.closest('#machine-pop, .topbar-right .connection')) closePop(); }, true);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
+    addEventListener('hashchange', closePop);
+    addEventListener('scroll', e => { if (!(e.target instanceof Element && e.target.closest('#machine-pop'))) closePop(); }, { passive: true, capture: true });
   }
 
   function syncIsland() {
@@ -902,7 +840,6 @@ window.HavenSileo = (() => {
     const openPillH = ISLAND_H_PILL + ISLAND_BLUR * 3;
 
     if (islandExpanded) {
-      islandEl.classList.add('is-expanded');
       islandSpring.set({
         pillX,
         pillW,
@@ -911,7 +848,6 @@ window.HavenSileo = (() => {
         drawerProgress: 1,
       }, { stiffness: 280, damping: 30 });
     } else {
-      islandEl.classList.remove('is-expanded');
       islandSpring.set({
         pillX,
         pillW,
@@ -937,6 +873,8 @@ window.HavenSileo = (() => {
     }, { passive: true });
 
     document.addEventListener('pointerover', e => {
+      /* Only real hover pointers get tooltips; a tap or emulated mouse event must not open one. */
+      if ((e.pointerType && e.pointerType !== 'mouse') || !canHover.matches) { if (activeTarget && activeTarget !== document.activeElement) scheduleHideTooltip(true); return; }
       lastPointer.x = e.clientX;
       lastPointer.y = e.clientY;
       suppressNativeTitles(e.target);
@@ -964,7 +902,16 @@ window.HavenSileo = (() => {
       lastPointer.y = -1;
       scheduleHideTooltip(true);
     });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') scheduleHideTooltip(true); }, true);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') scheduleHideTooltip(true); else if (/^(Tab|Arrow|Home$|End$)/.test(e.key)) lastNavKeyAt = Date.now(); }, true);
+    /* Keyboard users get the same tooltip on :focus-visible, but never after a programmatic focus restore (e.g. closing a modal). */
+    document.addEventListener('focusin', e => {
+      const el = e.target instanceof Element ? e.target.closest(TARGET_SELECTOR) : null;
+      if (!el || el !== e.target || Date.now() - lastNavKeyAt > 400 || !el.matches(':focus-visible')) return;
+      restoreAllTitles(); suppressNativeTitles(el); collapseActiveTooltip();
+      activeTarget = el; activeTargetKey = getTargetKey(el); lastPointer.x = lastPointer.y = -1;
+      showTooltipFor(el);
+    });
+    document.addEventListener('focusout', e => { if (e.target === activeTarget) scheduleHideTooltip(true); });
     document.addEventListener('pointerdown', () => scheduleHideTooltip(true), true);
     document.addEventListener('scroll', () => scheduleHideTooltip(true), true);
     window.addEventListener('blur', () => scheduleHideTooltip(true));
@@ -997,7 +944,6 @@ window.HavenSileo = (() => {
         }
       }
     },
-    hideTooltip: () => scheduleHideTooltip(true),
   };
 })();
 

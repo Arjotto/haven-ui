@@ -1,6 +1,6 @@
 {
-  "name": "Haven Server Manager",
-  "short_name": "Haven",
+  "name": "Stuurhut Server Manager",
+  "short_name": "Stuurhut",
   "description": "Manage websites, bots, and game servers with live push notifications.",
   "start_url": "/",
   "scope": "/",

@@ -1,25 +1,34 @@
 window.HavenBotUI = (() => {
-  let result = null, busy = false, error = '', attempted = false;
-  function panel() {
-    if (!attempted) { attempted = true; queueMicrotask(scan); }
-    const projects = (result?.projects || []).filter(p => !state.services.some(s => (s.automation?.deploy?.configurationRoot || s.storagePath || s.cwd).toLowerCase() === p.storagePath.toLowerCase()));
-    return `<section class="panel domain-panel" aria-label="Bot discovery"><div class="panel-heading"><div><h2>${icon('bot')}Find existing bots</h2><p class="fine-print">Checks running Node/Python processes and bot projects in Documents. Review a bot before adding it.</p></div><button class="button small" data-bot-scan ${busy ? 'disabled' : ''}>${icon('search')}${busy ? 'Scanning…' : 'Scan again'}</button></div><div role="status">${error || result?.error || state.bots?.error ? `<p class="notice warning">${esc(error || result?.error || state.bots?.error)}</p>` : ''}${busy ? '<p class="fine-print">Looking for bots on this computer…</p>' : projects.length ? `<div class="discovered-list">${projects.map((p,i) => `<button class="choice compact" data-bot-discovered="${i}"><span><strong>${esc(p.name)}</strong><small>${p.detectedRunning?.length ? `Already running · PID ${p.detectedRunning.map(p => p.pid).join(', ')}` : 'Bot project found'}</small><code>${esc(p.cwd)}</code></span><span class="text-button">Review & add ${icon('chevron')}</span></button>`).join('')}</div>` : attempted && result ? '<p class="fine-print">No additional recognized bots found. Add a folder or GitHub repository, or use Manual setup for a custom command.</p>' : ''}</div><p class="fine-print">Running processes stay under their current launcher until you review ownership. Process status does not verify a Discord or Telegram login.</p></section>`;
+  // Bot discovery runs from the "Add a bot" dialog and shows its results there, like Search Documents does for projects.
+  let projects = [], problem = '';
+  const key = v => String(v || '').toLowerCase();
+  const known = () => new Set((state?.services || []).map(s => key(s.automation?.deploy?.configurationRoot || s.storagePath || s.cwd)).filter(Boolean));
+  const fresh = list => { const taken = known(); return (Array.isArray(list) ? list : []).filter(p => p && (p.storagePath || p.cwd) && !taken.has(key(p.storagePath || p.cwd))); };
+  const searchButton = () => document.querySelector('#detect-form [data-action="discover-bots"]');
+  function show() {
+    if (!document.querySelector('#discovered') || !searchButton()) importDialog('bot');
+    const box = document.querySelector('#discovered'), button = searchButton(); if (!box) return;
+    if (button) { button.disabled = false; button.textContent = 'Find existing bots'; }
+    box.innerHTML = (problem ? `<div class="notice warning">${esc(problem)} <button type="button" class="text-button" data-action="discover-bots">Try again</button></div>` : '') + (projects.length
+      ? `<div class="discovered-list">${projects.map((p,i) => { const running = Array.isArray(p.detectedRunning) ? p.detectedRunning.map(r => r?.pid).filter(Boolean) : []; return `<button type="button" class="choice compact" data-bot-discovered="${i}"><span><strong>${esc(p.name || 'Unnamed bot')}</strong><small>${running.length ? `Already running · PID ${esc(running.join(', '))}` : 'Bot project found'}</small><code>${esc(p.cwd || p.storagePath)}</code></span>${icon('chevron')}</button>`; }).join('')}</div><p class="fine-print">A running bot stays under its current launcher until you use Take ownership.</p>`
+      : problem ? '' : '<p class="fine-print">No other bots found in running Node/Python processes or Documents. Choose a folder above, or use Manual setup.</p>');
+    (box.querySelector('button') || button)?.focus();
   }
   async function scan() {
-    if (busy) return;
-    busy = true; error = ''; if (page === 'bots') window.render();
-    try { result = await api('/bots/discover','POST',{}); }
-    catch (e) { error = e.message; }
-    finally { busy = false; if (page === 'bots') window.render(); }
+    if (!document.querySelector('#discovered') || !searchButton()) importDialog('bot');
+    const button = searchButton();
+    if (button) { button.disabled = true; button.textContent = 'Searching…'; }
+    document.querySelector('#discovered').innerHTML = skeleton('rows', 2);
+    try { const result = await api('/bots/discover','POST',{}); projects = fresh(result?.projects); problem = typeof result?.error === 'string' ? result.error : ''; }
+    catch (e) { projects = []; problem = friendlyError(e, 'Stuurhut could not search for bots. Choose a folder above, or use Manual setup.'); }
+    // The dialog may have been closed or moved on while searching.
+    if ($('#modal').open && searchButton()) show();
   }
   document.addEventListener('click',event => {
-    if (event.target.closest('[data-bot-scan]')) { scan(); return; }
     const button = event.target.closest('[data-bot-discovered]');
     if (!button) return;
-    const projects = (result?.projects || []).filter(p => !state.services.some(s => (s.automation?.deploy?.configurationRoot || s.storagePath || s.cwd).toLowerCase() === p.storagePath.toLowerCase()));
     const project = projects[Number(button.dataset.botDiscovered)];
-    if (project) serviceForm(project);
+    if (project) addStep(show, project, 'Back to results');
   });
-  return {panel,scan};
+  return {scan};
 })();
-

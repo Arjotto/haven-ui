@@ -1,17 +1,21 @@
 /* global state, api, esc, $, toast, render, confirmDialog, closeModal */
 window.HavenPushUI = (() => {
   const PUSH_TOGGLES = [
-    ['serviceCrashed', 'Server, bot or website crashed or failed to start', 'Notify immediately when a managed project exits unexpectedly, fails to start or restart, or stops responding.'],
-    ['serviceStopped', 'Server, bot or website turned off', 'Notify when a running game server, bot, or website stops or is shut down.'],
-    ['serviceUpdated', 'Project updated via new commit or game update', 'Notify when a website, bot, or game server installs a new Git commit or update.'],
-    ['havenUpdated', 'Haven updated via a new commit', 'Notify when Haven Server Manager updates itself to a newer commit.'],
-    ['havenCrashed', 'Haven crashed', 'Notify if Haven encounters a fatal crash or recovers from an unexpected stop.'],
-    ['havenStopped', 'Haven turned off or restarted', 'Notify when Haven Server Manager shuts down or restarts.'],
-    ['alerts', 'Backup failures & resource alerts', 'Notify on failed backups/restores or high CPU, memory, and disk usage.'],
+    ['serviceCrashed', 'Project crashed or failed to start', 'When a project exits unexpectedly, fails to start or restart, or stops responding.'],
+    ['serviceStopped', 'Project stopped', 'When a running project stops or is shut down.'],
+    ['serviceUpdated', 'Project updated', 'When a project installs a new Git commit or game update.'],
+    ['havenUpdated', 'Stuurhut updated', 'When Stuurhut updates itself to a newer commit.'],
+    ['havenCrashed', 'Stuurhut crashed', 'When Stuurhut crashes or recovers from an unexpected stop.'],
+    ['havenStopped', 'Stuurhut turned off or restarted', 'When Stuurhut shuts down or restarts.'],
+    ['alerts', 'Backup failures & resource alerts', 'When a backup or restore fails, or CPU, memory or disk usage runs high.'],
   ];
 
   let localSubEndpoint = '';
   let localSubId = '';
+  // The server id of this browser's subscription, kept with its endpoint so a reload still knows which device it is.
+  const DEVICE_KEY = 'haven-push-device';
+  const rememberDevice = (id, endpoint) => { try { if (id && endpoint) localStorage.setItem(DEVICE_KEY, JSON.stringify({ id, endpoint })); else localStorage.removeItem(DEVICE_KEY); } catch { /* Storage can be unavailable; the device then shows as not enabled after a reload. */ } };
+  const rememberedId = endpoint => { try { const saved = JSON.parse(localStorage.getItem(DEVICE_KEY) || 'null'); return saved?.endpoint === endpoint ? saved.id || '' : ''; } catch { return ''; } };
   let checkedOnce = false;
   let subscriptionSynced = false;
   let recentSeeded = false;
@@ -37,9 +41,7 @@ window.HavenPushUI = (() => {
     return {
       supported: secure && hasSw && hasPush && hasNotification,
       secure,
-      hasNotification,
       permission: hasNotification ? Notification.permission : 'unsupported',
-      isIOS,
       needsHomeScreen: isIOS && !standalone && !(hasSw && hasPush),
     };
   }
@@ -57,6 +59,7 @@ window.HavenPushUI = (() => {
       const sub = await reg.pushManager.getSubscription();
       localSubEndpoint = sub?.endpoint || '';
       if (!localSubEndpoint) { localSubId = ''; return null; }
+      localSubId = rememberedId(localSubEndpoint);
       return sub;
     } catch {
       return null;
@@ -68,10 +71,10 @@ window.HavenPushUI = (() => {
   async function enableOnThisDevice() {
     const sup = browserSupport();
     if (!sup.secure) {
-      throw new Error('Push notifications require HTTPS (such as your Haven Cloudflare Tunnel domain) or localhost.');
+      throw new Error('Push notifications need HTTPS (such as your Stuurhut domain) or localhost.');
     }
     if (sup.needsHomeScreen) {
-      throw new Error('On iPhone or iPad, tap Share and choose "Add to Home Screen", then open Haven from your Home Screen to enable push notifications.');
+      throw new Error('On iPhone or iPad, tap Share and choose "Add to Home Screen", then open Stuurhut from your Home Screen to enable push notifications.');
     }
     if (!sup.supported) {
       throw new Error('This browser does not support Web Push notifications.');
@@ -97,6 +100,7 @@ window.HavenPushUI = (() => {
     });
     localSubEndpoint = sub.endpoint || '';
     localSubId = saved.id || '';
+    rememberDevice(localSubId, localSubEndpoint);
     await window.refresh();
     render();
     return saved;
@@ -116,15 +120,16 @@ window.HavenPushUI = (() => {
     } finally {
       localSubEndpoint = '';
       localSubId = '';
+      rememberDevice('', '');
       await window.refresh();
       render();
     }
   }
 
   function deviceSubscribedInState() {
+    if (!localSubEndpoint) return false;
     const devices = state.pushNotifications?.devices || [];
-    if (localSubId && devices.some(d => d.id === localSubId)) return true;
-    return Boolean(localSubEndpoint && devices.length > 0);
+    return devices.some(d => (localSubId && d.id === localSubId) || (d.endpoint && d.endpoint === localSubEndpoint));
   }
 
   function checkForegroundFallback() {
@@ -139,11 +144,11 @@ window.HavenPushUI = (() => {
     for (const item of recent) {
       if (!item?.id || seenRecentIds.has(item.id)) continue;
       seenRecentIds.add(item.id);
-      if (localSubEndpoint) continue;
+      if (deviceSubscribedInState()) continue;
       if (Number.isFinite(item.at) && now - item.at > FOREGROUND_MAX_AGE_MS) continue;
       if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
         try {
-          new Notification(item.title || 'Haven Server Manager', {
+          new Notification(item.title || 'Stuurhut Server Manager', {
             body: item.body || '',
             icon: '/icon.svg',
             tag: item.tag || item.id,
@@ -171,22 +176,22 @@ window.HavenPushUI = (() => {
           : 'Not enabled yet';
 
     const contextNotice = !sup.secure
-      ? `<div class="notice warning"><strong>Open Haven via HTTPS on your phone</strong><p>Mobile browsers only allow background push notifications on secure <code>https://</code> addresses (such as your Haven Cloudflare Tunnel domain) or <code>localhost</code>.</p></div>`
+      ? `<div class="notice warning"><strong>Open Stuurhut over HTTPS</strong><p>Browsers only allow push notifications on <code>https://</code> addresses (such as your Stuurhut domain) or <code>localhost</code>.</p></div>`
       : sup.needsHomeScreen
-        ? `<div class="notice"><strong>iPhone &amp; iPad tip</strong><p>Tap <strong>Share &rarr; Add to Home Screen</strong> in Safari, then open Haven from your Home Screen to enable lock-screen push notifications.</p></div>`
+        ? `<div class="notice"><strong>On iPhone and iPad</strong><p>Tap <strong>Share &rarr; Add to Home Screen</strong> in Safari, then open Stuurhut from your Home Screen to enable push notifications.</p></div>`
         : sup.permission === 'denied'
-          ? `<div class="notice warning"><strong>Notifications are blocked in this browser</strong><p>Open your browser site permissions for Haven, set Notifications to <strong>Allow</strong>, and try again.</p></div>`
+          ? `<div class="notice warning"><strong>Notifications are blocked in this browser</strong><p>Open your browser site permissions for Stuurhut, set Notifications to <strong>Allow</strong>, and try again.</p></div>`
           : '';
 
     const devicesHtml = (push.devices || []).length
       ? `<div class="stack-list">${push.devices.map(d => `<div class="preference-row"><div><strong>${esc(d.label || 'Subscribed device')}</strong><p>${d.lastError ? `Last delivery error: ${esc(d.lastError)}` : d.lastSuccessAt ? `Last delivered ${esc(new Date(d.lastSuccessAt).toLocaleString('en-GB'))}` : `Added ${esc(new Date(d.createdAt).toLocaleString('en-GB'))}`}</p></div><button type="button" class="button small danger" data-push-remove="${esc(d.id)}">Remove</button></div>`).join('')}</div>`
-      : `<p class="fine-print">No phones or browsers subscribed yet. Click <strong>Enable push notifications</strong> on your phone or browser to start receiving alerts.</p>`;
+      : `<p class="fine-print">No devices subscribed yet. Open Stuurhut on a phone or computer and choose <strong>Enable push notifications</strong>.</p>`;
 
     return `<section class="panel settings-panel">
       <div class="settings-section-heading">
         <div>
-          <h2>Phone &amp; browser push notifications</h2>
-          <p>Receive instant push alerts on your phone or computer even when Haven's tab is closed.</p>
+          <h2>Push notifications</h2>
+          <p>Get alerts on your phone or computer, even when Stuurhut's tab is closed.</p>
         </div>
         <span class="subtle-pill">${esc(statusLabel)}</span>
       </div>
@@ -202,8 +207,8 @@ window.HavenPushUI = (() => {
     <section class="panel settings-panel">
       <div class="settings-section-heading">
         <div>
-          <h2>What notifications to receive</h2>
-          <p>All notification categories are enabled by default. Turn off any alerts you do not want to receive.</p>
+          <h2>Notification types</h2>
+          <p>All are on by default. Turn off the ones you do not want.</p>
         </div>
         <span class="subtle-pill">Saved automatically</span>
       </div>
@@ -231,7 +236,7 @@ window.HavenPushUI = (() => {
           await api('/push/test', 'POST', {});
           await window.refresh();
           render();
-          toast('Test push notification sent.');
+          toast('Test notification sent.');
         }
       } catch (error) {
         toast(error.message, true);
@@ -244,9 +249,9 @@ window.HavenPushUI = (() => {
     const removeBtn = event.target.closest('[data-push-remove]');
     if (removeBtn && !removeBtn.disabled) {
       const id = removeBtn.dataset.pushRemove;
-      confirmDialog('Remove subscribed device?', 'This device will stop receiving push notifications until re-enabled in its browser.', async () => {
+      confirmDialog('Remove subscribed device?', 'This device stops getting push notifications until you enable them again in its browser.', async () => {
         await api('/push/unsubscribe', 'POST', { id });
-        if (id === localSubId) { localSubId = ''; localSubEndpoint = ''; }
+        if (id === localSubId) { localSubId = ''; localSubEndpoint = ''; rememberDevice('', ''); }
         closeModal();
         await window.refresh();
         render();
@@ -279,7 +284,7 @@ window.HavenPushUI = (() => {
     if (typeof state !== 'undefined' && state?.pushNotifications) checkForegroundFallback();
   }, 4000);
 
-  return { renderSettingsPanel, syncLocalSubscription };
+  return { renderSettingsPanel };
 })();
 
 

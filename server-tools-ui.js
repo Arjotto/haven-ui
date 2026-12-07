@@ -67,23 +67,23 @@ window.HavenServerTools = (() => {
   async function openConfigEditor(id) {
     const s = state.services.find(v => v.id === id);
     if (!s) return;
-    showModal(modalHead('CONFIGURATION FILES', esc(s.name)) + '<p role="status">Scanning project configuration files…</p>', true);
+    showModal(modalHead('CONFIGURATION FILES', esc(s.name)) + skeleton('rows',4), true);
     try {
-      const { files = [] } = await api(`/services/${id}/config-files`);
+      const { files = [] } = await api(`/services/${encodeURIComponent(id)}/config-files`);
       const content = $('#modal-content');
       if (!content || !$('#modal').open) return;
       if (!files.length) {
-        content.innerHTML = modalHead('CONFIGURATION FILES', esc(s.name)) + `<div class="empty-state small"><h3>No standard configuration files found yet</h3><p>Start the server once so it generates files like <code>server.properties</code>, <code>velocity.toml</code>, or <code>.env</code> inside <code>${esc(s.storagePath || s.cwd)}</code>.</p></div><div class="modal-actions"><span></span><button class="button" type="button" data-action="close">Close</button></div>`;
+        content.innerHTML = modalHead('CONFIGURATION FILES', esc(s.name)) + `<div class="empty-state small"><h3>No configuration files found</h3><p>Start the server once so it creates files such as <code>server.properties</code> in <code>${esc(s.storagePath || s.cwd)}</code>.</p></div><div class="modal-actions"><span></span><button class="button" type="button" data-action="close">Close</button></div>`;
         return;
       }
-      content.innerHTML = modalHead('CONFIGURATION FILES', esc(s.name)) + `<div class="modal-bento-section"><div class="config-editor-bar"><div><label for="config-file-select">Configuration file</label><select id="config-file-select">${files.map(f => `<option value="${esc(f.path)}">${esc(f.path)} (${bytes(f.size)})${f.sensitive ? ' · sensitive' : ''}</option>`).join('')}</select></div><button type="button" class="button small" id="config-file-reload">${icon('restart')}Reload from disk</button></div><div id="config-props-summary"></div><label for="config-file-textarea">File contents <span class="fine-print">(UTF-8 · saves an automatic .haven.bak backup)</span></label><textarea id="config-file-textarea" class="config-code-area" rows="16" spellcheck="false"></textarea><p id="config-file-status" class="fine-print" role="status"></p></div><div class="modal-actions"><button type="button" class="button" data-action="close">Close</button><button type="button" class="button primary" id="config-file-save">Save file</button></div>`;
+      content.innerHTML = modalHead('CONFIGURATION FILES', esc(s.name)) + `<div class="modal-bento-section"><div class="config-editor-bar"><div><label for="config-file-select">Configuration file</label><select id="config-file-select">${files.map(f => `<option value="${esc(f.path)}">${esc(f.path)} (${bytes(f.size)})${f.sensitive ? ' · sensitive' : ''}</option>`).join('')}</select></div><button type="button" class="button small" id="config-file-reload">${icon('restart')}Reload from disk</button></div><div id="config-props-summary"></div><label for="config-file-textarea">File contents <span class="fine-print">(UTF-8 · saving keeps a .haven.bak backup)</span></label><textarea id="config-file-textarea" class="config-code-area" rows="16" spellcheck="false"></textarea><p id="config-file-status" class="fine-print" role="status"></p></div><div class="modal-actions"><button type="button" class="button" data-action="close">Close</button><button type="button" class="button primary" id="config-file-save">Save file</button></div>`;
       const select = $('#config-file-select'), area = $('#config-file-textarea'), status = $('#config-file-status'), summary = $('#config-props-summary'), saveBtn = $('#config-file-save'), reloadBtn = $('#config-file-reload');
       async function loadSelected() {
         const rel = select.value;
         area.disabled = true; saveBtn.disabled = true; reloadBtn.disabled = true;
         status.textContent = `Loading ${rel}…`;
         try {
-          const file = await api(`/services/${id}/config-file?path=${encodeURIComponent(rel)}`);
+          const file = await api(`/services/${encodeURIComponent(id)}/config-file?path=${encodeURIComponent(rel)}`);
           if (!area.isConnected) return;
           area.value = file.content || '';
           status.textContent = `${file.path} · ${bytes(file.size)} · modified ${new Date(file.updatedAt).toLocaleString('en-GB')}`;
@@ -105,8 +105,8 @@ window.HavenServerTools = (() => {
       saveBtn.onclick = async () => {
         saveBtn.disabled = true;
         try {
-          const saved = await api(`/services/${id}/config-file`, 'PUT', { path: select.value, content: area.value });
-          status.textContent = `Saved ${saved.path} (${bytes(saved.size)}) at ${new Date(saved.updatedAt).toLocaleTimeString('en-GB')}. Restart the server if required to apply changes.`;
+          const saved = await api(`/services/${encodeURIComponent(id)}/config-file`, 'PUT', { path: select.value, content: area.value });
+          status.textContent = `Saved ${saved.path} (${bytes(saved.size)}) at ${new Date(saved.updatedAt).toLocaleTimeString('en-GB')}. Restart the server to apply the changes.`;
           toast(`Saved ${saved.path}.`);
         } catch (err) {
           toast(err.message, true);
@@ -126,7 +126,7 @@ window.HavenServerTools = (() => {
     if (!s) return;
     showModal(modalHead('JVM & JAVA RUNTIME', esc(s.name)) + '<p role="status">Detecting installed Java runtimes…</p>', true);
     try {
-      const [jvm, javaRes] = await Promise.all([api(`/services/${id}/jvm`), api('/java-runtimes')]);
+      const [jvm, javaRes] = await Promise.all([api(`/services/${encodeURIComponent(id)}/jvm`), api('/java-runtimes')]);
       const runtimes = javaRes?.runtimes || [];
       const content = $('#modal-content');
       if (!content || !$('#modal').open) return;
@@ -137,18 +137,18 @@ window.HavenServerTools = (() => {
         ...(!runtimes.some(r => r.path === 'java') && jvm.executable !== 'java' ? [{ path: 'java', label: 'java (system PATH)' }] : []),
         ...runtimes.map(r => ({ path: r.path, label: `Java ${r.major} (${r.version}) · ${r.path}` })),
       ];
-      content.innerHTML = modalHead('JVM & JAVA RUNTIME', esc(s.name)) + `<form id="jvm-settings-form" data-id="${esc(id)}">${running ? '<div class="notice warning">Stop this Minecraft server before saving changes to JVM memory or Java runtime.</div>' : ''}<div class="modal-bento-section"><div class="plan-section-title"><h3>Java installation</h3><span class="subtle-pill">${runtimes.length} detected</span></div><label for="jvm-executable">Java executable</label><select id="jvm-executable" name="executable">${options.map(o => `<option value="${esc(o.path)}" ${o.path.toLowerCase() === String(jvm.executable || 'java').toLowerCase() ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select><small>Minecraft 1.20.5+ requires Java 21; 1.18–1.20.4 uses Java 17; older modded servers may require Java 8 or 11.</small></div><div class="modal-bento-section"><div class="plan-section-title"><h3>Heap allocation &amp; GC tuning</h3><span class="subtle-pill">G1GC</span></div><div class="form-grid"><div><label for="jvm-min-gb">Minimum memory -Xms (GB)</label><input id="jvm-min-gb" name="minMemoryGB" type="number" min="1" max="128" required value="${esc(jvm.minMemoryGB || 2)}"></div><div><label for="jvm-max-gb">Maximum memory -Xmx (GB)</label><input id="jvm-max-gb" name="maxMemoryGB" type="number" min="1" max="128" required value="${esc(jvm.maxMemoryGB || 4)}"></div></div><div class="inline jvm-presets">${[2, 4, 6, 8, 12, 16].map(gb => `<button type="button" class="button small" data-jvm-preset="${gb}">${gb} GB</button>`).join('')}</div><label class="setup-check"><input type="checkbox" id="jvm-aikar" name="aikarFlags" ${jvm.aikarFlags ? 'checked' : ''}><span>Enable Aikar’s G1GC optimization flags (recommended for Paper, Purpur &amp; survival servers)</span></label></div><div class="modal-actions"><button type="button" class="button" data-action="close">Cancel</button><button type="submit" class="button primary" ${running ? 'disabled' : ''}>Save JVM settings</button></div></form>`;
+      content.innerHTML = modalHead('JVM & JAVA RUNTIME', esc(s.name)) + `<form id="jvm-settings-editor" data-id="${esc(id)}">${running ? '<div class="notice warning">Stop this server before changing JVM memory or the Java runtime.</div>' : ''}<div class="modal-bento-section"><div class="plan-section-title"><h3>Java installation</h3><span class="subtle-pill">${runtimes.length} detected</span></div><label for="jvm-executable">Java executable</label><select id="jvm-executable" name="executable">${options.map(o => `<option value="${esc(o.path)}" ${o.path.toLowerCase() === String(jvm.executable || 'java').toLowerCase() ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select><small>Minecraft 1.20.5+ needs Java 21. 1.18–1.20.4 uses Java 17. Older modded servers may need Java 8 or 11.</small></div><div class="modal-bento-section"><div class="plan-section-title"><h3>Memory &amp; garbage collection</h3><span class="subtle-pill">G1GC</span></div><div class="form-grid"><div><label for="jvm-min-gb">Minimum memory -Xms (GB)</label><input id="jvm-min-gb" name="minMemoryGB" type="number" min="1" max="128" required value="${esc(jvm.minMemoryGB || 2)}"></div><div><label for="jvm-max-gb">Maximum memory -Xmx (GB)</label><input id="jvm-max-gb" name="maxMemoryGB" type="number" min="1" max="128" required value="${esc(jvm.maxMemoryGB || 4)}"></div></div><div class="inline jvm-presets">${[2, 4, 6, 8, 12, 16].map(gb => `<button type="button" class="button small" data-jvm-preset="${gb}">${gb} GB</button>`).join('')}</div><label class="setup-check"><input type="checkbox" id="jvm-aikar" name="aikarFlags" ${jvm.aikarFlags ? 'checked' : ''}><span>Use Aikar’s G1GC flags (recommended for Paper and Purpur servers)</span></label></div><div class="modal-actions"><button type="button" class="button" data-action="close">Cancel</button><button type="submit" class="button primary" ${running ? 'disabled' : ''}>Save JVM settings</button></div></form>`;
       content.querySelectorAll('[data-jvm-preset]').forEach(btn => btn.onclick = () => {
         const gb = Number(btn.dataset.jvmPreset);
         $('#jvm-max-gb').value = gb;
         $('#jvm-min-gb').value = gb;
       });
-      $('#jvm-settings-form').onsubmit = async e => {
+      $('#jvm-settings-editor').onsubmit = async e => {
         e.preventDefault();
-        const save = $('#jvm-settings-form [type="submit"]');
+        const save = $('#jvm-settings-editor [type="submit"]');
         save.disabled = true;
         try {
-          await api(`/services/${id}/jvm`, 'PATCH', {
+          await api(`/services/${encodeURIComponent(id)}/jvm`, 'PATCH', {
             executable: $('#jvm-executable').value,
             minMemoryGB: Number($('#jvm-min-gb').value),
             maxMemoryGB: Number($('#jvm-max-gb').value),
@@ -156,7 +156,7 @@ window.HavenServerTools = (() => {
           });
           closeModal();
           await refresh();
-          toast('JVM memory and Java runtime saved.');
+          toast('JVM settings saved.');
         } catch (err) {
           toast(err.message, true);
           if (save.isConnected) save.disabled = running;
@@ -171,9 +171,9 @@ window.HavenServerTools = (() => {
   async function openFirewallModal(id) {
     const s = state.services.find(v => v.id === id);
     if (!s) return;
-    showModal(modalHead('WINDOWS FIREWALL', esc(s.name)) + '<p role="status">Checking inbound Windows Defender Firewall rules…</p>');
+    showModal(modalHead('WINDOWS FIREWALL', esc(s.name)) + skeleton('lines',4));
     try {
-      const info = await api(`/services/${id}/firewall`);
+      const info = await api(`/services/${encodeURIComponent(id)}/firewall`);
       renderFirewallBody(s, info);
     } catch (error) {
       if ($('#modal').open) showModal(modalHead('WINDOWS FIREWALL', esc(s.name)) + `<div class="notice warning">${esc(error.message)}</div><div class="modal-actions"><span></span><button class="button" type="button" data-action="close">Close</button></div>`);
@@ -183,15 +183,21 @@ window.HavenServerTools = (() => {
   function renderFirewallBody(s, info) {
     const content = $('#modal-content');
     if (!content || !$('#modal').open) return;
-    const ports = info.ports || [];
-    const missing = ports.filter(p => p.allowed !== true);
-    const psCommands = missing.map(p => `New-NetFirewallRule -DisplayName "Haven - ${s.name.replace(/"/g, '')} (${p.protocol} ${p.port})" -Direction Inbound -Action Allow -Protocol ${p.protocol} -LocalPort ${p.port}`).join('\n');
-    content.innerHTML = modalHead('WINDOWS FIREWALL', esc(s.name)) + `<p>Inbound Windows Defender Firewall status for <strong>${esc(s.name)}</strong>. Players outside this PC also need port forwarding on your home router.</p>${info.error ? `<div class="notice warning">${esc(info.error)}</div>` : ''}<div class="modal-bento-section">${ports.length ? `<ul class="health-list">${ports.map(p => `<li><span class="health-dot state-${p.allowed === true ? 'running' : p.allowed === false ? 'unhealthy' : 'external'}"></span><div><strong>${esc(p.protocol)} :${p.port}</strong><small>${p.allowed === true ? 'Inbound traffic allowed in Windows Firewall' : p.allowed === false ? 'No inbound allow rule detected' : 'Rule status unavailable'}</small></div><span class="health-state">${p.allowed === true ? 'Allowed' : p.allowed === false ? 'Blocked / missing' : 'Unknown'}</span></li>`).join('')}</ul>` : '<p class="fine-print">No listening ports are configured for this project.</p>'}</div>${missing.length && psCommands ? `<details><summary>Administrator PowerShell command (manual alternative)</summary><pre>${esc(psCommands)}</pre></details>` : ''}<div class="modal-actions"><button type="button" class="button" data-action="close">Done</button>${ports.length && missing.length ? `<button type="button" class="button primary" id="firewall-allow-btn">Allow ports in Firewall</button>` : ''}</div>`;
+    info = info || {};
+    const checked = (Array.isArray(info.ports) ? info.ports : []).filter(p => p?.port).map(p => ({ ...p, protocol: String(p.protocol || 'tcp').toUpperCase() }));
+    // When the check returns nothing, still list the ports Stuurhut knows about, with their rule status unknown.
+    const listed = new Map();
+    for (const p of s.endpoints || (s.components || [s]).filter(c => c.port)) if (p?.port) listed.set(`${String(p.protocol || 'tcp').toUpperCase()} ${p.port}`, { port: p.port, protocol: String(p.protocol || 'tcp').toUpperCase() });
+    const fallback = !checked.length && listed.size > 0, ports = checked.length ? checked : [...listed.values()];
+    const missing = checked.filter(p => p.allowed !== true);
+    const psCommands = missing.map(p => `New-NetFirewallRule -DisplayName "Stuurhut - ${s.name.replace(/"/g, '')} (${p.protocol} ${p.port})" -Direction Inbound -Action Allow -Protocol ${p.protocol} -LocalPort ${p.port}`).join('\n');
+    const who = s.type === 'bot' ? 'This bot only makes outbound connections, so it normally needs no inbound rule. Allow a port only if the bot also receives webhooks or serves a page.' : isGame(s) ? 'Players outside your home network also need port forwarding on your router.' : 'Visitors outside your home network also need port forwarding on your router, unless the site is published through a tunnel.';
+    content.innerHTML = modalHead('WINDOWS FIREWALL', esc(s.name)) + `<p>Inbound Windows Defender Firewall rules for <strong>${esc(s.name)}</strong>. ${who}</p>${info.error ? `<div class="notice warning">${esc(info.error)}</div>` : fallback ? '<p class="fine-print">Stuurhut could not read the firewall rules for these ports, so their status is unknown.</p>' : ''}<div class="modal-bento-section">${ports.length ? `<ul class="health-list">${ports.map(p => `<li><span class="health-dot state-${p.allowed === true ? 'running' : p.allowed === false ? 'unhealthy' : 'external'}"></span><div><strong>${esc(p.protocol)} :${esc(p.port)}</strong><small>${p.allowed === true ? 'Inbound traffic allowed' : p.allowed === false ? 'No inbound allow rule found' : 'Rule status unavailable'}</small></div><span class="health-state">${p.allowed === true ? 'Allowed' : p.allowed === false ? 'Blocked / missing' : 'Unknown'}</span></li>`).join('')}</ul>` : '<p class="fine-print">No listening ports are configured for this project.</p>'}</div>${missing.length && psCommands ? `<details><summary>Or run this in administrator PowerShell</summary><pre>${esc(psCommands)}</pre></details>` : ''}<div class="modal-actions"><button type="button" class="button" data-action="close">Done</button>${ports.length && missing.length ? `<button type="button" class="button primary" id="firewall-allow-btn">Allow ports in Firewall</button>` : ''}</div>`;
     const btn = $('#firewall-allow-btn');
     if (btn) btn.onclick = async () => {
       btn.disabled = true;
       try {
-        const updated = await api(`/services/${s.id}/firewall`, 'POST', {});
+        const updated = await api(`/services/${encodeURIComponent(s.id)}/firewall`, 'POST', {});
         renderFirewallBody(s, updated);
         toast('Windows Firewall inbound rules added.');
       } catch (err) {
@@ -202,15 +208,13 @@ window.HavenServerTools = (() => {
   }
 
   /* ---------- 4. Local Dashboard Password Unlock Modal ---------- */
-  let unlockOpen = false;
-  function promptUnlock(message = 'Enter your local dashboard password to unlock Haven.') {
-    if (unlockOpen && $('#unlock-form')) return;
-    unlockOpen = true;
-    showModal(modalHead('AUTHENTICATION REQUIRED', 'Unlock Haven') + `<form id="unlock-form"><p>${esc(message)}</p><div class="modal-bento-section"><label for="unlock-password">Local dashboard password</label><input id="unlock-password" name="password" type="password" required autocomplete="current-password" autofocus></div><p id="unlock-error" class="error-text" role="alert"></p><div class="modal-actions"><span></span><button type="submit" class="button primary">Unlock dashboard</button></div></form>`);
+  function promptUnlock(message = 'Enter your local dashboard password to unlock Stuurhut.') {
+    if ($('#modal').open && $('#unlock-editor')) return;
+    showModal(modalHead('AUTHENTICATION REQUIRED', 'Unlock Stuurhut') + `<form id="unlock-editor"><p>${esc(message)}</p><div class="modal-bento-section"><label for="unlock-password">Local dashboard password</label><input id="unlock-password" name="password" type="password" required autocomplete="current-password" autofocus></div><p id="unlock-error" class="error-text" role="alert"></p><div class="modal-actions"><span></span><button type="submit" class="button primary">Unlock dashboard</button></div></form>`);
     $('#unlock-password')?.focus();
-    $('#unlock-form').onsubmit = async e => {
+    $('#unlock-editor').onsubmit = async e => {
       e.preventDefault();
-      const btn = $('#unlock-form [type="submit"]');
+      const btn = $('#unlock-editor [type="submit"]');
       btn.disabled = true;
       $('#unlock-error').textContent = '';
       try {
@@ -221,7 +225,6 @@ window.HavenServerTools = (() => {
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Incorrect password.');
-        unlockOpen = false;
         closeModal();
         await refresh();
         render();
@@ -237,8 +240,9 @@ window.HavenServerTools = (() => {
   document.addEventListener('click', async event => {
     const groupBtn = event.target.closest('[data-group-action]');
     if (groupBtn && !groupBtn.disabled) {
+      if (document.body.classList.contains('is-offline')) return toast('Stuurhut is not reachable right now. This will work again once the connection is back.', true);
       const groupAction = groupBtn.dataset.groupAction;
-      const groupName = groupBtn.dataset.groupName || groupBtn.dataset.group;
+      const groupName = groupBtn.dataset.group;
       groupBtn.disabled = true;
       try {
         const res = await api('/groups/action', 'POST', { group: groupName, action: groupAction });
@@ -256,6 +260,8 @@ window.HavenServerTools = (() => {
 
     const btn = event.target.closest('[data-action]');
     if (!btn || btn.disabled) return;
+    // While offline app.js already says that actions are paused; don't open dialogs that can't load.
+    if (document.body.classList.contains('is-offline')) return;
     const { action, id } = btn.dataset;
     try {
       if (action === 'config-files') return await openConfigEditor(id);
@@ -263,15 +269,15 @@ window.HavenServerTools = (() => {
       if (action === 'firewall-check') return await openFirewallModal(id);
       if (action === 'sync-tunnel-port') {
         btn.disabled = true;
-        await api(`/services/${id}/publishing/sync-port`, 'POST', {});
+        await api(`/services/${encodeURIComponent(id)}/publishing/sync-port`, 'POST', {});
         await refresh();
         toast('Tunnel target updated to the current local port.');
         return;
       }
       if (action === 'unpublish-domain') {
         const project = id === 'haven' ? state.haven : state.services.find(s => s.id === id);
-        return confirmDialog(`Unpublish ${project?.domain || 'domain'}?`, `This removes the public hostname from ${project?.name || 'this project'} and cleans up its Haven-managed Cloudflare Tunnel route and CNAME record.`, async () => {
-          await api(`/services/${id}/publishing`, 'DELETE');
+        return confirmDialog(`Unpublish ${project?.domain || 'domain'}?`, `This removes the public address from ${project?.name || 'this project'} and deletes its Stuurhut-managed tunnel route and CNAME record.`, async () => {
+          await api(`/services/${encodeURIComponent(id)}/publishing`, 'DELETE');
           closeModal();
           await refresh();
           toast('Domain unpublished and tunnel route removed.');
@@ -279,8 +285,8 @@ window.HavenServerTools = (() => {
       }
       if (action === 'unpublish-game-domain') {
         const project = state.services.find(s => s.id === id);
-        return confirmDialog(`Unpublish ${project?.domain || 'game domain'}?`, `This unlinks ${project?.domain || 'the join address'} from ${project?.name || 'this server'} and removes Haven-managed DNS/SRV records in Cloudflare.`, async () => {
-          await api(`/services/${id}/game-domain`, 'DELETE');
+        return confirmDialog(`Unpublish ${project?.domain || 'game domain'}?`, `This unlinks ${project?.domain || 'the join address'} from ${project?.name || 'this server'} and removes Stuurhut-managed DNS/SRV records in Cloudflare.`, async () => {
+          await api(`/services/${encodeURIComponent(id)}/game-domain`, 'DELETE');
           closeModal();
           await refresh();
           toast('Game domain unpublished.');
@@ -298,19 +304,19 @@ window.HavenServerTools = (() => {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         const disp = res.headers.get('Content-Disposition') || '';
-        const fname = /filename="([^"]+)"/.exec(disp)?.[1] || `haven-backup-${backupId.slice(0, 8)}.zip`;
+        const fname = /filename="([^"]+)"/.exec(disp)?.[1] || `stuurhut-backup-${backupId.slice(0, 8)}.zip`;
         a.href = url;
         a.download = fname;
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 2000);
-        toast('Backup .zip download started.');
+        toast('Backup download started.');
         return;
       }
       if (action === 'ops-backup-delete') {
         const backupId = btn.dataset.backup;
         const fromModal = Boolean(btn.closest('#modal'));
-        return confirmDialog('Delete saved backup?', 'This permanently deletes this backup snapshot from disk. Live project files are untouched.', async () => {
-          await api(`/services/${id}/backups/${backupId}`, 'DELETE');
+        return confirmDialog('Delete saved backup?', 'This permanently deletes the backup from disk. Live project files are untouched.', async () => {
+          await api(`/services/${encodeURIComponent(id)}/backups/${encodeURIComponent(backupId)}`, 'DELETE');
           await refresh();
           if (fromModal) await window.HavenOperationsUI.openBackups(id);
           else closeModal();
@@ -324,7 +330,7 @@ window.HavenServerTools = (() => {
     }
   });
 
-  return { formatConsoleHtml, openConfigEditor, openJvmSettings, openFirewallModal, promptUnlock };
+  return { formatConsoleHtml, promptUnlock };
 })();
 
 
