@@ -5917,4 +5917,5 @@ main:empty + .boot-skeleton.is-projects { gap:16px; }
   .adm-drawer .adm-drawer-foot .text-button { font-size:13px; }
   /* Search: the quick actions on a row. */
   .palette .palette-inline .icon-button { width:44px; height:44px; min-width:44px; min-height:44px; }
+  .palette .palette-row:has(.palette-inline) .palette-item { padding-right:108px; }
 }
