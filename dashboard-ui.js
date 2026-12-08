@@ -652,7 +652,7 @@ window.HavenQuick = (() => {
     palette = document.createElement('dialog');
     palette.className = 'palette';
     palette.setAttribute('aria-label', 'Search Stuurhut');
-    palette.innerHTML = `<div class="palette-search">${icon('search')}<input id="palette-input" type="text" placeholder="Search projects, pages and actions" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list"></div><div class="palette-list" id="palette-list" role="listbox" aria-label="Results"></div>`;
+    palette.innerHTML = `<div class="palette-search">${icon('search')}<input id="palette-input" type="text" aria-label="Search projects, pages and actions" placeholder="Search projects, pages and actions" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list"></div><div class="palette-list" id="palette-list" role="listbox" aria-label="Results"></div>`;
     document.body.append(palette);
     const input = palette.querySelector('input');
     input.addEventListener('input', () => { active = 0; draw(); });

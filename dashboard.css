@@ -5896,6 +5896,13 @@ main:empty + .boot-skeleton.is-projects { gap:16px; }
 /* A lone button in a dialog keeps its own width on desktop and gets air above it. */
 @media (min-width:601px) { #modal #modal-content > .button { align-self:flex-start; } }
 #modal #modal-content div > p + .button { margin-top:10px; }
+/* Sections and intro text inside a dialog form keep some air between them. */
+#modal #modal-content fieldset > .modal-bento-section + .modal-bento-section { margin-top:12px; }
+#modal #modal-content > * p + form { margin-top:12px; }
+/* A lone button in a dialog footer sits on the right, like Close and Done. */
+#modal .modal-actions > .button:only-child { margin-left:auto; }
+/* A small confirm dialog has no room to float a toast over: it gets its own line under the buttons. */
+#modal:has(#confirm-action) #modal-toasts:not(:empty) { position:static; height:auto; padding:0 16px 16px; }
 
 @media (max-width:600px) {
   #modal-toasts .haven-toast-close { width:36px; height:36px; }
@@ -5905,9 +5912,12 @@ main:empty + .boot-skeleton.is-projects { gap:16px; }
   #modal #modal-content :is(.button.small,.modal-bento-section .button) { padding-inline:14px; font-size:14px; }
   /* Logs and console. */
   #modal #modal-content .server-detail .console-card .log-toolbar :is(select,input) { height:44px !important; min-height:44px !important; font-size:16px !important; }
+  /* Process picker and filter share the first line, so "All processes" is readable. */
+  #modal #modal-content .server-detail .console-card .log-toolbar select { order:-2; flex:0 0 150px; }
+  #modal #modal-content .server-detail .console-card .log-toolbar select ~ .log-filter-input { order:-1; flex:1 1 calc(100% - 158px); min-width:0; }
   #modal #modal-content .server-detail .console-quick { flex-wrap:wrap; }
   #modal #modal-content .server-detail .console-quick #console-command { min-height:44px; height:44px; font-size:16px; }
-  #modal #modal-content .server-detail .console-quick select { min-height:44px !important; height:44px; font-size:14px !important; }
+  #modal #modal-content .server-detail .console-quick select { min-height:44px !important; height:44px; font-size:16px !important; }
   #modal #modal-content .server-detail .console-quick .console-quick-rcon { width:44px; height:44px; min-height:44px; }
   /* A switch keeps its size but answers to a thumb around it. */
   input.preference-switch::after { content:""; position:absolute; inset:-11px -3px; }
@@ -5917,5 +5927,70 @@ main:empty + .boot-skeleton.is-projects { gap:16px; }
   .adm-drawer .adm-drawer-foot .text-button { font-size:13px; }
   /* Search: the quick actions on a row. */
   .palette .palette-inline .icon-button { width:44px; height:44px; min-width:44px; min-height:44px; }
-  .palette .palette-row:has(.palette-inline) .palette-item { padding-right:108px; }
+  /* Section headings in dialogs: the button or link drops below a long title instead of squeezing it. */
+  #modal #modal-content .plan-section-title { flex-wrap:wrap; }
+  #modal #modal-content details > summary { line-height:30px; }
+  /* Status line of the logs dialog: when it wraps, no line starts with a loose dot. */
+  #modal .server-detail > .detail-status-strip { gap:2px 12px; }
+  #modal .detail-status-strip > .status { margin-right:0; }
+  #modal .detail-status-strip .detail-metric + .detail-metric::before { content:none; }
+  /* Only the row that shows its two buttons keeps room for them; the others use the full width. */
+  .palette .palette-row:has(.palette-inline) .palette-item { padding-right:10px; }
+  .palette .palette-row:has(.palette-inline) .palette-item.is-active,.palette .palette-row:has(.palette-inline):hover .palette-item { padding-right:108px; }
+  .palette .palette-item .palette-tag { max-width:none; }
 }
+
+/* ==========================================================================
+   Fourteenth pass: readable text (WCAG AA, 4.5:1). The greys stay grey; small red and blue text gets a lighter shade.
+   ========================================================================== */
+:root { --muted:#93949a; --danger-text:#f87171; }
+.status.error,.status.error .status-label,.error-text,.uptime-pct.is-low,.uptime-meta small.is-error,.adm-exp.tier-danger .adm-exp-pill,.adm-exp.tier-expired .adm-exp-pill { color:var(--danger-text); }
+.host-tone,.network-current-rates > div:last-child dd,.attention-more { color:var(--accent-text); }
+.bento-bar-legend span:first-child { color:color-mix(in srgb,var(--metric-color) 70%,var(--text)); }
+.project-trow .trow-address .row-link-domain,.row-list .project-row.project-row .row-link-domain { color:var(--accent-text); }
+.project-trow .trow-state .row-state:is(.error,.crashed),.row-list .project-row.project-row .row-meta .row-state:is(.error,.crashed) { --state:var(--danger-text); }
+.project-trow .trow-sub > .trow-sub-state:is(.error,.crashed) { color:var(--danger-text); }
+/* Small red and grey labels in dialogs and the command palette reach 4.5:1 as well. */
+/* An older ".danger" rule is marked important, so this one has to be too. */
+.button.danger { color:var(--danger-text) !important; }
+#modal .subtle-pill { color:color-mix(in srgb,var(--muted) 70%,var(--text)); }
+.palette .palette-row:has(.palette-state.tone-danger) .palette-tag { color:var(--danger-text); }
+.palette .palette-item:is(.is-active,:hover) .palette-text small,.palette .palette-row:hover .palette-item .palette-text small { color:color-mix(in srgb,var(--muted) 70%,var(--text)); }
+/* Alignment: these two panels had 14px side padding where every other panel has 16px. */
+details.panel.network-map,details.panel.advanced-network { padding-left:16px; padding-right:16px; }
+/* Explanatory text keeps a readable line length on wide screens. */
+#main > .fine-print,#main .panel > .fine-print,#main p.panel-description,#main p.tunnel-message,#main .advanced-network .settings-panel > p { max-width:44em; }
+/* Initials in the small avatars: one step larger. */
+.workspace-presence .presence-stack .presence-avatar { font-size:9px; }
+/* A search field under 16px makes iPhones zoom in on focus. */
+@media (max-width:600px) { .heading-tools .search-field input { font-size:16px !important; } }
+/* Proximity: the small "Project updates" dialog had an empty line and a double margin between title and text. */
+#modal .project-update-summary > div:empty { display:none; }
+#modal #modal-content .project-update-summary > p.fine-print { margin:0; }
+@media (max-width:600px) {
+  /* Tap areas: a stand-alone help link and the toast close button reach 44px without looking bigger. */
+  #modal p.help-link > a { display:inline-flex; align-items:center; gap:6px; min-height:44px; }
+  #toasts .haven-toast-close,#modal-toasts .haven-toast-close { position:relative; }
+  #toasts .haven-toast-close::after,#modal-toasts .haven-toast-close::after { content:""; position:absolute; inset:-4px; }
+}
+/* Found by the menu crawl: blue "Start" text on its blue tint and the red "Remove" menu item were under 4.5:1. */
+.row-list .service-toggle:not(.is-running) .row-action-label { color:var(--accent-text); }
+.row-menu-item.is-danger { color:var(--danger-text); }
+/* Stopped cards: the text stays grey but is no longer faded below 4.5:1; only the small graph stays faint. */
+.row-list .project-row.project-row.state-stopped > .row-detail.row-console { opacity:1; }
+.row-list .project-row.project-row:not(:is(.state-running,.state-unhealthy,.state-partial,.state-unverified,.state-retrying)) .row-metric :is(strong,.spark):not(.spark) { opacity:1; }
+.row-list .project-row.project-row:not(:is(.state-running,.state-unhealthy,.state-partial,.state-unverified,.state-retrying)) .row-metric .row-metric-foot { opacity:1; }
+/* Key hints (Enter, Esc) were 4.1:1. */
+kbd,.key-hint kbd,.help-keys kbd,.palette kbd { color:color-mix(in srgb,var(--muted) 70%,var(--text)); }
+/* The active menu item uses the same darker blue on narrow desktop windows as on wide ones (white text was 3.7:1). */
+@media (min-width:601px) and (max-width:999px) { .sidebar .nav-item.active { background:#2563eb; } }
+/* Phone: the page blocks that hold a floating button fade in without moving. A moving parent pulled the
+   fixed button to the top of the page for the length of the animation. */
+@media (max-width:600px) {
+  #main.page-enter > .page-heading,#main.page-enter > .project-page,#main.page-enter .project-page > *,#main.page-enter .bento > .bento-hero { animation-name:haven-fade; }
+}
+/* Status pill in the project header: as tall as the buttons beside it on phone, on the text line on desktop. */
+@media (max-width:600px) { .project-detail > .bento-hero > .bento-hero-top > .status { height:44px; } }
+@media (min-width:601px) { .project-detail > .bento-hero > .bento-hero-top > .status { position:relative; top:4px; } }
+/* Numbers that count to a new value keep their width: every digit is equally wide. */
+.row-metric > strong,.strip-meter > strong,.side-meter-top > strong,.bento-metric-value,.chart-number,.network-rates dd,.network-current-rates dd { font-variant-numeric:tabular-nums; }
