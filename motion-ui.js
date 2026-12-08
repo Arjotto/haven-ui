@@ -1,6 +1,6 @@
 // Stuurhut motion: small animations that react to what happens on the server.
 // The logo steers now and then and keeps turning while something starts or stops; a project that comes online glows green,
-// one that goes down shakes; cards glide to their new place after sorting or pinning; players joining float a "+1";
+// one that goes down shakes; cards glide to their new place after sorting or pinning;
 // the bell rings when a new problem appears; copy and refresh buttons answer a click.
 // A number that changes counts from its old value to the new one instead of jumping.
 // Everything here uses the Web Animations API, so the DOM patching of the app never resets or repeats it.
@@ -45,32 +45,6 @@
     lastUrgent = n;
   }
 
-  /* ---------- Players: "+1" floats up when someone joins, the number pops ---------- */
-  const players = new Map();
-  function float(target, text, tone) {
-    // Measure the text itself, not the (full-width) element, so the "+1" sits right next to the number.
-    const range = document.createRange(); range.selectNodeContents(target);
-    const r = range.getBoundingClientRect();
-    if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
-    const el = document.createElement('span');
-    el.className = `motion-float is-${tone}`; el.textContent = text; el.setAttribute('aria-hidden', 'true');
-    el.style.left = `${r.right + 4}px`; el.style.top = `${r.top - 2}px`;
-    document.body.append(el);
-    el.animate([{ opacity:0, transform:'translateY(6px) scale(.8)' }, { opacity:1, transform:'translateY(-4px) scale(1)', offset:.25 }, { opacity:0, transform:'translateY(-22px) scale(1)' }], { duration:1500, easing:'ease-out' }).finished.finally(() => el.remove());
-  }
-  function playersCheck() {
-    for (const tile of document.querySelectorAll('#main .row-metric[data-stat="players"]')) {
-      const id = tile.closest('[data-card-id]')?.dataset.cardId, value = tile.querySelector(':scope > strong');
-      if (!id || !value) continue;
-      const n = parseInt(value.textContent, 10);
-      if (!Number.isFinite(n)) { players.delete(id); continue; }
-      const was = players.get(id); players.set(id, n);
-      if (was === undefined || was === n || still()) continue;
-      value.animate([{ transform:'scale(1)' }, { transform:'scale(1.18)', offset:.3 }, { transform:'scale(1)' }], { duration:480, easing:ease });
-      float(value, n > was ? `+${n - was}` : `−${was - n}`, n > was ? 'up' : 'down');
-    }
-  }
-
   /* ---------- State changes: online glows, down shakes, warning pulses, offline dims ---------- */
   const tones = new Map(), rgb = { ok:'34,197,94', bad:'239,68,68', warn:'245,165,36' };
   const halo = (c, a, inset) => `inset ${inset}px 0 30px -12px rgba(${c},${a}), 0 0 0 1px rgba(${c},${a})`;
@@ -95,7 +69,7 @@
   const places = new WeakMap();
   function flipCheck() {
     for (const list of document.querySelectorAll('#main .row-list')) {
-      const items = [...list.querySelectorAll('.project-row[data-card-id], .project-trow[data-card-id]')];
+      const items = [...list.querySelectorAll('.project-trow[data-card-id]')];
       const pos = new Map(items.map(el => [el.dataset.cardId, { x:el.offsetLeft, y:el.offsetTop, el }]));
       const order = items.map(el => el.dataset.cardId).join('|'), prev = places.get(list);
       places.set(list, { order, pos });
@@ -131,7 +105,7 @@
   // short count. While counting, the text carries an invisible mark, so it never equals a real value and the next
   // update from the app always comes through; the last frame writes exactly the text the app asked for.
   const MARK = '⁠', COUNT_MS = 450, rolls = new Map();
-  const COUNT_SKIP = 'svg,pre,code,samp,kbd,time,textarea,[contenteditable],.row-console,.log-line,[class*="console-output"],.row-metric[data-stat="players"],[data-no-count]';
+  const COUNT_SKIP = 'svg,pre,code,samp,kbd,time,textarea,[contenteditable],.log-line,[class*="console-output"],[data-no-count]';
   const COUNT_IN = '#main,.sidebar,.topbar,#modal';
   const numberRe = /^(\s*)([^\p{L}\d]*)(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?)(\D{0,14}?)(\s*)$/u;
   function readNumber(text) {
@@ -195,10 +169,10 @@
     // Frames of a counting number are not a change in the page: skip the card checks for those.
     if (records.length && records.every(r => r.type === 'characterData' && rolls.has(r.target))) return;
     // Another page: forget what the last one showed, so nothing "changes" by just navigating.
-    if (location.hash !== route) { route = location.hash; players.clear(); tones.clear(); }
+    if (location.hash !== route) { route = location.hash; tones.clear(); }
     // app.js re-adds .page-enter in one go when pages follow each other quickly, so look for the moment it was added, not for the class alone.
     if (main.classList.contains('page-enter') && records.some(r => r.target === main && r.attributeName === 'class' && !/(^|\s)page-enter(\s|$)/.test(r.oldValue || ''))) enterEffects();
-    flipCheck(); toneCheck(); playersCheck();
+    flipCheck(); toneCheck();
   }
   function start() {
     const main = document.getElementById('main');
@@ -206,7 +180,7 @@
     new MutationObserver(onChange).observe(main, { subtree:true, childList:true, attributes:true, attributeOldValue:true, characterData:true, attributeFilter:['class', 'data-card-id'] });
     onChange();
     new MutationObserver(onText).observe(document.body, { subtree:true, characterData:true, characterDataOldValue:true });
-    // Card changes (states, players, order) arrive through the observer; the logo and the bell sit outside #main.
+    // Row changes (states, order) arrive through the observer; the logo and the bell sit outside #main.
     setInterval(() => { brandState(); bellCheck(); }, 1000);
     brandState(); bellCheck();
   }

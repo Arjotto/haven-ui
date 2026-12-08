@@ -34,7 +34,7 @@ window.HavenSileo = (() => {
   const TIP_W = 380, TIP_H_PILL = 32, TIP_RX = 14, TIP_BLUR = 7;
   const ISLAND_W = 268, ISLAND_H_PILL = 32, ISLAND_RX = 15, ISLAND_BLUR = 7.5;
   const HOVER_DELAY = 450;
-  const TARGET_SELECTOR = '[title], [data-tooltip], [data-sileo-title], .nav-item, .status, [data-project-chart], .card-open, [data-project-domain-link], [data-haven-settings], [data-haven-tunnel], [data-haven-updates], .card-stat, .bento-metric, .chart-point, .traffic-bar';
+  const TARGET_SELECTOR = '[title], [data-tooltip], [data-sileo-title], .nav-item, .status, [data-project-chart], [data-project-domain-link], [data-haven-settings], [data-haven-tunnel], [data-haven-updates], .card-stat, .bento-metric, .chart-point, .traffic-bar';
 
   let mounted = false, tipEl = null, tipRefs = null, tipSpring = null, activeTarget = null, activeTargetKey = '';
   let hoverTimer = 0, stageTimer = 0, hideTimer = 0, collapseTimer = 0, openRaf = 0, tipOpen = false;
@@ -404,7 +404,7 @@ window.HavenSileo = (() => {
       return { title, sub, tone: 'lavender' };
     }
     if (el.classList.contains('status')) {
-      if (el.closest('.dash-card, .project-row')) return null;
+      if (el.closest('.dash-card')) return null;
       const key = [...el.classList].find(c => STATE_HINTS[c]);
       if (key) return { title: STATE_HINTS[key][0], sub: STATE_HINTS[key][1], tone: key === 'running' ? 'lime' : key === 'error' || key === 'unhealthy' ? 'coral' : 'cyan' };
     }
@@ -466,9 +466,6 @@ window.HavenSileo = (() => {
       const parts = splitMessage(raw);
       return { title: parts.title, sub: parts.body, tone: el.disabled ? 'amber' : 'lavender' };
     }
-    if (el.dataset.openProject && el.classList.contains('card-open')) {
-      return { title: 'Open details', sub: 'Live metrics, console & ports', tone: 'lavender' };
-    }
     if (el.dataset.projectDomainLink) {
       return { title: el.textContent.trim() || 'Link domain', sub: 'Connect a Cloudflare domain & tunnel', tone: 'cyan' };
     }
@@ -481,7 +478,7 @@ window.HavenSileo = (() => {
     if (el.dataset.page) return `nav:${el.dataset.page}`;
     const scope = el.closest('[data-service-id]')?.dataset.serviceId
       || el.closest('[data-project-id]')?.dataset.projectId
-      || el.closest('.project-card, .project-row')?.getAttribute('aria-label')
+      || el.closest('.project-card')?.getAttribute('aria-label')
       || el.closest('[data-open-project]')?.dataset.openProject
       || el.closest('.bento')?.getAttribute('aria-label')
       || el.closest('.panel, .card')?.getAttribute('aria-label')

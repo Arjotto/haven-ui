@@ -223,7 +223,7 @@ meter::-webkit-meter-optimum-value { border-radius:4px; }
   .maintenance-detail { grid-template-columns:1fr; }
   .maintenance-section + .maintenance-section { border-left:0; border-top:1px solid var(--line-subtle); }
   .maintenance-project-heading,.maintenance-section { padding:20px; }
-  
+
   .maintenance-recovery > summary > span { display:none; }
   .maintenance-haven { display:grid; grid-template-columns:38px minmax(0,1fr); }
   .maintenance-haven > .button { grid-column:2; justify-self:start; margin-left:0; }
@@ -253,7 +253,7 @@ meter::-webkit-meter-optimum-value { border-radius:4px; }
   .sidebar .nav-item { display:inline-flex; width:auto; flex-shrink:0; margin:0; padding:10px 12px; gap:7px; min-height:42px; white-space:nowrap; }
   .sidebar .nav-item .icon { width:16px; height:16px; }
   .main-shell { margin-left:0; }
-  
+
   .sidebar .nav-count { display:none; }
 }
 @media (max-width:600px) {
@@ -261,7 +261,7 @@ meter::-webkit-meter-optimum-value { border-radius:4px; }
 
 .project-list { padding:0 12px 12px; }
   .project-card { padding:16px; }
-  
+
   .project-card .project-icon { display:none; }
 
 .project-address { margin-top:16px; }
@@ -390,7 +390,7 @@ meter::-webkit-meter-optimum-value { border-radius:4px; }
 .tile-error { font-size:12px; line-height:1.6; color:var(--warning); margin-bottom:14px; overflow-wrap:anywhere; }
 
 @media (max-width:1150px) {
-  
+
   .hero-lower { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .hero-network { grid-column:1/-1; }
 
@@ -438,26 +438,10 @@ meter::-webkit-meter-optimum-value { border-radius:4px; }
 
 .dash-card .status { font-size:11px; }
 
-.card-address-link { display:grid; place-items:center; flex-shrink:0; padding:0; }
-
-.card-address-link .icon { width:13px; height:13px; }
-.card-services { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
 .frontend-plan-option { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:12px 0; padding:16px; border:1px solid var(--line); border-radius:10px; background:var(--canvas); }
 .frontend-plan-option strong { font-size:12px; font-weight:500; }
 .frontend-plan-option p { max-width:480px; margin:5px 0 0; color:var(--muted); font-size:11px; line-height:1.6; }
 @media (max-width:600px) { .frontend-plan-option { align-items:flex-start; flex-direction:column; } }
-.card-service { min-width:0; padding-right:12px; }
-.card-service:nth-child(even) { padding:0 0 0 12px; border-left:1px solid var(--line); }
-.card-service:only-child { grid-column:1/-1; padding:0; }
-.card-service-heading { display:flex; align-items:center; gap:7px; min-width:0; }
-.card-service-heading .health-dot { flex-shrink:0; width:6px; height:6px; }
-.card-service-heading strong { min-width:0; overflow:hidden; text-overflow:ellipsis; }
-.card-service-heading small { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
-.card-service-ports { display:flex; flex-wrap:wrap; margin:6px 0 0 13px; }
-.card-port { display:inline-flex; align-items:baseline; }
-
-.card-service-no-port { color:var(--muted); font-size:11px; }
-.card-resource-heading { flex-wrap:wrap; justify-content:space-between; margin-bottom:-6px; }
 
 .card-stat { display:flex; flex-direction:column; min-width:0; }
 .card-stat-label { display:flex; align-items:center; }
@@ -470,14 +454,11 @@ meter::-webkit-meter-optimum-value { border-radius:4px; }
 .spark-line { fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round; }
 
 .spark-empty line { stroke:#2a303b; stroke-width:1; stroke-dasharray:3 4; vector-effect:non-scaling-stroke; }
-  
+
 .mini-meter { display:block; width:100%; height:6px; margin-bottom:11px; }
 
 .mini-meter .meter-value { fill:#e4f1ff; }
-.card-alert { display:flex; align-items:flex-start; gap:8px; margin:0; padding:9px 11px; border:1px solid #5b333e; line-height:1.5; }
-.card-alert .icon { width:14px; height:14px; flex-shrink:0; margin-top:1px; }
-.card-alert span { display:-webkit-box; -webkit-box-orient:vertical; }
-.card-alert > .text-button { flex-shrink:0; align-self:center; min-height:0; }
+
 .dash-card .project-action-status { margin:0; padding:12px; }
 .dash-card .project-action-status > p { font-size:11px; }
 .dash-card .project-update-status { margin:0; padding:11px 12px; }
@@ -565,7 +546,7 @@ meter::-webkit-meter-optimum-value { border-radius:4px; }
 .bento-settings { grid-column:span 7; }
 .bento-self .bento-ports { grid-column:span 6; }
 .bento-self .bento-updates { grid-column:span 6; }
- 
+
 .bento-metric .mini-meter { height:10px; margin:0; }
 .bento-self .bento-settings { grid-column:span 12; }
 .bento-shortcuts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
@@ -584,22 +565,13 @@ meter::-webkit-meter-optimum-value { border-radius:4px; }
   .bento-metric,.bento-self .bento-metric { grid-column:span 6; }
 }
 @media (max-width:760px) {
-  
+
   .bento > * { grid-column:1 / -1 !important; }
-  
+
   .bento-shortcuts { grid-template-columns:1fr; }
-  
-}
-
-.card-quick { display:inline-flex; align-items:center; gap:2px; }
-.card-quick .icon-button { padding:6px; border-radius:8px; }
-
-.card-quick .icon-button > span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-@container (max-width:300px) {
-
-.card-quick .icon-button { padding-inline:5px; }
 
 }
+
 .bento-shortcuts > .bento-shortcut.danger:last-child:nth-child(odd) { grid-column:1 / -1; }
 
 /* ---------- Sileo Morphing Toasts, Custom Tooltips & Dynamic Island ---------- */
@@ -882,39 +854,13 @@ label { font-size:11.5px; font-weight:550; color:#d0cdd8; margin:8px 0 5px; }
 .meta-item .icon { width:11.5px; height:11.5px; flex-shrink:0; stroke-width:1.8; }
 .meta-item.meta-uptime { font-variant-numeric:tabular-nums; }
 
-.card-connection { border:1px solid #273a52; overflow:hidden; }
-.card-connection.is-bot { padding:8px 11px; }
-
-.card-address-icon .icon { width:13px; height:13px; }
-.card-address-host { flex:1; min-width:0; white-space:normal; overflow-wrap:anywhere; line-height:1.35; }
-.card-address-placeholder { flex:1; min-width:0; white-space:normal; overflow-wrap:anywhere; line-height:1.35; }
-.card-connection > .card-services { padding:7px 11px; min-height:33px; align-items:start; }
-.card-connection.is-bot > .card-services { padding:0; min-height:0; }
-.card-address-link { width:24px; height:24px; color:#8ba2c0; border:0; background:transparent; border-radius:6px; }
-.card-address-link:hover { color:var(--text); background:#ffffff0d; }
-.card-link-domain { flex-shrink:0; margin-left:auto; font-weight:550; padding:2px 4px; min-height:22px; border:0; background:transparent; color:var(--accent); white-space:nowrap; }
-.card-link-domain:hover { color:#d7e5ff; }
-.card-services { background:transparent; border:0; border-radius:0; padding:0; gap:8px 0; }
-.card-service-heading strong { white-space:normal; overflow-wrap:anywhere; font-weight:500; }
-
-.card-service-ports { color:var(--muted); margin-top:5px; gap:5px; }
-.card-port { font-weight:550; gap:3.5px; border:1px solid #2d4360; line-height:1.4; }
-.card-port b { font-weight:600; }
-
-.card-telemetry { display:flex; flex-direction:column; gap:7px; }
-.card-resource-heading { display:flex; align-items:center; gap:8px; margin:0; }
-.card-resource-heading::after { flex:1; height:1px; }
-.card-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; background:transparent; border:0; border-radius:0; padding:0; box-shadow:none; }
 .card-stat { --stat-color:var(--cpu); --stat-pad-x:9px; border:1px solid #253850; padding:9px var(--stat-pad-x) 0; box-shadow:none; overflow:hidden; }
 .card-stat:last-child { border-right:1px solid #253850; }
 .card-stat-label { gap:4px; }
 .card-stat-label .icon { color:var(--stat-color); width:12px; height:12px; flex-shrink:0; }
 .card-stat > strong { color:var(--text); white-space:normal; overflow-wrap:anywhere; margin-top:5px; line-height:1.25; font-variant-numeric:tabular-nums; }
 .card-stat > small { color:var(--muted); white-space:normal; overflow-wrap:anywhere; line-height:1.32; min-height:25px; margin:2px 0 5px; }
-.card-network-rate { display:block; white-space:nowrap; font-variant-numeric:tabular-nums; }
-.card-network-rate.is-rx { color:#8ad8c5; }
-.card-network-rate.is-tx { color:#9cbcf2; }
-.card-network-separator { display:none; }
+
 .card-stat .spark { margin:auto calc(-1 * var(--stat-pad-x)) 0; width:calc(100% + 2 * var(--stat-pad-x)); height:34px; overflow:hidden; filter:none; }
 .card-stat .mini-meter { margin:auto 0 9px; height:5px; }
 .spark-lavender { color:var(--cpu); }.spark-cyan { color:var(--memory); }.spark-lime { color:var(--network); }
@@ -927,14 +873,10 @@ label { font-size:11.5px; font-weight:550; color:#d0cdd8; margin:8px 0 5px; }
 .mini-meter .meter-track,.bento-bar .bar-track { fill:#24354c; }
 .mini-meter.meter-lavender .meter-value { fill:var(--cpu); }.mini-meter.meter-cyan .meter-value { fill:var(--memory); }.mini-meter.meter-lime .meter-value { fill:var(--network); }
 
-.card-quick .icon-button { color:var(--muted); min-width:30px; }
-.card-quick .icon-button:hover { color:var(--text); }
 .card-open { border-radius:7px; }
 
 .service-toggle.is-running .icon { color:var(--danger); }
 
-.card-alert { background:#df9ba409; border-color:#df9ba430; color:#ebbbc3; }
-.card-alert span { display:block; overflow:visible; -webkit-line-clamp:unset; overflow-wrap:anywhere; }
 .status-label { font-weight:inherit; }
 .status,.bento-hero .status { background:#ffffff03; border-color:#ffffff10; color:var(--secondary); }
 .status.running { background:#79c7ad10; border-color:#79c7ad2e; }
@@ -1010,8 +952,7 @@ input:focus,select:focus,textarea:focus { border-color:var(--accent); }
 .sileo-tooltip-body, .sileo-island-drawer { color:var(--secondary); }.sileo-island-live { background:#ffffff09; color:var(--secondary); }
 .card-stat[data-stat="memory"] { --stat-color:var(--memory); }
 .card-stat[data-stat="network"] { --stat-color:var(--network); }
-.card-service:only-child { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px 10px; width:100%; }
-.card-service:only-child .card-service-ports { margin:0; justify-content:flex-end; }
+
 .bento-hero .dash-card-icon { color:#b9d2ff; }
 .bento-hero .dash-card-icon.game { color:#8ce0c7; }
 .bento-hero .dash-card-icon.bot { color:#86d5ef; }
@@ -1019,17 +960,16 @@ input:focus,select:focus,textarea:focus { border-color:var(--accent); }
 @media (max-width:480px) {
 
 .project-card.dash-card,.project-card.dash-card.haven-self-card { padding:var(--card-padding); }
-  
+
   .card-stat { --stat-pad-x:8px; padding-inline:var(--stat-pad-x); }
 
 .brand::before { display:none; }
 }
 @container (max-width:300px) {
 
-.card-quick .icon-button { min-width:30px; }
   .card-open { margin-left:auto; }
   .card-stat { --stat-pad-x:7px; padding-inline:var(--stat-pad-x); }
-  
+
 }
 @media (prefers-reduced-motion:reduce) {
   .project-card.dash-card,.choice,.card-open .icon,.dash-card .status,.dash-card .status > .status-label { transition:none; }
@@ -1058,9 +998,9 @@ input:focus,select:focus,textarea:focus { border-color:var(--accent); }
 .config-code-area { width:100%; min-height:280px; font:12px/1.55 ui-monospace,"Cascadia Mono",Consolas,monospace !important; background:#07090c !important; color:#dce6f5 !important; resize:vertical; tab-size:2; }
 .jvm-presets { flex-wrap:wrap; gap:6px; }
 .ports-footer-actions { flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; }
-   
+
    .mc-7 { }
-   
+
    .mc-f { }
 .mc-bold { font-weight:700; } .mc-italic { font-style:italic; } .mc-under { text-decoration:underline; } .mc-strike { text-decoration:line-through; }
 
@@ -1313,33 +1253,20 @@ footer { font-size:11px; }
 .meta-item { border-left-color:var(--line-subtle); font-size:12px; color:var(--muted); }
 .meta-item.meta-type { color:var(--secondary); }
 .meta-item.meta-uptime,.meta-item.meta-uptime .icon { color:var(--muted); }
-.card-connection { background:var(--inset); border-color:transparent; border-radius:8px; }
 
-.card-address-host { font-family:var(--mono); font-size:12px; color:var(--text); }
-.card-address-placeholder { font-family:var(--sans); font-size:12px; color:var(--muted); }
-.card-link-domain { font-family:var(--sans); font-size:12px; }
-.card-service-heading strong { font-size:12px; color:var(--secondary); }
-.card-service-heading small { font-size:11px; }
-.card-service:nth-child(even) { border-color:var(--line-subtle); }
-.card-port { padding:2px 6px; border-color:transparent; border-radius:5px; background:#ffffff0a; color:var(--muted); font-size:11px; letter-spacing:0; }
-.card-port b { font-family:var(--mono); font-size:11px; color:var(--secondary); }
-
-.card-resource-heading { font-size:11px; font-weight:500; letter-spacing:0; color:var(--muted); }
-.card-resource-heading::after { content:none; }
 .card-stat { background:var(--inset); border-color:transparent; border-radius:8px; }
 .card-stat:last-child { border-right-color:transparent; }
 .card-stat-label { font-size:11px; font-weight:500; color:var(--muted); }
 .card-stat > strong { font-size:16px; font-weight:600; letter-spacing:-.01em; }
 .card-stat > small { font-size:11px; }
 
-.card-quick .icon-button, .card-open { min-height:32px; }
-.card-quick .icon-button:hover { background:#ffffff0a; border-color:transparent; }
+.card-open { min-height:32px; }
+
 .card-open { font-size:12px; color:var(--secondary); }
 .service-toggle { border-color:#79c7ad40; }
 .service-toggle:hover { border-color:#79c7ad66; }
 .service-toggle.is-running { background:var(--surface-raised); border-color:var(--line); color:var(--text); }
 .service-toggle.is-running:hover { background:#df9ba414; border-color:#df9ba455; color:#f0bcc4; }
-.card-alert { border-radius:8px; font-size:12px; }
 
 /* Status marker on a card: a plain dot, the label appears on hover or focus. */
 .dash-card .status,.dash-card .status.running,.dash-card .status.starting,.dash-card .status.retrying,.dash-card .status.stopping,.dash-card .status.preparing,.dash-card .status.error,.dash-card .status.external,.dash-card .status.unhealthy,.dash-card .status.partial,.dash-card .status.unverified { background:transparent; border-color:transparent; }
@@ -1380,7 +1307,7 @@ dialog { border-color:var(--line); }
 
 @media (max-width:760px) {
 
-.card-quick .icon-button, .card-open { min-height:40px; }
+.card-open { min-height:40px; }
 }
 
 /* ==========================================================================
@@ -1480,7 +1407,6 @@ button.strip-state[aria-pressed="true"] { box-shadow:inset 0 0 0 1.5px currentCo
 
 /* ---------- Project rows ---------- */
 .project-rows .project-list { display:block; padding:0; }
-.project-row { --row-cols:minmax(180px,2.2fr) 128px minmax(130px,1.4fr) 112px 124px 136px; grid-template-columns:var(--row-cols); column-gap:14px; align-items:center; }
 
 .row-group-head { display:flex; align-items:center; flex-wrap:wrap; gap:4px 10px; margin:0 0 4px; }
 .row-group-head h2 { display:inline-flex; align-items:center; margin:0; }
@@ -1492,21 +1418,10 @@ button.strip-state[aria-pressed="true"] { box-shadow:inset 0 0 0 1.5px currentCo
 .row-group-actions .icon-button .icon { width:13px; height:13px; }
 .row-group-actions .icon-button.is-stop:hover { color:#f0bcc4; }
 
-.project-row { cursor:pointer; }
-
-.project-row.state-stopped .dash-card-icon,.project-row.state-stopped .row-metric { opacity:.55; }
-.row-main { display:flex; align-items:center; min-width:0; }
-.row-main .dash-card-icon { flex:none; }
-.row-main .dash-card-icon .icon { width:15px; height:15px; }
-.row-title { display:flex; min-width:0; }
 .row-name { flex:0 1 auto; min-width:0; max-width:100%; padding:0; border:0; background:none; color:var(--text); text-align:left; cursor:pointer; }
 .row-name strong { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .row-name:hover strong { text-underline-offset:3px; }
-.row-meta { flex:0 100 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
-.project-row .status,.project-row .status.running,.project-row .status.starting,.project-row .status.retrying,.project-row .status.stopping,.project-row .status.preparing,.project-row .status.error,.project-row .status.external,.project-row .status.unhealthy,.project-row .status.partial,.project-row .status.unverified { gap:7px; padding:0; border-color:transparent; background:transparent; font-size:12.5px; font-weight:550; white-space:nowrap; }
-
-.project-row .status.stopped { color:var(--muted); }
 /* A running project shows its green dot and uptime; the word only appears when something is different. */
 
 .row-address { min-width:0; font-size:12.5px; }
@@ -1517,7 +1432,7 @@ button.strip-state[aria-pressed="true"] { box-shadow:inset 0 0 0 1.5px currentCo
 .row-address-none { font-size:12px; color:var(--muted); }
 .row-address .text-button { min-height:0; padding:0; font-size:12.5px; }
 .row-metric { display:flex; align-items:center; min-width:0; }
-.row-metric-label { font-size:12px; color:var(--muted); }
+
 .row-metric strong { flex:none; font-variant-numeric:tabular-nums; white-space:nowrap; }
 
 .row-metric .spark { flex:1; min-width:0; height:20px; }
@@ -1525,18 +1440,7 @@ button.strip-state[aria-pressed="true"] { box-shadow:inset 0 0 0 1.5px currentCo
 
 .row-actions .icon-button:disabled { opacity:.3; cursor:default; }
 
-.row-detail { grid-column:1 / -1; display:grid; gap:6px; min-width:0; margin-bottom:5px; cursor:default; }
-
 /* A running action takes one line in the list: title, steps, then the ways out. */
-.row-detail .project-action-status { grid-template-columns:auto minmax(140px,1fr) auto auto; }
-.row-detail .project-action-heading { grid-column:1; grid-row:1; }
-.row-detail .project-action-heading strong { font-size:13px; }
-.row-detail .action-steps { grid-column:2; grid-row:1; }
-.row-detail .action-steps > li > span { height:3px; margin-bottom:4px; }
-.row-detail .project-action-status > .text-button { grid-row:1; margin:0; min-height:0; }
-.row-detail .project-action-status > p,.row-detail .project-action-status > :not(.project-action-heading):not(.action-steps):not(.text-button) { grid-column:1 / -1; margin:0; font-size:12px; }
-.row-detail .card-alert { flex-wrap:wrap; }
-.row-detail .card-alert > span { flex:1; }
 
 /* ---------- Project page: the hero is a one-line header ---------- */
 .bento-tile.bento-hero { display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-bottom:12px; padding:0 0 12px; border:0; border-bottom:1px solid var(--line-subtle); border-radius:0; background:none; }
@@ -1712,14 +1616,13 @@ details.panel.network-map > summary,details.panel.advanced-network > summary { p
 
 /* ---------- Narrower screens ---------- */
 @media (max-width:1280px) {
-  .project-row { --row-cols:minmax(170px,2fr) 128px minmax(120px,1.3fr) 56px 74px 136px; }
-  
+
   .bento-tabbed.tab-overview .bento-health,.bento-tabbed.tab-overview .bento-console,.bento-tabbed.tab-overview .bento-history,.bento-tabbed.tab-overview .bento-ports,.bento-tabbed.tab-settings .bento-behavior,.bento-tabbed.tab-settings .bento-settings { grid-column:span 12; }
 }
 @media (max-width:1040px) {
-  .project-row { --row-cols:minmax(170px,1fr) 128px 56px 74px 136px; }
+
   .row-address { display:none; }
-  
+
 }
 @media (max-width:950px) {
   .sidebar { padding:6px 12px; scrollbar-width:none; background:var(--canvas); border-bottom-color:var(--line-subtle); }
@@ -1738,7 +1641,7 @@ details.panel.network-map > summary,details.panel.advanced-network > summary { p
   .sidebar .nav-item.nav-settings { margin-left:0; }
 }
 @media (max-width:760px) {
-  
+
   .page-heading .page-tabs { order:3; flex:0 0 100%; }
   .heading-title:has(+ .page-tabs) { margin-right:auto; }
   .heading-tools .search-field { width:150px; }
@@ -1776,8 +1679,6 @@ details.panel.network-map > summary,details.panel.advanced-network > summary { p
 
 /* Usage of a project that is not running is zero, so the status gets the line to itself. */
 
-.row-detail { margin-top:8px; }
-
 }
 @media (max-width:600px) {
   .sidebar { inset:auto 0 0 0; z-index:30; display:flex; flex-direction:row; align-items:stretch; gap:0; width:100%; padding:4px 6px calc(4px + env(safe-area-inset-bottom)); overflow:visible; border-top:1px solid var(--line-subtle); border-bottom:0; }
@@ -1785,7 +1686,7 @@ details.panel.network-map > summary,details.panel.advanced-network > summary { p
   .sidebar .nav-item.nav-settings { margin-left:0; }
   .sidebar .nav-item > span[data-icon] { display:block; }
   .sidebar .nav-item .icon { width:21px; height:21px; }
-  
+
   .nav-full { display:none; }
   .nav-short { display:inline; }
   .sidebar .nav-alert { position:absolute; top:3px; left:calc(50% + 5px); }
@@ -1816,7 +1717,7 @@ details.panel.network-map > summary,details.panel.advanced-network > summary { p
 @media (min-width:601px) {
   .sidebar { inset:0 0 auto 0; z-index:20; display:flex; flex-direction:row; align-items:center; gap:4px; width:auto; padding:0 max(20px,calc((100vw - 1200px) / 2)); overflow:visible; border-right:0; }
   .brand { flex:none; justify-content:center; margin:0 14px 0 0; }
-  
+
   .brand > span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   .workspace { display:none; }
   .sidebar nav { display:flex; flex-direction:row; align-items:center; gap:2px; flex:1 1 auto; width:auto; min-width:0; }
@@ -1865,18 +1766,9 @@ footer > span:first-child { visibility:hidden; }
 .row-group-head { min-height:24px; padding:0 2px; }
 
 .row-list { display:grid; overflow:visible; border:0; border-radius:0; background:none; }
-.project-row { display:flex; flex-wrap:wrap; align-items:center; gap:0 8px; padding:10px 10px 9px 12px; border:1px solid var(--line-subtle); background:var(--surface); box-shadow:none; }
-.project-row + .project-row { border-top:1px solid var(--line-subtle); }
-.project-row:hover { border-color:var(--line); background:var(--surface-raised); }
-.project-row.state-error,.project-row.state-unhealthy { border-color:#d98c9366; box-shadow:none; }
-.project-row.is-action-active { border-color:#aeb9d066; box-shadow:none; }
-.project-row::before { content:""; order:3; flex:0 0 100%; }
-.row-main { order:1; flex:1 1 0; gap:10px; }
-.row-main .dash-card-icon,.row-main .dash-card-icon.game,.row-main .dash-card-icon.bot,.row-main .dash-card-icon.self { width:28px; height:28px; border:0; background:#ffffff0a; color:var(--secondary); }
-.row-title { flex-direction:column; align-items:flex-start; gap:0; }
 
 .row-name:hover strong { text-decoration:none; }
-.row-meta { max-width:100%; font-size:11.5px; line-height:1.3; }
+
 .row-actions { display:contents; }
 .row-actions .service-toggle.is-icon { order:2; margin:0; border-color:var(--line); color:var(--secondary); }
 .row-actions .service-toggle.is-icon:hover { background:var(--surface-hover); color:var(--text); }
@@ -1886,40 +1778,25 @@ footer > span:first-child { visibility:hidden; }
 .row-actions .icon-button .icon { width:14px; height:14px; }
 .row-actions .icon-button:disabled { display:none; }
 
-.project-row:hover .icon-button,.project-row:focus-within .icon-button { opacity:1; }
-
-.project-row .status { font-size:12px; font-weight:500; }
-
-.project-row .status > span { width:7px; height:7px; }
 .row-metric { order:5; flex:none; gap:0; margin-top:6px; }
-.row-metric .spark,.row-metric-label { display:none; }
+.row-metric .spark { display:none; }
 .row-metric strong,.row-metric[data-stat="memory"] strong { min-width:0; font-size:12px; font-weight:400; color:var(--muted); }
-.project-row:not(.state-running):not(.state-starting) .row-metric { display:none; }
+
 .row-address { order:6; flex:none; margin:6px 0 0 auto; }
 .row-address .text-button,.row-address .row-address-none { display:none; }
 .row-address-link { display:grid; place-items:center; width:26px; height:26px; border-radius:6px; }
 .row-address-link span { display:none; }
 .row-address-link .icon { width:14px; height:14px; }
 .row-address-link:hover { background:#ffffff0a; }
-.row-detail { order:8; flex:0 0 100%; margin:8px 0 0; }
-
-.row-detail .action-steps { margin:8px 0; }
-.row-detail .project-action-status > .text-button + .text-button { margin-left:12px; }
 
 @media (max-width:760px) {
   main { padding:12px 14px 20px; }
-  
+
 }
 .row-list { align-items:start; }
 
 /* Hovering a tile swaps its usage figures for the logs and restart buttons. */
 .row-actions .icon-button { display:none; opacity:1; }
-@media (hover:hover) {
-  .project-row:hover .row-actions .icon-button:not(.row-open):not(:disabled),.project-row:focus-within .row-actions .icon-button:not(.row-open):not(:disabled) { display:inline-grid; place-items:center; }
-  .project-row:hover .row-metric,.project-row:focus-within .row-metric { display:none; }
-}
-.project-row.is-self .row-actions .icon-button:not(.row-open) { display:inline-grid; place-items:center; order:2; width:30px; height:30px; margin:0; }
-.project-row.is-self:hover .row-metric,.project-row.is-self:focus-within .row-metric { display:flex; }
 
 /* ---------- Colour only where it carries state ---------- */
 
@@ -1948,7 +1825,7 @@ option { background:var(--surface); }
 .row-actions .service-toggle.is-icon.is-running:hover,.row-actions .service-toggle.is-icon.is-running:hover .icon { color:var(--danger); }
 meter::-webkit-meter-optimum-value { background:#8b8c94; }
 meter::-webkit-meter-bar { background:#ffffff12; }
-.project-row .row-address { display:block; }
+
 .resource-chart ~ .bento-muted { display:none; }
 
 /* ==========================================================================
@@ -1956,25 +1833,7 @@ meter::-webkit-meter-bar { background:#ffffff12; }
    ========================================================================== */
 /* Every project tile is the same size. A project that needs attention or is busy
    leads its group and shows the reason on its second line, in place of the usage figures. */
-.project-row { min-height:85px; align-content:space-between; }
-.row-title { justify-content:center; min-height:28px; }
-.project-row:has(.row-detail) { order:-1; }
-.project-row:has(.row-detail) .row-metric { display:none !important; }
-.project-row:has(.row-detail) .row-detail { order:5; flex:1 1 0; min-width:0; margin:6px 0 0; }
-.row-detail .card-alert,.row-detail .project-action-status,.row-detail .project-update-status { display:flex; align-items:center; gap:6px; min-width:0; margin:0; padding:0; border:0; background:none; font-size:12px; line-height:26px; white-space:nowrap; overflow:hidden; }
-.row-detail .card-alert > span,.row-detail .project-action-heading strong { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.row-detail .card-alert .icon { flex:none; width:13px; height:13px; }
-.row-detail .project-action-heading { display:flex; align-items:center; gap:6px; min-width:0; margin:0; font-size:12px; }
-.row-detail .project-action-heading strong { font-weight:500; }
-.row-detail .project-action-heading .action-indicator { flex:none; width:auto; height:auto; padding:0; background:none; }
-.row-detail .project-action-heading .icon { width:13px; height:13px; }
-.row-detail .project-action-status > :not(.project-action-heading) { display:none; }
-.row-detail > * + * { display:none; }
 
-.row-detail .project-action-heading { flex-wrap:nowrap; }
-.row-detail .project-action-heading small { display:none; }
-
-.row-main { min-height:32px; }
 html { scrollbar-gutter:stable; }
 /* Monitoring: the three charts line up */
 .network-current-rates { gap:8px; margin-bottom:8px; }
@@ -2022,7 +1881,7 @@ textarea { border-radius:var(--ctl-radius); font-size:13px; }
 .segmented button:hover { color:var(--text); background:var(--surface-hover); }
 
 /* Cards: one radius and one padding */
-.panel,.bento-tile,.settings-panel,.activity-panel,.project-port,.provider-card,.domain-card,.project-row,.empty-state { border-radius:var(--card-radius); }
+.panel,.bento-tile,.settings-panel,.activity-panel,.project-port,.provider-card,.domain-card,.empty-state { border-radius:var(--card-radius); }
 .bento-tile,.settings-panel { padding:var(--card-pad); }
 
 .panel-heading { min-height:48px; padding:8px var(--card-pad); gap:var(--gap); }
@@ -2070,11 +1929,6 @@ textarea { border-radius:var(--ctl-radius); font-size:13px; }
 .heading-tools .icon-button, .row-group-actions .icon-button { width:var(--ctl); height:var(--ctl); min-height:var(--ctl); padding:0; }
 
 /* Project tiles: the second line is always one control high, so hover actions never grow the tile. */
-.project-row { row-gap:0; }
-
-.project-row > .row-address, .project-row > .row-metric, .project-row > .row-actions > *, .project-row > .row-detail { margin-top:0 !important; min-height:var(--ctl); align-self:center; }
-.project-row > .row-address, .project-row > .row-metric { display:flex; align-items:center; }
-.project-row:has(.row-detail) .row-detail { margin-top:0; }
 
 /* Project icons (favicon, server-icon.png, bot avatar): fill the tile, keep the glyph until the image has loaded. */
 .dash-card-icon { position:relative; overflow:hidden; }
@@ -2130,13 +1984,12 @@ button,a,input,select,textarea,summary,.button,.icon-button,.service-toggle,.pag
 .button.primary:hover:not(:disabled) { filter:brightness(1.08); }
 
 /* Cards and tiles lift slightly under the pointer */
-.project-row,.bento-tile,.panel,.domain-card,.provider-card,.choice,.bento-shortcut {
+.bento-tile,.panel,.domain-card,.provider-card,.choice,.bento-shortcut {
   transition:border-color var(--t2) var(--ease),background-color var(--t2) var(--ease),box-shadow var(--t3) var(--ease),transform var(--t3) var(--ease);
 }
 @media (hover:hover) {
-  .project-row:hover,.domain-card:hover,.provider-card:hover,.choice:hover,.bento-shortcut:hover { transform:translateY(-1px); box-shadow:0 6px 18px -10px #000c; }
+  .domain-card:hover,.provider-card:hover,.choice:hover,.bento-shortcut:hover { transform:translateY(-1px); box-shadow:0 6px 18px -10px #000c; }
 }
-.project-row:active { transform:translateY(0) scale(.995); transition-duration:.08s; }
 
 /* Page changes: content settles in, block by block */
 #main.page-enter > * { animation:haven-rise var(--t3) var(--ease) backwards; }
@@ -2170,27 +2023,17 @@ meter, progress, .strip-meter i, .uptime-bar { transition:width .5s var(--ease),
 
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; animation-delay:0s !important; transition-duration:.01ms !important; }
-  .project-row:hover,.domain-card:hover,.provider-card:hover,.choice:hover,.bento-shortcut:hover { transform:none; }
+  .domain-card:hover,.provider-card:hover,.choice:hover,.bento-shortcut:hover { transform:none; }
 }
 /* Project tiles: a line with the address (link, join address or "Link domain") and every port, under the name. */
-.project-row > .row-address { order:3; flex:0 0 100%; display:flex; align-items:center; gap:8px; min-width:0; min-height:0; margin:6px 0 0 !important; font-size:12px; }
-.project-row::before { height:0; }
+
 .row-address-main { display:flex; }
-.project-row .row-address-link { display:inline-flex; width:auto; height:auto; gap:4px; border-radius:0; font-size:12px; }
-.project-row .row-address-link span { display:block; }
-.project-row .row-address-link .icon { width:12px; height:12px; }
-.project-row .row-address-link:hover { background:none; }
-.project-row .row-address .text-button,.project-row .row-address .row-address-none { display:inline; font-size:12px; color:var(--muted); }
-.project-row .row-address .text-button:hover { color:var(--accent); }
+
 .row-ports { display:flex; gap:4px; min-width:0; margin-left:auto; }
 .row-port { flex:none; display:inline-flex; align-items:center; gap:4px; font-family:var(--mono); line-height:16px; }
 .row-port b { font-size:9.5px; letter-spacing:.04em; }
 
 /* Project tiles take the colour of their state: green running, grey off, red crashed, orange needs attention, blue busy. */
-.row-list .project-row { --tone:#7f838f; --tint:4%; background:color-mix(in srgb,var(--tone) var(--tint),var(--surface)); border-color:color-mix(in srgb,var(--tone) 28%,var(--line-subtle)); }
-.row-list .project-row:hover { background:color-mix(in srgb,var(--tone) calc(var(--tint) + 3%),var(--surface-raised)); border-color:color-mix(in srgb,var(--tone) 45%,var(--line)); }
-
-.row-list .project-row.state-stopped .row-name strong { color:var(--secondary); }
 
 /* ==========================================================================
    Dark theme: system colours, SF type, translucent toolbar, segmented tabs, grouped cards
@@ -2220,7 +2063,7 @@ body { font-family:var(--sans); color:var(--text); letter-spacing:-.008em; -webk
 }
 @media (max-width:600px) {
   .sidebar { border-color:var(--hairline); }
-  
+
 }
 .nav-alert { font-weight:600; }
 
@@ -2259,16 +2102,13 @@ input.preference-switch { border:0; background:#78788052; }
 input.preference-switch::before { background:#fff; box-shadow:0 3px 8px #00000026,0 3px 1px #0000000f; }
 
 /* Grouped surfaces */
-.panel,.stat-card,.provider-card,.analytics-toolbar,.bento-tile,.maintenance-list,.maintenance-haven,.settings-panel,.row-list .project-row,.uptime-row,.project-port { border-color:var(--hairline); border-radius:var(--card-radius); background-color:var(--surface); box-shadow:none; }
+.panel,.stat-card,.provider-card,.analytics-toolbar,.bento-tile,.maintenance-list,.maintenance-haven,.settings-panel,.uptime-row,.project-port { border-color:var(--hairline); border-radius:var(--card-radius); background-color:var(--surface); box-shadow:none; }
 .bento-tile-head h2,.panel-heading h2,.row-group-head h2 { color:var(--muted); text-transform:none; }
 
-.bento-muted,.fine-print,.row-meta,.muted { color:var(--muted); }
+.bento-muted,.fine-print,.muted { color:var(--muted); }
 
 /* Project tiles keep their state colour, in Apple system colours */
 
-.row-list .project-row.state-starting,.row-list .project-row.state-stopping,.row-list .project-row.state-preparing,.row-list .project-row.is-action-active { }
-.row-list .project-row.state-unhealthy .status,.row-list .project-row.state-unhealthy .status-label,.row-list .project-row.state-external .status,.row-list .project-row.state-external .status-label { color:#ffb340; }
-.row-list .project-row.state-error .status,.row-list .project-row.state-error .status-label { color:#ff6961; }
 .row-port { border:0; color:var(--secondary); }
 
 /* Status colours */
@@ -2292,8 +2132,7 @@ dialog { -webkit-backdrop-filter:saturate(180%) blur(30px); backdrop-filter:satu
 .toast { border:1px solid var(--hairline); border-radius:12px; background:#2c2c2ef2; color:var(--text); -webkit-backdrop-filter:blur(24px); backdrop-filter:blur(24px); box-shadow:0 12px 32px #00000080; }
 footer { color:var(--muted); }
 /* Apple dark fixes: tinted tiles stay tinted, segmented control hugs its content */
-.row-list .project-row { background-color:color-mix(in srgb,var(--tone) var(--tint),var(--surface)); border-color:color-mix(in srgb,var(--tone) 22%,var(--hairline)); }
-.row-list .project-row:hover { background-color:color-mix(in srgb,var(--tone) var(--tint),var(--surface-raised)); }
+
 .page-heading.has-tabs .page-tabs { flex:0 0 auto; display:inline-flex; margin-right:auto; }
 /* ==========================================================================
    Type scale, material depth, widget-style tiles, inset grouped lists
@@ -2320,28 +2159,7 @@ h1,h2,h3,strong,b,.row-name { font-weight:600; }
 
 /* Project tiles: widget style. Flat state tint, hairline edge, soft shadow */
 
-.row-list .project-row {
-  border:0 !important;
-  background:color-mix(in srgb,var(--tone) var(--tint),var(--surface)) !important;
-  box-shadow:0 0 0 .5px color-mix(in srgb,var(--tone) 26%,#ffffff12) inset,0 1px 2px #0000004d,0 6px 18px #00000038 !important;
-}
-.row-list .project-row:hover { background:color-mix(in srgb,var(--tone) var(--tint),#232325) !important; }
-@media (prefers-reduced-motion:no-preference) {
-  
-  .row-list .project-row:hover { transform:translateY(-1px); }
-}
-
-.row-list .project-row.state-stopped .row-name { color:var(--secondary); }
-.row-list .project-row .row-name { font-size:14px; letter-spacing:-.012em; color:var(--text); }
-.row-list .project-row .row-meta,.row-list .project-row .row-main small { font-size:11.5px; color:var(--muted); }
-.row-list .project-row .row-metric { font-variant-numeric:tabular-nums; color:var(--secondary); font-size:12px; }
-.row-main .dash-card-icon,.row-main .dash-card-icon.game,.row-main .dash-card-icon.bot,.row-main .dash-card-icon.self { box-shadow:0 0 0 .5px #ffffff1f inset,0 1px 2px #00000059; }
-
 /* Round tile controls like macOS toolbar buttons */
-.row-list .project-row .row-actions .icon-button,.row-list .project-row .row-actions .service-toggle { width:28px; height:28px; min-width:28px; min-height:28px; padding:0; border:0 !important; color:var(--secondary); }
-.row-list .project-row .row-actions .icon-button:hover,.row-list .project-row .row-actions .service-toggle:hover { color:var(--text); }
-.row-list .project-row .row-actions .icon { width:14px; height:14px; }
-.row-list .project-row.state-stopped .row-actions .service-toggle,.row-list .project-row.state-error .row-actions .service-toggle { background:#30d15829; color:#30d158; }
 
 /* Chips */
 .row-port { box-shadow:0 0 0 .5px #ffffff14 inset; font-size:10.5px; padding:1px 6px; }
@@ -2388,7 +2206,7 @@ dialog .panel,dialog [class*=card] { box-shadow:0 0 0 .5px #ffffff12 inset; bord
 dialog [class*=card]:hover { background:#ffffff0f; }
 /* No gradients: flat fills only */
 .project-card.dash-card,.project-card.dash-card.haven-self-card { background:var(--surface); }
-.card-resource-heading::after { background:var(--separator); }
+
 main:empty::before,main:empty::after { background:var(--surface); }
 
 /* ==========================================================================
@@ -2416,17 +2234,17 @@ main:empty::before,main:empty::after { background:var(--surface); }
   .sidebar nav::before { content:"Manage"; display:block; font-weight:600; color:var(--muted); }
   .sidebar .nav-item { flex:none; flex-direction:row; justify-content:flex-start; align-items:center; gap:9px; width:100%; margin:0; padding:0 8px 0 10px; font-size:13px; box-shadow:none; }
   .sidebar .nav-item .icon { width:16px; height:16px; }
-  
+
   .sidebar .nav-item.active { box-shadow:none; }
-  
+
   .sidebar .nav-text { flex:1 1 auto; min-width:0; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .nav-full { display:inline; }
   .nav-short { display:none; }
   .sidebar .nav-count { display:inline; margin-left:auto; font-size:12px; font-weight:500; color:var(--muted); font-variant-numeric:tabular-nums; }
-  
+
   .sidebar .nav-alert { position:static; display:inline-grid; place-items:center; min-width:18px; height:18px; padding:0 5px; border-radius:9px; font-size:11px; }
   .sidebar .nav-count + .nav-alert { margin-left:6px; }
-  
+
   .sidebar .nav-item.nav-settings { margin:auto 0 0; }
 
   .sidebar-bottom { display:block; flex:none; width:auto; margin:10px 0 0; padding:10px 10px 0; }
@@ -2445,12 +2263,8 @@ main:empty::before,main:empty::after { background:var(--surface); }
 /* Tiles: room for names, nothing clipped */
 .row-list { grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); align-items:stretch; }
 
-.project-row .row-name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.project-row > .row-address { flex-wrap:wrap; row-gap:5px; padding-left:38px; }
 .row-address-main { flex:1 1 auto; min-width:0; overflow:hidden; }
-.project-row .row-address-link { min-width:0; max-width:100%; }
-.project-row .row-address-link span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.project-row .row-address .text-button,.project-row .row-address .row-address-none { white-space:nowrap; }
+
 .row-ports { flex:0 0 auto; flex-wrap:wrap; justify-content:flex-end; max-width:100%; overflow:visible; }
 @media (min-width:720px) and (max-width:999px) {
   .sidebar .brand { display:flex; flex:none; margin:0 10px 0 0; }
@@ -2477,20 +2291,9 @@ body { font-variant-numeric:tabular-nums; }
 
 /* Tiles: neutral card, state in a left edge and a light tint */
 
-.row-list .project-row {
-  background:color-mix(in srgb,var(--tone) var(--tint),var(--surface)) !important;
-}
-.row-list .project-row:hover { background:color-mix(in srgb,var(--tone) var(--tint),var(--surface-raised)) !important; }
-.row-list .project-row.state-running,.row-list .project-row.state-unverified { --tone:var(--success); }
-.row-list .project-row.state-stopped { --tone:#4b4f58; --tint:0%; }
-.row-list .project-row.state-error,.row-list .project-row.state-crashed { --tone:var(--danger); }
-.row-list .project-row.state-unhealthy,.row-list .project-row.state-external,.row-list .project-row.state-partial,.row-list .project-row.state-retrying { --tone:var(--warning); --tint:9%; }
-.row-list .project-row.state-starting,.row-list .project-row.state-stopping,.row-list .project-row.state-preparing,.row-list .project-row.is-action-active { --tone:var(--accent); --tint:10%; }
-
 /* ⋯ menu button: always reachable, right next to the power toggle */
 .row-actions .icon-button.row-more { display:inline-grid !important; place-items:center; order:2; margin:0 0 0 4px; opacity:1; color:var(--muted); }
 .row-actions .icon-button.row-more[aria-expanded="true"] { background:#ffffff26 !important; color:var(--text); }
-.project-row.is-self .row-actions .icon-button.row-more { order:2; width:28px; height:28px; }
 
 /* Dialogs */
 
@@ -2511,7 +2314,7 @@ dialog .panel,dialog [class*=card] { border-radius:var(--r-panel); }
   .sidebar .nav-item .icon { color:var(--muted); }
 
 .sidebar .nav-item.active::before { position:absolute; left:-10px; top:6px; bottom:6px; width:2px; border-radius:0 2px 2px 0; background:var(--accent); }
-  
+
   .sidebar .nav-item.active .nav-count { color:var(--muted); }
 
 .sidebar-bottom { box-shadow:0 -1px 0 var(--hairline); }
@@ -2631,9 +2434,9 @@ dialog.palette::backdrop { background:#00000080; }
 
 @media (max-width:600px) {
   dialog.palette { margin:10px auto auto; max-height:calc(100vh - 20px); }
-  
+
   .palette-text { flex-direction:column; gap:1px; }
-  
+
 }
 
 /* --------------------------------------------------------------------------
@@ -2695,7 +2498,7 @@ dialog.palette::backdrop { background:#00000080; }
 .sk-num { width:38%; height:20px; border-radius:4px; background:#ffffff0d; }
 
 .skeleton-lines { gap:9px; padding:4px 0; }
-.skeleton-cards { grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); }
+
 .sk-card { display:grid; grid-template-columns:28px 1fr; gap:8px 12px; align-items:center; padding:14px; }
 .sk-card .sk-dot { grid-row:span 2; }
 .skeleton-stats { grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); }
@@ -2731,14 +2534,9 @@ main:empty + .boot-skeleton { display:grid; gap:16px; margin:0 auto; padding:20p
   .row-menu[data-side="top"] { transform-origin:bottom right; animation:haven-menu-up var(--t2,.2s) var(--ease,ease-out) both; }
   dialog.palette[open] { animation:haven-palette var(--t2,.2s) var(--ease,ease-out) both; }
   dialog.palette[open]::backdrop { animation:haven-backdrop var(--t2,.2s) ease-out both; }
-  
+
   .row-menu-item,.palette-item,.attention-link,.side-meter,.quick-open,.attention-item,.sidebar .nav-item { transition:background-color var(--t1,.12s),color var(--t1,.12s),border-color var(--t1,.12s); }
-  .page-enter .row-list > .project-row { animation:haven-rise var(--t3,.34s) var(--ease,ease-out) both; }
-  .page-enter .row-list > .project-row:nth-child(2) { animation-delay:.03s; }
-  .page-enter .row-list > .project-row:nth-child(3) { animation-delay:.06s; }
-  .page-enter .row-list > .project-row:nth-child(4) { animation-delay:.09s; }
-  .page-enter .row-list > .project-row:nth-child(5) { animation-delay:.12s; }
-  .page-enter .row-list > .project-row:nth-child(n+6) { animation-delay:.15s; }
+
   .page-enter .attention-panel { animation:haven-rise var(--t3,.34s) var(--ease,ease-out) both; }
   .sidebar-attention:not([hidden]) { animation:haven-fade var(--t2,.2s) ease-out both; }
 }
@@ -2752,31 +2550,9 @@ main:empty + .boot-skeleton { display:grid; gap:16px; margin:0 auto; padding:20p
    ● status / uptime ........ cpu  memory
    detail (activity, update, alert)
    -------------------------------------------------------------------------- */
-.row-list .project-row {
-  display:grid !important; grid-template-columns:minmax(0,1fr) auto auto;
-  grid-template-areas:"main actions actions" "addr addr addr" "status cpu mem" "detail detail detail";
-  column-gap:12px; row-gap:0; align-items:center; align-content:start; min-height:0; padding:12px 12px 12px 14px;
-}
-.row-list .project-row > * { margin:0 !important; }
-.row-list .project-row > .row-main { grid-area:main; min-width:0; }
-.row-list .project-row > .row-actions { grid-area:actions; display:flex !important; align-items:center; justify-content:flex-end; gap:4px; }
-.row-list .project-row > .row-actions > * { margin:0 !important; }
-.row-list .project-row .row-actions .icon-button:not(.row-more) { order:1; }
-.row-list .project-row .row-actions .service-toggle { order:2; }
-.row-list .project-row .row-actions .icon-button.row-more { order:3; }
-.row-list .project-row > .row-address { grid-area:addr; display:flex; align-items:center; gap:8px; min-width:0; padding:8px 0 0 38px; }
 
-.row-list .project-row > .row-metric { display:flex; }
-.row-list .project-row > .row-metric[data-stat="cpu"] { grid-area:cpu; }
-.row-list .project-row > .row-metric[data-stat="memory"] { grid-area:mem; }
-.row-list .project-row > .row-detail { grid-area:detail; min-width:0; padding-left:38px; }
-.row-list .project-row > .row-detail > * { margin-top:8px; }
-.row-list .project-row .row-detail .card-alert { font-size:12px; line-height:1.45; }
 /* Usage stays put on hover: the extra buttons appear up top instead */
-@media (hover:hover) {
-  .row-list .project-row:is(.state-running,.state-starting):is(:hover,:focus-within) .row-metric { display:flex; }
-}
-.row-list .project-row:not(.state-running):not(.state-starting) .row-metric { display:none; }
+
 /* Status: running shows uptime, everything else says its state in words */
 
 /* --------------------------------------------------------------------------
@@ -2784,8 +2560,7 @@ main:empty + .boot-skeleton { display:grid; gap:16px; margin:0 auto; padding:20p
    -------------------------------------------------------------------------- */
 .sidebar-attention[hidden],.sidebar-meters[hidden] { display:none !important; }
 main:has(.attention-panel:not(.is-folded)) .strip-state { display:none; }
-main:has(.attention-panel:not(.is-folded)) .row-list .project-row .card-alert:not(:has(button,a)) { display:none; }
-main:has(.attention-panel:not(.is-folded)) .row-list .project-row .card-alert > span { display:none; }
+
 .sidebar .nav-item.active .nav-count,.sidebar .nav-item.active .nav-alert { display:none; }
 .attention-head .attention-filter { margin-left:auto; font-size:12px; }
 
@@ -2794,14 +2569,13 @@ main:has(.attention-panel:not(.is-folded)) .row-list .project-row .card-alert > 
 /* Activity line already says what is happening; drop the lone status dot */
 
 /* Version is in the sidebar footer at desktop widths; don't repeat it on the Haven tile */
-@media (min-width:1000px) { .row-list .project-row.is-self .row-meta { display:none; } }
+
 /* Attention rows must never grow wider than the panel (long reasons on phones) */
 .attention-items { grid-template-columns:minmax(0,1fr); }
 .attention-item { min-width:0; }
 .attention-reason { max-width:100%; }
 /* A detail row that only holds a hidden alert takes no space */
-.row-list .project-row > .row-detail { min-height:0 !important; }
-main:has(.attention-panel:not(.is-folded)) .row-list .project-row > .row-detail:not(:has(> :not(.card-alert))):not(:has(.card-alert :is(button,a))) { display:none; }
+
 /* The sidebar 'Needs attention' list already carries the count; no second badge on the nav item */
 .sidebar:has(.sidebar-attention:not([hidden])) .nav-item .nav-alert { display:none; }
 
@@ -2891,17 +2665,7 @@ tbody tr:hover { background:#ffffff05; }
 .status:not(.row-status .status) { background:var(--fill); border:0; border-radius:6px; padding:3px 9px; font-weight:500; }
 
 /* Project tiles: flat card, state shown as a tinted fill (no edge line) */
-.row-list .project-row { border-radius:var(--r-panel); box-shadow:none !important; background:color-mix(in srgb,var(--tone) var(--tint),var(--surface)) !important; }
-.row-list .project-row:hover { background:color-mix(in srgb,var(--tone) var(--tint),var(--surface-raised)) !important; }
-.row-list .project-row.state-stopped { box-shadow:none !important; }
-.row-list .project-row.state-running,.row-list .project-row.state-unverified { --tint:7%; }
-.row-list .project-row.state-error,.row-list .project-row.state-crashed { --tint:13%; }
-.row-list .project-row:is(.state-unhealthy,.state-external,.state-partial,.state-retrying) { --tint:11%; }
-.row-list .project-row:is(.state-starting,.state-stopping,.state-preparing,.is-action-active) { --tone:var(--info); --tint:10%; }
-.row-list .project-row .row-actions .icon-button,.row-list .project-row .row-actions .service-toggle { background:#ffffff0d; border-radius:var(--r-control) !important; }
-.row-list .project-row .row-actions .icon-button:hover,.row-list .project-row .row-actions .service-toggle:hover { background:#ffffff1c; }
 
-.row-main .dash-card-icon,.row-main .dash-card-icon.game,.row-main .dash-card-icon.bot,.row-main .dash-card-icon.self { border-radius:8px; }
 .row-port { background:var(--fill); border-radius:6px; }
 
 /* Meters + menus pick up the accent */
@@ -2978,15 +2742,7 @@ dialog { border-radius:14px; background:var(--surface); box-shadow:0 0 0 1px var
 
 /* Tile bottom row: labelled values (CPU 2.5% · RAM 165 MB · Uptime 3h) instead of bare numbers */
 
-.row-list .project-row .row-metric-label { display:inline !important; font-weight:600; text-transform:uppercase; color:var(--muted); }
-.row-list .project-row .row-metric strong { min-width:0; }
-.row-list .project-row .row-metric .spark { display:none !important; }
-
 /* Tile footer: three small stat cells, label above value, so narrow tiles never overlap */
-.row-list .project-row > .row-metric { flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:2px; padding-top:10px; }
-
-.row-list .project-row .row-metric-label { font-size:9.5px; line-height:12px; letter-spacing:.07em; }
-.row-list .project-row .row-metric strong { line-height:16px; font-size:12px; font-weight:500; color:var(--secondary); white-space:nowrap; }
 
 .row-menu-item:focus-visible,.haven-dropdown-option:focus-visible,.help-card:focus-visible { outline:none !important; }
 
@@ -2996,84 +2752,22 @@ dialog { border-radius:14px; background:var(--surface); box-shadow:0 0 0 1px var
    / footer band with labelled actions and Details on the right.
    ========================================================================== */
 .row-list { gap:16px; }
-.row-list .project-row.project-row {
-  display:grid !important;
-  position:relative; min-height:0; overflow:hidden;
-  border-radius:var(--r-panel) !important;
-  background:var(--surface) !important; box-shadow:0 0 0 1px var(--hairline) inset !important;
-  transition:background-color .15s,box-shadow .15s;
-}
-.row-list .project-row.project-row:hover,.row-list .project-row.project-row:focus-within { background:var(--surface-raised) !important; box-shadow:0 0 0 1px var(--line) inset !important; }
-.row-list .project-row.project-row::after,.row-list .project-row.project-row::before { content:none !important; }
-.row-list .project-row.project-row > * { margin:0; min-width:0; }
 
 /* Head */
-.row-list .project-row.project-row > .row-main { grid-area:main; display:flex; align-items:center; gap:12px; }
-.row-list .project-row.project-row .dash-card-icon { width:40px; height:40px; flex:none; border-radius:10px !important; box-shadow:0 0 0 1px var(--hairline) inset; }
-.row-list .project-row.project-row .row-title { min-width:0; display:flex; flex-direction:column; gap:3px; }
-.row-list .project-row.project-row .row-name { padding:0; min-height:0; }
-.row-list .project-row.project-row .row-name strong { font-size:15px; line-height:20px; font-weight:600; letter-spacing:-.005em; color:var(--text); }
-.row-list .project-row.project-row .row-meta { display:flex; align-items:center; min-width:0; overflow:hidden; white-space:nowrap; font-size:12px; line-height:16px; color:var(--muted); }
-.row-list .project-row.project-row .row-meta > span { flex:0 1 auto; min-width:24px; overflow:hidden; text-overflow:ellipsis; }
-.row-list .project-row.project-row .row-meta > span + span::before { content:"·"; margin:0 7px; opacity:.6; }
-.row-list .project-row.project-row .row-uptime { display:inline-flex !important; min-width:0 !important; align-items:center; gap:4px; flex:none; overflow:visible !important; font-variant-numeric:tabular-nums; }
-.row-list .project-row.project-row .row-uptime .icon { width:12px; height:12px; }
 
 /* State: a ringed dot while running, a small word pill otherwise */
 
-.row-list .project-row.project-row .status.running { --dot:var(--success); }
-
-.row-list .project-row.project-row .status:is(.error,.crashed) { --dot:#f87171; }
-.row-list .project-row.project-row .status:is(.unhealthy,.partial,.retrying,.external,.unverified) { --dot:var(--warning); }
-.row-list .project-row.project-row .status:is(.starting,.stopping,.preparing) { --dot:var(--info); }
-.row-list .project-row.project-row .status.stopped { --dot:var(--muted); }
-
 /* The state word leads the meta line when it is not simply running */
-.row-list .project-row.project-row .row-meta .row-state { flex:none; min-width:0; font-weight:500; color:var(--muted); }
-.row-list .project-row.project-row .row-meta .row-state:is(.error,.crashed) { color:#f87171; }
-.row-list .project-row.project-row .row-meta .row-state:is(.unhealthy,.partial,.retrying,.external,.unverified) { color:var(--warning); }
-.row-list .project-row.project-row .row-meta .row-state.starting { color:var(--info); }
 
 /* Address: one inset box, domain on the left, port chips on the right */
-.row-list .project-row.project-row > .row-address { grid-area:addr; display:flex; align-items:center; min-height:40px; padding:8px 10px 8px 12px; flex-wrap:nowrap; border-radius:10px; background:#0000002e; box-shadow:0 0 0 1px var(--hairline) inset; }
-.row-list .project-row.project-row .row-address-main { flex:1 1 auto; overflow:hidden; display:flex; }
-.row-list .project-row.project-row .row-address-link { display:inline-flex; align-items:center; max-width:100%; min-height:0; padding:0; background:none; font-size:13px; line-height:18px; color:var(--secondary); }
-.row-list .project-row.project-row .row-address-link:hover { color:var(--text); }
-.row-list .project-row.project-row .row-address-link span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.row-list .project-row.project-row .row-address-link .icon { width:13px; height:13px; flex:none; color:var(--muted); }
-.row-list .project-row.project-row .row-address .text-button { min-height:0; padding:0; font-size:13px; }
-.row-list .project-row.project-row .row-ports { display:flex; flex:none; flex-wrap:nowrap; }
-.row-list .project-row.project-row .row-port { display:inline-flex; align-items:center; gap:5px; height:22px; border-radius:6px; background:var(--fill); box-shadow:none; font:500 11px/1 var(--mono,ui-monospace,monospace); color:var(--secondary); }
-.row-list .project-row.project-row .row-port::before { content:none; }
-.row-list .project-row.project-row .row-port b { display:inline; font-weight:500; color:var(--muted); }
 
 /* Detail (progress, problems, update notes) between address and usage */
-.row-list .project-row.project-row > .row-detail { grid-area:detail; }
 
 /* Usage: two inset cells with a label, a big value and the spark along the bottom */
-.row-list .project-row.project-row > .row-metric { display:flex !important; flex-direction:column; align-items:stretch; overflow:hidden; border-radius:10px; background:#0000002e; box-shadow:0 0 0 1px var(--hairline) inset; }
-.row-list .project-row.project-row > .row-metric[data-stat="cpu"] { grid-area:cpu; }
-.row-list .project-row.project-row > .row-metric[data-stat="memory"] { grid-area:mem; }
-.row-list .project-row.project-row .row-metric-label { align-items:center; gap:6px; margin:0; font-size:12px; line-height:16px; font-weight:500; letter-spacing:0; text-transform:none; color:var(--muted); }
-.row-list .project-row.project-row .row-metric-label .icon { width:13px; height:13px; flex:none; }
-.row-list .project-row.project-row .row-metric strong { display:block; font-weight:600; letter-spacing:-.01em; font-variant-numeric:tabular-nums; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.row-list .project-row.project-row .row-metric .spark { display:block !important; }
-
-.row-list .project-row.project-row:not(:is(.state-running,.state-unhealthy,.state-partial,.state-unverified,.state-retrying)) .row-metric strong { color:var(--muted); }
 
 /* Footer band: labelled actions left, Details right */
-.row-list .project-row.project-row > .row-actions { grid-area:actions; display:flex !important; flex-direction:row !important; justify-content:flex-start !important; flex-wrap:nowrap; align-items:center; gap:6px; opacity:1 !important; visibility:visible !important; }
-.row-list .project-row.project-row .row-actions :is(.icon-button,.service-toggle,.row-details) { display:inline-flex; align-items:center; justify-content:center; gap:6px; width:auto; height:30px; min-height:30px; padding:0 10px; border:0; border-radius:var(--r-control) !important; background:var(--fill); color:var(--secondary); font-size:12.5px; font-weight:500; line-height:1; white-space:nowrap; box-shadow:none; order:0 !important; flex:none; }
-.row-list .project-row.project-row .row-actions :is(.icon-button,.service-toggle,.row-details):hover { background:var(--fill-hover); color:var(--text); }
-.row-list .project-row.project-row .row-actions .icon { width:14px; height:14px; flex:none; }
-.row-list .project-row.project-row .row-actions .row-action-label { display:inline; }
+
 /* Restart lives in the ⋯ menu; the bar keeps the two everyday actions */
-.row-list .project-row.project-row .row-actions [data-action="restart"] { display:none !important; }
-.row-list .project-row.project-row { container-type:inline-size; }
-@container (max-width:250px) { .row-list .project-row.project-row .row-actions [data-action="logs"] .row-action-label { display:none; } .row-list .project-row.project-row .row-actions [data-action="logs"] { width:30px; padding:0; } }
-.row-list .project-row.project-row .row-actions :is(.icon-button,.service-toggle):not(:has(.row-action-label)) { width:30px; padding:0; background:transparent; color:var(--muted); }
-.row-list .project-row.project-row .row-actions :is(.icon-button,.service-toggle):not(:has(.row-action-label)):hover { background:var(--fill-hover); color:var(--text); }
-.row-list .project-row.project-row .row-actions .service-toggle:not(.is-running) { color:var(--success); }
 
 /* Needs attention: fold button */
 .attention-head .attention-fold { flex:none; width:28px; height:28px; min-height:28px; margin:-4px -6px -4px 4px; padding:0; background:transparent; color:var(--muted); border-radius:var(--r-control); }
@@ -3251,11 +2945,6 @@ dialog { border-radius:14px; background:var(--surface); box-shadow:0 0 0 1px var
 
 /* Tiles: spacing by margins so empty grid rows add no extra gap */
 
-.row-list .project-row.project-row > .row-address,
-.row-list .project-row.project-row > .row-detail:not(:empty),
-.row-list .project-row.project-row > .row-metric { margin-top:14px; }
-.row-list .project-row.project-row > .row-actions { margin-top:16px; }
-
 @media (max-width:600px) {
   #modal .server-detail .console-card .log-toolbar .inline { flex-wrap:wrap; gap:8px; }
   #modal .server-detail .console-card .log-toolbar .inline #log-filter { order:-1; flex:1 1 100%; }
@@ -3276,10 +2965,6 @@ dialog { border-radius:14px; background:var(--surface); box-shadow:0 0 0 1px var
    Small layout corrections and smoother motion
    ========================================================================== */
 /* Tile actions: the old hover rule (inline-grid) stacked icon over label */
-.row-list .project-row.project-row:is(:hover,:focus-within) .row-actions :is(.icon-button,.service-toggle,.row-details):not(.row-more):not([data-action="restart"]) { display:inline-flex; }
-.row-list .project-row.project-row .row-actions .row-action-label { white-space:nowrap; }
-@container (max-width:266px) { .row-list .project-row.project-row .row-actions [data-action="logs"] .row-action-label { display:none; } .row-list .project-row.project-row .row-actions [data-action="logs"] { width:30px; padding:0; } }
-@container (max-width:230px) { .row-list .project-row.project-row .row-actions .service-toggle .row-action-label { display:none; } .row-list .project-row.project-row .row-actions .service-toggle { width:30px; padding:0; } }
 
 /* Help "?": same quiet square control as its neighbours, not an outlined circle */
 .help-button,.page-heading .help-button,.bento-hero-actions .help-button { width:32px; height:32px; border-radius:var(--r-control); background:var(--fill); box-shadow:none; color:var(--secondary); font-size:13.5px; }
@@ -3316,9 +3001,7 @@ html { -webkit-tap-highlight-color:transparent; }
 .choice:active,
 .help-button:active { transform:scale(.97); transition-duration:.12s; }
   /* Tiles: one transition list */
-  .row-list .project-row,.row-list .project-row.project-row { transition:transform var(--t3) var(--ease),box-shadow var(--t3) var(--ease),background-color var(--t2) var(--ease) !important; }
-  .row-list .project-row:active { transform:translateY(0) scale(.995); transition-duration:.14s !important; }
-  .row-list .project-row.project-row .row-actions :is(.icon-button,.service-toggle,.row-details) { transition:background-color var(--t2) var(--ease),color var(--t2) var(--ease),transform var(--t2) var(--ease); }
+
   /* Sidebar items glide between states */
   .sidebar .nav-item,.sidebar .nav-item .icon { transition:background-color var(--t2) var(--ease),color var(--t2) var(--ease),box-shadow var(--t2) var(--ease),transform var(--t1) var(--ease); }
   /* Menus and popovers: softer pop with a touch of scale */
@@ -3337,7 +3020,7 @@ html { -webkit-tap-highlight-color:transparent; }
   .console-card { transition:box-shadow var(--t2) var(--ease); }
 }
 /* Metric labels: icon + word need a gap (an older !important rule made them inline) */
-.row-list .project-row.project-row .row-metric-label { display:flex !important; }
+
 /* Updates & backups: chips and status line up in columns instead of zigzagging */
 @media (min-width:761px) {
   .maintenance-project-heading .maintenance-chips { display:grid; grid-template-columns:96px 96px; gap:8px; }
@@ -3381,32 +3064,16 @@ input.preference-switch:not(:checked):hover { background:#ffffff2b; }
 .hero-lower > .panel { margin:0; }
 @media (max-width:600px) { #main { padding-left:16px; padding-right:16px; } }
 /* Tile layout: 16px edges, 12px rhythm, full-width footer */
-.row-list .project-row.project-row { padding:16px 16px 0 !important; row-gap:0 !important; column-gap:8px !important; }
-.row-list .project-row.project-row > .row-address { margin:12px 0 0 !important; }
-.row-list .project-row.project-row > .row-detail { margin:10px 0 0 !important; }
-.row-list .project-row.project-row > .row-detail:empty { display:none; }
-.row-list .project-row.project-row > .row-metric { margin:12px 0 0 !important; }
-.row-list .project-row.project-row > .row-actions { margin:12px -16px 0 !important; padding:10px 16px !important; border-radius:0 !important; background:#00000024 !important; box-shadow:inset 0 1px 0 #ffffff0d !important; }
 
-@container (max-width:300px) { .row-list .project-row.project-row .row-actions [data-haven-settings] .row-action-label { display:none; } .row-list .project-row.project-row .row-actions [data-haven-settings] { width:30px !important; min-width:30px; padding:0 !important; justify-content:center; } }
 /* Details sits at the right edge of the tile footer */
 
 /* Keyboard focus: cards and buttons light up, never a ring around a line of text */
-.row-list .project-row .row-name:focus-visible { outline:none !important; box-shadow:none !important; }
-.row-list .project-row.project-row:has(.row-name:focus-visible) { background:var(--surface-raised) !important; box-shadow:inset 0 0 0 1.5px var(--accent) !important; }
+
 .sidebar :is(.side-meter,.attention-link):focus-visible,#main summary:focus-visible,.overview-details > summary:focus-visible { outline:none !important; border-radius:var(--r-control); background:var(--fill-hover); box-shadow:inset 0 0 0 1.5px var(--accent); }
 /* Tile notices (errors, progress, updates) sit in their own tinted box */
-.row-list .project-row.project-row > .row-detail { --note:var(--info); display:flex; flex-direction:column; gap:6px; border-radius:var(--r-control); background:color-mix(in srgb,var(--note) 10%,transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--note) 18%,transparent); }
-.row-list .project-row.project-row > .row-detail:has(.card-alert) { --note:var(--danger); }
-.row-list .project-row.project-row > .row-detail > * { margin:0 !important; }
-.row-list .project-row.project-row > .row-detail:not(:has(.card-alert)) { --note:var(--accent); }
 
 .text-button:focus-visible { outline:none; border-radius:6px; background:var(--fill-hover); box-shadow:0 0 0 4px var(--fill-hover),0 0 0 5.5px var(--accent); }
 /* Notice boxes: same height and type for every kind of message */
-.row-list .project-row.project-row > .row-detail { justify-content:center; padding:0 10px !important; }
-.row-list .project-row.project-row > .row-detail > * { min-height:18px !important; height:auto !important; padding:0 !important; font-size:12.5px !important; line-height:18px !important; align-items:center; gap:6px; }
-.row-list .project-row.project-row > .row-detail > :only-child { min-height:36px !important; }
-.row-list .project-row.project-row > .row-detail .icon { width:14px; height:14px; flex:none; }
 
 /* Project header: address becomes one quiet chip that lines up with the action buttons */
 .project-detail > .bento-hero .bento-address { display:inline-flex; align-items:center; flex:0 1 auto; gap:0; height:32px; margin:0 0 0 auto; padding:0; border-radius:var(--r-control); background:var(--fill); overflow:hidden; }
@@ -3443,18 +3110,8 @@ input.preference-switch:not(:checked):hover { background:#ffffff2b; }
 }
 
 /* Console peek: quiet tiles show the newest console line in the same 36px notice box */
-.row-list .project-row.project-row > .row-detail.row-console { --note:var(--muted); background:color-mix(in srgb,var(--text) 3.5%,transparent); box-shadow:inset 0 0 0 1px var(--line-subtle); }
-.row-list .project-row.project-row > .row-detail.row-console > .row-console-line { display:flex; align-items:center; gap:8px; width:100%; min-width:0; margin:0 !important; border:0; background:none; color:var(--muted); font:500 12px/18px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace !important; text-align:left; cursor:pointer; transition:color .2s ease; }
-.row-list .project-row.project-row > .row-detail.row-console > .row-console-line .icon { width:13px; height:13px; flex:none; color:var(--muted); opacity:.75; }
-.row-console-text { flex:1 1 auto; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
-.row-console-text.is-fresh { animation:row-console-in .45s cubic-bezier(.2,.7,.2,1); }
+
 @keyframes row-console-in { from { opacity:0; transform:translateY(5px); filter:blur(2px); } to { opacity:1; transform:none; filter:none; } }
-.row-list .project-row.project-row > .row-detail.row-console:hover { background:color-mix(in srgb,var(--text) 6%,transparent); }
-.row-list .project-row.project-row > .row-detail.row-console:hover .row-console-line { color:var(--secondary); }
-.row-list .project-row.project-row > .row-detail.row-console .row-console-line:focus-visible { outline:none; }
-.row-list .project-row.project-row > .row-detail.row-console:has(:focus-visible) { box-shadow:inset 0 0 0 1.5px var(--accent); }
-.row-list .project-row.project-row.state-stopped > .row-detail.row-console { opacity:.7; }
-@media (prefers-reduced-motion:reduce) { .row-console-text.is-fresh { animation:none; } }
 
 /* ---------- Project Page: Updates tile (KPI row + one status line) ---------- */
 .bento-updates-v2 { display:flex; flex-direction:column; gap:12px; }
@@ -3469,13 +3126,6 @@ input.preference-switch:not(:checked):hover { background:#ffffff2b; }
 .update-line.is-on .icon { color:var(--accent); }
 .bento-updates-v2 .project-update-status { margin:0; }
 @media (max-width:760px) { .bento-updates-v2 .bento-update-head-actions { margin-left:0; } }
-.row-list .project-row.project-row .row-port-more { padding:0 7px; }
-.row-list .project-row.project-row .row-address-main { min-width:min(100%,14ch); }
-.row-list .project-row.project-row .row-port.is-tcp { gap:1px; }
-.row-list .project-row.project-row > .row-address { gap:8px; padding-right:8px; }
-.row-list .project-row.project-row .row-address-link { gap:4px; }
-.row-list .project-row.project-row .row-ports { gap:4px; }
-.row-list .project-row.project-row .row-port { padding:0 6px; }
 
 /* Drive bar: one rounded track, flat segments */
 .bento-drive-bar { height:8px; border-radius:999px; clip-path:inset(0 round 999px); }
@@ -3571,12 +3221,9 @@ button.presence-admin:hover,button.presence-admin:focus-visible { background:#ff
   .haven-toast.is-bumped { animation:none; }
 }
 /* Console line placeholder while the first log fetch is on its way. */
-.row-list .project-row.project-row > .row-detail.row-console.is-loading { pointer-events:none; }
-.row-console-skeleton { flex:0 1 72%; height:8px; border-radius:4px; background:linear-gradient(90deg,color-mix(in srgb,var(--text) 6%,transparent) 0%,color-mix(in srgb,var(--text) 13%,transparent) 50%,color-mix(in srgb,var(--text) 6%,transparent) 100%) 0 0/200% 100%; animation:row-console-shimmer 1.3s ease-in-out infinite; }
-.row-list .project-row:nth-child(3n+2) .row-console-skeleton { flex-basis:58%; }
-.row-list .project-row:nth-child(3n) .row-console-skeleton { flex-basis:84%; }
+
 @keyframes row-console-shimmer { from { background-position:100% 0; } to { background-position:-100% 0; } }
-@media (prefers-reduced-motion:reduce) { .row-console-skeleton { animation:none; } }
+
 /* Without the running-count label the meters lead the strip, so no divider above them. */
 .status-strip > .strip-meters:first-child { border-top:0; padding-top:0; }
 
@@ -3608,7 +3255,7 @@ button.presence-admin:hover,button.presence-admin:focus-visible { background:#ff
   /* Project actions: the text buttons share each row evenly, settings and help stay square icons. */
   .bento-hero-actions.project-actions { display:flex; flex-wrap:wrap; gap:8px; width:100%; }
   .bento-hero-actions.project-actions > * { flex:1 1 calc(33.333% - 8px); min-width:0; justify-content:center; }
-  
+
 }
 @media (min-width:601px) and (max-width:950px) {
   /* Tablet: title and actions share the first line, the tabs get their own line below instead of pushing the actions into a ragged second row. */
@@ -3633,7 +3280,6 @@ main:empty + .boot-skeleton { width:100%; box-sizing:border-box; align-self:stre
 .bsk-section { display:flex; align-items:center; gap:8px; margin-top:2px; }
 .bsk-section-dot { width:14px; height:14px; border-radius:50%; }
 .bsk-section-name { width:84px; height:12px; }
-.bsk-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:16px; }
 
 .bsk-label { width:42%; height:9px; }
 
@@ -3642,10 +3288,9 @@ main:empty + .boot-skeleton { width:100%; box-sizing:border-box; align-self:stre
 @media (max-width:760px) {
   .bsk-head { flex-wrap:wrap; }
   .bsk-tabs { order:3; flex:1 1 100%; }
-  
+
   .bsk-tools { flex:1; }
-  .bsk-grid { grid-template-columns:1fr; }
-  
+
 }
 /* ---------- Traffic details open over the network card instead of stretching the row ---------- */
 .hero-network { position:relative; }
@@ -3676,7 +3321,7 @@ select.is-loading { color:transparent; background-color:#ffffff0d; border-color:
 .connection-banner .button { flex:none; min-height:30px; padding-inline:12px; }
 @media (max-width:760px) { .connection-banner { padding:10px 16px; } }
 body.is-offline .topbar .machine-dot,body.is-offline .sidebar .machine-dot,body.is-offline .rail-connection .machine-dot { background:var(--warning,#f5a524) !important; box-shadow:none; animation:none; }
-body.is-offline #main :is(.status,.row-status,.row-metric,.strip-meters,.side-meter,.card-stat,.attention-panel) { filter:grayscale(1); opacity:.6; transition:opacity .2s,filter .2s; }
+body.is-offline #main :is(.status,.row-metric,.strip-meters,.side-meter,.card-stat,.attention-panel) { filter:grayscale(1); opacity:.6; transition:opacity .2s,filter .2s; }
 body.is-offline #main :is(.service-toggle,[data-action="start"],[data-action="stop"],[data-action="restart"],.button.primary,.row-actions .icon-button):not([data-action="retry-connect"]) { opacity:.45; cursor:not-allowed; }
 body.is-offline .sidebar .side-meter { filter:grayscale(1); opacity:.6; }
 
@@ -3733,8 +3378,6 @@ body:not(.has-state) .machine-dot { background:#6b6e76 !important; box-shadow:no
 .presence-where > span { white-space:normal; overflow-wrap:anywhere; }
 
 /* Placeholder line when there is no console output, same height as a real line */
-.row-list .project-row.project-row > .row-detail.row-console.is-empty { pointer-events:none; }
-.row-list .project-row.project-row > .row-detail.row-console.is-empty .row-console-text { color:var(--muted); font-style:normal; }
 
 /* Filled primary buttons one shade darker so white text reaches 4.5:1; the accent itself stays */
 .button.primary,button.primary,.page-heading .button.primary { background:#2563eb; }
@@ -3750,7 +3393,7 @@ body:not(.has-state) .machine-dot { background:#6b6e76 !important; box-shadow:no
 /* Small text contrast */
 .nav-alert,.sidebar .nav-alert,.sidebar .nav-item.active .nav-alert,.attention-head .attention-count { background:#c81e1e; color:#fff; }
 .status.starting,.status.starting .status-label,.status.action-in-progress,.status.action-in-progress .status-label { color:#7fb0ff; }
-.row-list .project-row.project-row .row-port-more { color:#9a9ba1; }
+
 /* Stopped cards: labels keep full contrast, only the stale values are dimmed */
 
 /* ==== Dialogs: logs dialog, Add/Import flow, DNS record form, folder picker, new game server */
@@ -3794,10 +3437,8 @@ dialog.folder-dialog .folder-error { display:flex; align-items:center; justify-c
 /* ==== Projects page ==== */
 
 /* Stuurhut's card is now last in the DOM too (dashboard-ui table()), so no CSS reordering of the cards. */
-.row-list > .project-row,.row-list > .project-row:has(.row-detail) { order:0; }
 
 /* The card name gets its own focus ring on top of the card highlight. */
-#main .row-list .project-row .row-name:focus-visible { outline:2px solid var(--accent) !important; outline-offset:2px !important; border-radius:4px; }
 
 /* Projects heading below ~1200px: title and tools on the first row, the tabs on their own row (as on tablet). */
 @media (max-width:1199px) {
@@ -3960,22 +3601,12 @@ dialog.folder-dialog .folder-error { display:flex; align-items:center; justify-c
 /* ===== Project cards and project page ===== */
 
 /* Card subline: player count, uptime and state never truncate; the type label / MOTD shrink first */
-.row-list .project-row.project-row > .row-main { padding-right:40px; }
-.row-list .project-row.project-row .row-meta > :is(.row-uptime,.row-players,.row-state) { flex:none; min-width:0; overflow:visible; text-overflow:clip; }
-.row-list .project-row.project-row .row-meta > :is(.row-meta-text,.motd-line) { flex:0 1 auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
 /* Long project names: ellipsis on an inner block, full name in the title tooltip */
-.row-list .project-row.project-row .row-name { display:block; max-width:100%; min-width:0; text-align:left; }
-.row-list .project-row.project-row .row-name strong { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
 /* Cards without a console/notice line: the CPU/Memory tiles take up the spare height instead of leaving a gap */
 
-.row-list .project-row.project-row > .row-metric { align-self:stretch; }
-.row-list .project-row.project-row > .row-metric .spark { margin-top:auto; }
-
 /* Stopped cards: dim the values, keep the CPU/Memory labels readable */
-.row-list .project-row.project-row:not(:is(.state-running,.state-unhealthy,.state-partial,.state-unverified,.state-retrying)) .row-metric { opacity:1; }
-.row-list .project-row.project-row:not(:is(.state-running,.state-unhealthy,.state-partial,.state-unverified,.state-retrying)) .row-metric :is(strong,.spark) { opacity:.5; }
 
 /* Project page headings match the other pages: h1 22px, section headings 14px */
 .project-detail > .bento-hero .bento-hero-title h1 { font-size:22px; font-weight:600; line-height:1.25; letter-spacing:-.01em; }
@@ -4071,11 +3702,7 @@ main:empty + .boot-skeleton { max-width:1600px; margin-left:0; margin-right:auto
 
 /* Bulk selection */
 .adm-select-toggle.is-on { border-color:var(--accent); color:var(--text); }
-.project-row.adm-selecting { position:relative; cursor:pointer; }
-.project-row.adm-selecting .row-actions, .project-row.adm-selecting .row-name { pointer-events:none; }
-.project-row.adm-selecting .row-actions .row-more { pointer-events:auto; }
-.project-row.adm-picked { outline:2px solid var(--accent); outline-offset:-1px; }
-.project-row.adm-selecting .row-main { padding-left:30px; transition:padding-left var(--t1,.16s) ease; }
+
 .adm-pick { position:absolute; top:24px; left:14px; z-index:2; display:grid; place-items:center; width:22px; height:22px; border-radius:6px; background:var(--surface-raised); box-shadow:0 0 0 1px var(--line), 0 2px 6px #0000006b; cursor:pointer; }
 .adm-pick input { width:15px; height:15px; margin:0; accent-color:var(--accent); cursor:pointer; }
 .adm-pick.is-disabled { opacity:.35; cursor:not-allowed; }
@@ -4134,7 +3761,7 @@ main:empty + .boot-skeleton { max-width:1600px; margin-left:0; margin-right:auto
   .adm-bell-top { display:inline-flex; width:34px; height:34px; min-height:0; }
   .adm-bulkbar { bottom:calc(72px + env(safe-area-inset-bottom, 0px)); flex-wrap:wrap; justify-content:center; gap:6px; padding:8px; }
   .adm-bulk-count { min-width:0; flex-basis:100%; text-align:center; }
-  
+
   .adm-bulkbar .button { padding:0 10px; }
   .adm-exp { grid-template-columns:28px minmax(0,1fr) auto; }
   .adm-exp time { display:none; }
@@ -4175,7 +3802,7 @@ code,pre,kbd,samp { font-family:var(--font-mono); }
 .panel-heading h2, .bento-tile-head h2, .settings-panel h2, .uptime-title-group h2, .overview-activity-head h2, .activity-panel h2, .attention-head h2 { font-size:15px; font-weight:600; letter-spacing:0; line-height:1.3; }
 
 /* Text links and counts in the accent */
-.text-button,.page-tab.active .count-pill,.haven-dropdown-trigger .icon:last-child,.row-list .project-row .row-actions .service-toggle.is-icon:not(.is-running) { color:var(--accent-text); }
+.text-button,.page-tab.active .count-pill,.haven-dropdown-trigger .icon:last-child { color:var(--accent-text); }
 .text-button:hover { color:color-mix(in srgb,var(--accent-text) 70%,#fff); }
 
 /* Buttons: one secondary surface, a clearly greyed-out disabled primary */
@@ -4282,7 +3909,7 @@ code,pre,kbd,samp { font-family:var(--font-mono); }
 
 /* Selecting projects: room for the bulk bar, row actions visibly inactive */
 body:has(.adm-bulkbar) #main { padding-bottom:96px; }
-.project-row.adm-selecting .row-actions { opacity:.35; }
+
 .adm-form { display:grid; gap:16px; }
 
 /* ==========================================================================
@@ -4347,29 +3974,8 @@ body:has(.adm-bulkbar) #main { padding-bottom:96px; }
    out (Logs and the project page still have them).
    ========================================================================== */
 @media (max-width:600px) {
-  main .row-list .project-row.project-row {
-    gap:0 14px; padding:12px 14px 10px; min-height:0;
-  }
-  
-  main .row-list .project-row.project-row > .row-main { min-height:36px; }
-  main .row-list .project-row.project-row .dash-card-icon { width:36px; height:36px; }
-  main .row-list .project-row.project-row > .row-address { margin:10px 0 0; padding:6px 8px 6px 10px; min-height:0; }
+
   /* Console line hidden; a running action (Starting…, Restarting…) still shows */
-  main .row-list .project-row.project-row > .row-detail.row-console:not(:has(.project-action-status)) { display:none; }
-  main .row-list .project-row.project-row > .row-detail { margin-top:8px; }
-  main .row-list .project-row.project-row > .row-metric {
-    flex-direction:row; align-items:center; align-self:center; min-height:0; border:0; background:none; box-shadow:none;
-  }
-  main .row-list .project-row.project-row > .row-metric .row-metric-label { font-size:0; gap:0; color:var(--muted); }
-  main .row-list .project-row.project-row > .row-metric .row-metric-label .icon { width:14px; height:14px; }
-  main .row-list .project-row.project-row > .row-metric strong { font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums; }
-  main .row-list .project-row.project-row > .row-metric .spark { display:none !important; }
-  main .row-list .project-row.project-row > .row-actions {
-    justify-content:flex-end !important; align-self:center; gap:4px;
-    margin:10px -4px 0 0 !important; padding:0 !important; border:0; background:none !important; box-shadow:none !important; min-height:0;
-  }
-  main .row-list .project-row.project-row > .row-actions .row-action-label { display:none; }
-  main .row-list .project-row.project-row > .row-actions :is(.service-toggle,.icon-button,.row-details) { width:36px; min-width:36px; height:36px; padding:0; justify-content:center; }
 
 .row-list { gap:10px; }
 }
@@ -4447,9 +4053,7 @@ dialog.palette,.row-menu,.haven-dropdown-menu { border:0; border-radius:var(--r-
   main .attention-items .attention-actions .button .icon { width:16px; height:16px; }
 
   /* Compact cards: the three actions look the same */
-  main .row-list .project-row.project-row > .row-actions .icon-button,
-main .row-list .project-row.project-row > .row-actions .service-toggle { background:transparent !important; color:var(--secondary); }
-  main .row-list .project-row.project-row > .row-actions :is(.icon-button,.service-toggle,.row-details):active { background:var(--fill-hover) !important; }
+
 }
 @media (max-width:600px) {
   /* The network value is the longest, so its column gets a little more room */
@@ -4459,9 +4063,7 @@ main .row-list .project-row.project-row > .row-actions .service-toggle { backgro
 }
 /* Small layout corrections */
 /* Maintenance is a state word in the meta line, like Unhealthy or Starting, so it never covers the status dot or the uptime. */
-.row-list .project-row.project-row .row-meta .row-state.is-maintenance { display:inline-flex; align-items:center; gap:4px; color:var(--warning); }
-.row-list .project-row.project-row .row-meta .row-state.is-maintenance .icon { flex:none; width:13px; height:13px; }
-.row-list .project-row.project-row .row-meta:has(.is-maintenance) > .row-meta-text { display:none; }
+
 /* Game cards: player count and uptime matter more than the server software, which only fit as "Pa…". It stays on the detail page. */
 
 /* Phone headings: the tools never slide over the page title. Select becomes icon-only, and tools that still do not fit wrap to their own row. */
@@ -4491,68 +4093,20 @@ main .row-list .project-row.project-row > .row-actions .service-toggle { backgro
    the tile row and the note row have fixed heights, and the note row keeps
    its space when a card has no note.
    ========================================================================== */
-.row-list .project-row.project-row { grid-template-columns:repeat(3,minmax(0,1fr)) !important; grid-template-areas:"main main main" "addr addr addr" "m1 m2 m3" "detail detail detail" "fill fill fill" "actions actions actions" !important; }
-.row-list .project-row.project-row > .row-metric[data-rank="1"] { grid-area:m1; }
-.row-list .project-row.project-row > .row-metric[data-rank="2"] { grid-area:m2; }
-.row-list .project-row.project-row > .row-metric[data-rank="3"] { grid-area:m3; }
-.row-list .project-row.project-row > .row-metric { box-sizing:border-box; min-width:0; gap:2px; padding:10px 10px 0; }
-.row-list .project-row.project-row .row-metric-label { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.row-list .project-row.project-row .row-metric strong { font-size:16px; line-height:22px; }
-.row-list .project-row.project-row .row-metric strong small { margin-left:1px; font-size:12px; font-weight:500; color:var(--muted); }
-.row-list .project-row.project-row .row-metric .spark { height:24px; margin:auto -10px 0; width:calc(100% + 20px); }
-.row-list .project-row.project-row .row-metric-foot { display:flex; flex-direction:column; margin-top:auto; min-width:0; }
-.row-list .project-row.project-row .row-metric-foot .mini-meter { margin:0; }
-.row-list .project-row.project-row .row-metric-sub { font-size:11.5px; line-height:14px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.row-list .project-row.project-row:not(:is(.state-running,.state-unhealthy,.state-partial,.state-unverified,.state-retrying)) .row-metric .row-metric-foot { opacity:.6; }
+
 /* Note row: one line, fixed height, space kept when empty */
-.row-list .project-row.project-row > .row-detail { box-sizing:border-box; height:36px; min-height:36px; overflow:hidden; }
-.row-list .project-row.project-row > .row-detail > * { min-width:0; max-height:36px; overflow:hidden; }
-.row-list .project-row.project-row > .row-detail :is(span,strong,p,a,.row-console-text) { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
 /* Phone: the two most important tiles inline next to the actions; a visible note takes their place */
-@media (max-width:600px) {
-  main .row-list .project-row.project-row { grid-template-columns:max-content max-content minmax(0,1fr) !important; grid-template-areas:"main main main" "addr addr addr" "m1 m2 actions" !important; }
-  main .row-list .project-row.project-row > .row-metric { padding:0; gap:6px; }
-  main .row-list .project-row.project-row > .row-metric .row-metric-foot .mini-meter { display:none !important; }
-  main .row-list .project-row.project-row > .row-metric .row-metric-foot { display:none; }
-  main .row-list .project-row.project-row > .row-metric strong { font-size:13px; line-height:18px; }
-  main .row-list .project-row.project-row > .row-metric strong small { font-size:11px; }
-  main .row-list .project-row.project-row > .row-detail { align-self:center; margin:10px 0 0 !important; }
-}
-@media (max-width:600px) { main .row-list .project-row.project-row > .row-metric { box-sizing:border-box; } main .row-list .project-row.project-row .row-metric strong small { line-height:0; } }
-@media (max-width:600px) { main .row-list .project-row.project-row > .row-metric { margin:10px 0 0 !important; } }
+
 /* Tiles: room for a value plus a meter and one line of text (players, online time) */
-.row-list .project-row.project-row { grid-template-rows:auto auto 92px 46px minmax(0,1fr) auto !important; }
-.row-list .project-row.project-row > .row-metric { height:80px; }
-.row-list .project-row.project-row .row-metric strong small { display:inline; }
-.row-list .project-row.project-row .row-metric-foot { gap:4px; padding-bottom:8px; }
-.row-list .project-row.project-row .row-metric-foot .mini-meter { height:3px; }
-@media (max-width:600px) { main .row-list .project-row.project-row > .row-metric { height:36px; } main .row-list .project-row.project-row { grid-template-rows:auto !important; } }
+
 /* Narrow cards (wide screens with many columns): tighter tiles, label without icon */
-@container (max-width:320px) {
-  .row-list .project-row.project-row > .row-metric { padding:10px 8px 0; }
-  .row-list .project-row.project-row .row-metric-label .icon { display:none; }
-  .row-list .project-row.project-row .row-metric strong { font-size:15px; }
-  .row-list .project-row.project-row .row-metric .spark { margin:auto -8px 0; width:calc(100% + 16px); }
-  .row-list .project-row.project-row .row-metric-sub { font-size:11px; }
-}
 
 /* ==========================================================================
    Card head: the name with the meta line under it.
    ========================================================================== */
 
-.row-list .project-row.project-row .row-meta .row-state { --state:var(--muted); display:inline-flex; align-items:center; gap:5px; flex:none; height:18px; padding:0 7px 0 6px; border-radius:999px; font-size:11.5px; line-height:18px; font-weight:600; letter-spacing:0; color:var(--state); background:color-mix(in srgb,var(--state) 14%,transparent); }
-.row-list .project-row.project-row .row-meta .row-state:not(.is-maintenance)::before { content:""; flex:none; width:6px; height:6px; border-radius:50%; background:currentColor; }
-.row-list .project-row.project-row .row-meta .row-state.running { --state:var(--success); }
-.row-list .project-row.project-row .row-meta .row-state.stopped { --state:var(--secondary); background:color-mix(in srgb,var(--text) 7%,transparent); }
-.row-list .project-row.project-row .row-meta .row-state.stopped::before { background:transparent; box-shadow:inset 0 0 0 1.5px currentColor; }
-.row-list .project-row.project-row .row-meta .row-state:is(.starting,.stopping,.preparing,.restarting) { --state:var(--info); }
-.row-list .project-row.project-row .row-meta .row-state:is(.starting,.stopping,.preparing,.restarting)::before { animation:row-state-pulse 1.2s ease-in-out infinite; }
-.row-list .project-row.project-row .row-meta .row-state:is(.unhealthy,.partial,.retrying,.external,.unverified) { --state:var(--warning); }
-.row-list .project-row.project-row .row-meta .row-state:is(.error,.crashed) { --state:var(--danger); }
-.row-list .project-row.project-row .row-meta .row-state.is-maintenance { --state:var(--warning); }
 @keyframes row-state-pulse { 50% { opacity:.3; } }
-@media (prefers-reduced-motion:reduce) { .row-list .project-row.project-row .row-meta .row-state::before { animation:none !important; } }
 
 /* ==========================================================================
    Card layout: start/stop and ⋯ top right, the address as a light
@@ -4561,86 +4115,22 @@ main .row-list .project-row.project-row > .row-actions .service-toggle { backgro
    of it. The card opens the project; there is no separate Details button.
    Fixed size: tile row 100px, footer 52px, the rest fills.
    ========================================================================== */
-.row-list .project-row.project-row { grid-template-areas:"main main main" "addr addr addr" "m1 m2 m3" "fill fill fill" "detail detail detail" !important; grid-template-rows:auto auto 100px minmax(0,1fr) 52px !important; }
-.row-list .project-row.project-row > .row-main { padding-right:72px; }
 
 /* Top right: start/stop + ⋯ */
-.row-list .project-row.project-row > .row-actions { position:absolute; top:16px; right:12px; z-index:1; display:flex !important; align-items:center; gap:2px; height:auto; min-height:0 !important; margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; background:none !important; box-shadow:none !important; }
-.row-list .project-row.project-row > .row-actions .row-action-label { display:none !important; }
-.row-list .project-row.project-row > .row-actions :is(.service-toggle,.icon-button) { display:inline-grid !important; place-items:center; flex:none; width:32px; min-width:32px; height:32px; margin:0 !important; padding:0 !important; border:0 !important; border-radius:var(--r-control) !important; background:transparent !important; box-shadow:none !important; color:var(--muted); opacity:1; cursor:pointer; transition:background .15s,color .15s; }
-.row-list .project-row.project-row > .row-actions .icon { width:17px; height:17px; }
-.row-list .project-row.project-row > .row-actions .service-toggle { background:color-mix(in srgb,var(--text) 7%,transparent) !important; color:var(--text); }
-.row-list .project-row.project-row > .row-actions .service-toggle:not(.is-running) { background:color-mix(in srgb,var(--accent) 16%,transparent) !important; color:var(--accent); }
-.row-list .project-row.project-row > .row-actions :is(.service-toggle,.icon-button):is(:hover,:focus-visible,[aria-expanded="true"]) { background:var(--fill-hover) !important; color:var(--text); }
-.row-list .project-row.project-row > .row-actions :is(.service-toggle,.icon-button):focus-visible { outline:none; box-shadow:inset 0 0 0 1.5px var(--accent) !important; }
-.row-list .project-row.project-row > .row-actions .service-toggle:disabled { opacity:.45; cursor:default; }
-.row-list .project-row.project-row > .row-actions .row-head-settings,.row-list .project-row.project-row > .row-actions [data-action="restart"] { display:none !important; }
-.project-row.adm-selecting > .row-actions .row-more { pointer-events:auto; }
 
 /* Address: a light line, not a box */
-.row-list .project-row.project-row > .row-address { min-height:24px !important; margin:10px 0 0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; background:none !important; box-shadow:none !important; }
 
 /* Bigger tiles */
-.row-list .project-row.project-row > .row-metric { height:88px; }
-.row-list .project-row.project-row .row-metric .spark { height:34px; }
 
 /* Footer band */
-.row-list .project-row.project-row > .row-detail { grid-area:detail; align-self:end; box-sizing:border-box; display:flex; flex-direction:row; align-items:center; height:40px; min-height:40px; margin:12px -16px 0 !important; padding:0 16px !important; border-radius:0 !important; background:#00000024 !important; box-shadow:inset 0 1px 0 var(--hairline) !important; }
-.row-list .project-row.project-row > .row-detail.row-note { background:color-mix(in srgb,var(--note) 12%,#00000024) !important; box-shadow:inset 0 1px 0 color-mix(in srgb,var(--note) 30%,transparent) !important; }
-.row-list .project-row.project-row > .row-detail > * { flex:1; min-width:0; }
-.row-list .project-row.project-row:has(> .row-note) > .row-console { visibility:hidden; }
-main:has(.attention-panel:not(.is-folded)) .row-list .project-row.project-row:has(> .row-note.note-alert-only) > .row-console { visibility:visible; }
-.row-list .project-row.project-row > .row-console .row-console-text { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.row-list .project-row.project-row > .row-console:not(.row-foot-settings) button.row-console-line::after { content:"Logs ›"; flex:none; padding-left:12px; font:500 12px/18px var(--sans); letter-spacing:0; color:var(--secondary); }
-.row-list .project-row.project-row > .row-console button.row-console-line:hover::after { color:var(--text); }
-.row-list .project-row.project-row > .row-detail.row-console.row-foot-settings > .row-console-line { font:500 12.5px/18px var(--sans) !important; letter-spacing:0; color:var(--secondary); }
-.row-list .project-row.project-row > .row-detail.row-console.row-foot-settings > .row-console-line::after { content:"›"; margin-left:auto; padding-left:12px; font-size:14px; }
 
 /* Phone: name, address, three inline numbers; a note takes the place of the numbers */
-@media (max-width:600px) {
-  main .row-list .project-row.project-row { grid-template-columns:max-content max-content minmax(0,1fr) !important; grid-template-areas:"main main main" "addr addr addr" "m1 m2 m3" !important; grid-template-rows:auto !important; }
-  main .row-list .project-row.project-row > .row-main { padding-right:80px; }
-  main .row-list .project-row.project-row > .row-actions { top:12px; right:10px; }
-  main .row-list .project-row.project-row > .row-actions :is(.service-toggle,.icon-button) { width:36px; min-width:36px; height:36px; }
-  main .row-list .project-row.project-row > .row-actions .row-head-settings { display:inline-grid !important; }
-  main .row-list .project-row.project-row > .row-metric { height:36px; }
-  main .row-list .project-row.project-row > .row-detail { grid-area:m1 / m1 / m3 / m3; grid-column:1 / -1; grid-row:3; align-self:center; height:36px; min-height:36px; margin:10px 0 0 !important; padding:0 10px !important; border-radius:var(--r-control) !important; }
-  main .row-list .project-row.project-row > .row-detail.row-note { box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--note) 30%,transparent) !important; }
-  main .row-list .project-row.project-row:has(> .row-note:not(.note-alert-only)) > .row-metric { visibility:hidden; }
-}
+
 /* Card meta line: one line; a part that does not fit drops whole (uptime first) instead of being cut mid-word */
-.row-list .project-row.project-row .row-meta:not(.row-motd) { flex-wrap:wrap; align-content:flex-start; height:18px; overflow:hidden; row-gap:4px; }
-.row-list .project-row.project-row .row-meta:not(.row-motd) > .row-meta-text { flex:none; max-width:100%; }
 
 /* More room in the card: taller tiles and wider spacing between head, address, tiles and footer */
-.row-list .project-row.project-row { padding:20px 18px 0 !important; column-gap:10px !important; grid-template-rows:auto auto 118px minmax(0,1fr) 64px !important; }
-.row-list .project-row.project-row > .row-actions { top:18px; right:14px; }
-.row-list .project-row.project-row > .row-main { padding-right:76px; }
-.row-list .project-row.project-row .row-name strong { font-size:15px; }
-.row-list .project-row.project-row .row-meta { margin-top:4px; }
-.row-list .project-row.project-row > .row-address { margin:14px 0 0 !important; }
-.row-list .project-row.project-row > .row-metric { height:100px; margin:18px 0 0 !important; padding:12px 12px 0; gap:4px; }
-.row-list .project-row.project-row .row-metric strong { font-size:18px; line-height:24px; }
-.row-list .project-row.project-row .row-metric .spark { height:40px; margin:auto -12px 0; width:calc(100% + 24px); }
-.row-list .project-row.project-row .row-metric-foot { gap:6px; padding-bottom:12px; }
-.row-list .project-row.project-row > .row-detail { height:44px; min-height:44px; margin:20px -18px 0 !important; padding:0 18px !important; }
-@media (max-width:600px) {
-  main .row-list .project-row.project-row { padding:16px 16px 16px !important; }
-  main .row-list .project-row.project-row > .row-actions { top:14px; right:12px; }
-  main .row-list .project-row.project-row > .row-address { margin:12px 0 0 !important; }
-  main .row-list .project-row.project-row > .row-metric { height:36px; margin:12px 0 0 !important; padding:0; }
-  main .row-list .project-row.project-row .row-metric strong { font-size:14px; line-height:18px; }
-  main .row-list .project-row.project-row > .row-detail { height:36px; min-height:36px; margin:12px 0 0 !important; padding:0 10px !important; }
-}
+
 /* Narrow cards (several columns on a wide screen): tighter tiles, label without icon */
-@container (max-width:340px) {
-  .row-list .project-row.project-row > .row-metric { padding:10px 8px 0; }
-  .row-list .project-row.project-row .row-metric-label .icon { display:none; }
-  .row-list .project-row.project-row .row-metric strong { font-size:15px; }
-  .row-list .project-row.project-row .row-metric .spark { margin:auto -8px 0; width:calc(100% + 16px); }
-  .row-list .project-row.project-row .row-metric-sub { font-size:11px; }
-  .row-list .project-row.project-row .row-metric-since { display:none; }
-}
 
 /* ==========================================================================
    Card details: the card says why
@@ -4649,94 +4139,23 @@ main:has(.attention-panel:not(.is-folded)) .row-list .project-row.project-row:ha
    Card size stays the same in every state.
    ========================================================================== */
 /* Head: fixed block, name up to two lines, the meta line under it may run below the buttons */
-@media (min-width:601px) {
-  .row-list .project-row.project-row { --head-pad:84px; grid-template-rows:60px auto 107px minmax(0,1fr) 60px !important; }
-  .row-list .project-row.project-row > .row-main { height:60px; align-items:flex-start; padding-right:var(--head-pad) !important; }
-  .row-list .project-row.project-row .row-name { white-space:normal; }
-  .row-list .project-row.project-row .row-name strong { display:-webkit-box !important; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden; white-space:normal !important; overflow-wrap:anywhere; text-overflow:clip; line-height:18px; }
-  .row-list .project-row.project-row .row-title { flex:1 1 0; gap:0; }
-  .row-list .project-row.project-row .row-main { gap:10px; }
-  .row-list .project-row.project-row .row-main > .dash-card-icon { width:28px; height:28px; border-radius:8px !important; }
-  .row-list .project-row.project-row .row-main > .dash-card-icon .project-avatar { width:100%; height:100%; border-radius:inherit; }
-  .row-list .project-row.project-row:not(:has(> .row-actions .service-toggle)) > .row-main { padding-right:48px !important; }
-  .row-list .project-row.project-row > .row-metric { height:92px; margin:15px 0 0 !important; }
-  .row-list .project-row.project-row .row-metric .spark { height:30px; }
-  .row-list .project-row.project-row .row-metric-foot { gap:4px; padding-bottom:10px; }
-  .row-list .project-row.project-row > .row-detail { margin:16px -18px 0 !important; }
-}
+
 /* Meta: state pill + uptime (+ version on Stuurhut) on one line; a part that does not fit gets an ellipsis */
-.row-list .project-row.project-row .row-meta:not(.row-motd) { flex-wrap:nowrap; height:20px; overflow:hidden; }
-.row-list .project-row.project-row .row-meta .row-state { height:20px; line-height:20px; font-size:12px; }
-.row-list .project-row.project-row .row-meta > :is(.row-uptime,.row-meta-text) { display:block !important; flex:0 1 auto !important; min-width:0 !important; overflow:hidden !important; text-overflow:ellipsis; white-space:nowrap; }
-.row-list .project-row.project-row .row-meta > .row-uptime .icon { display:inline-block; vertical-align:-2px; margin-right:3px; }
-.row-list .project-row.project-row .row-meta > .row-meta-text { flex-shrink:12 !important; }
+
 /* Narrow cards (both desktop and phone): drop the clock, tighten the dots, the band button shows only its icon */
-@container (max-width:299px) {
-  .row-list .project-row.project-row .row-meta > .row-uptime .icon { display:none !important; }
-  .row-list .project-row.project-row .row-meta > span + span::before { margin:0 5px; }
-  main .row-list .project-row.project-row > .row-detail.row-note .card-alert > .row-note-fix { width:28px; padding:0 !important; justify-content:center; }
-  main .row-list .project-row.project-row > .row-detail.row-note .card-alert > .row-note-fix .row-note-fix-label { display:none; }
-}
-@media (max-width:600px) { @container (max-width:299px) { .row-list .project-row.project-row .row-meta > .row-uptime + .row-meta-text { display:none !important; } } }
+
 /* Start/stop: a filled stop square, red on hover, room before ⋯, the word next to it on wide cards */
-.row-list .project-row.project-row > .row-actions { gap:8px; }
-.row-list .project-row.project-row > .row-actions .service-toggle.is-running .icon { fill:currentColor; width:14px; height:14px; }
-.row-list .project-row.project-row > .row-actions .service-toggle.is-running:is(:hover,:focus-visible) { background:color-mix(in srgb,var(--danger) 16%,transparent) !important; color:var(--danger); }
-.row-list .project-row.project-row > .row-actions .service-toggle:not(.is-running):is(:hover,:focus-visible) { background:color-mix(in srgb,var(--accent) 26%,transparent) !important; color:var(--accent); }
+
 .row-spinner { display:inline-block; width:14px; height:14px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:update-spin .8s linear infinite; }
 @media (prefers-reduced-motion:reduce) { .row-spinner { animation-duration:2.4s; } }
-@media (min-width:601px) {
-  @container (min-width:320px) {
-    .row-list .project-row.project-row:has(> .row-actions .service-toggle) > .row-main { padding-right:124px !important; }
-    .row-list .project-row.project-row > .row-actions .service-toggle { width:auto !important; min-width:0 !important; padding:0 11px 0 9px !important; display:inline-flex !important; align-items:center; gap:6px; font:500 12.5px/1 var(--sans); }
-    .row-list .project-row.project-row > .row-actions .service-toggle .row-action-label { display:inline !important; }
-  }
-}
+
 /* Footer band: one message, coloured by how serious it is. A running action is blue, a crash red, anything else amber. */
-main .row-list .project-row.project-row > .row-detail.row-note:not(.note-danger):not(.note-warning) { --note:var(--accent); }
-main .row-list .project-row.project-row > .row-detail.row-note.note-danger { --note:var(--danger); }
-main .row-list .project-row.project-row > .row-detail.row-note.note-warning { --note:var(--warning); }
-main .row-list .project-row.project-row > .row-detail.row-note .card-alert { display:flex !important; flex-wrap:nowrap !important; align-items:center; gap:10px; flex:1; min-width:0; color:color-mix(in srgb,var(--note) 70%,var(--text)); }
-main .row-list .project-row.project-row > .row-detail.row-note .card-alert > span { display:block !important; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:500; }
-main .row-list .project-row.project-row > .row-detail.row-note .card-alert > .icon { color:var(--note); }
-main .row-list .project-row.project-row > .row-detail.row-note .row-note-logs { flex:none; min-height:0; padding:0; font:500 12px/18px var(--sans); color:var(--secondary); }
-main .row-list .project-row.project-row > .row-detail.row-note .row-note-logs:hover { color:var(--text); }
-main .row-list .project-row.project-row > .row-detail.row-note .card-alert > :is(.button,.row-note-fix) { flex:none; height:28px; min-height:28px; padding:0 10px; gap:5px; font-size:12px; }
-main .row-list .project-row.project-row > .row-detail.row-note .card-alert > :is(.button,.row-note-fix) .icon { width:13px; height:13px; }
-main .row-list .project-row.project-row:has(> .row-note) > .row-console { visibility:hidden !important; }
+
 /* Tiles: the phone shows the same three numbers with a short label in front */
-@media (max-width:600px) {
-  main .row-list .project-row.project-row > .row-metric[data-short] { flex-direction:row !important; align-items:center; justify-content:flex-start; gap:4px; }
-  main .row-list .project-row.project-row > .row-metric[data-short]::before { content:attr(data-short); flex:none; font:500 11px/18px var(--sans); color:var(--muted); }
-  main .row-list .project-row.project-row:has(> .row-note) > .row-metric { visibility:hidden !important; }
-  main .row-list .project-row.project-row > .row-detail.row-note .card-alert { gap:8px; }
-  main .row-list .project-row.project-row > .row-detail.row-note .card-alert > :is(.button,.row-note-fix,.row-note-logs) { position:relative; height:26px; min-height:26px !important; }
-  main .row-list .project-row.project-row > .row-detail.row-note .card-alert > :is(.button,.row-note-fix) { padding:0 8px; }
-  main .row-list .project-row.project-row > .row-detail.row-note .card-alert > :is(.button,.row-note-fix,.row-note-logs)::after { content:""; position:absolute; inset:-8px -4px; }
-  .row-list .project-row.project-row .row-address-copy { display:none !important; }
-  .row-list .project-row.project-row .row-name wbr { display:none; }
-  .row-list .project-row.project-row .row-meta:not(.row-motd) { height:18px; }
-  .row-list .project-row.project-row .row-meta .row-state { height:18px; line-height:18px; }
-}
+
 /* Address line: copy next to the domain (on hover or focus), "+ Link domain" as a real button, "+N" opens every port in place */
-.row-list .project-row.project-row .row-address-main { display:flex; align-items:center; gap:4px; min-width:0; }
-.row-list .project-row.project-row .row-address-copy { flex:none; display:inline-grid; place-items:center; width:24px; height:24px; padding:0; border:0; border-radius:6px; background:none; color:var(--muted); cursor:pointer; opacity:0; transition:opacity .12s; }
-.row-list .project-row.project-row:is(:hover,:focus-within) .row-address-copy,.row-list .project-row.project-row .row-address-copy:focus-visible { opacity:1; }
-.row-list .project-row.project-row .row-address-copy:hover { background:var(--fill-hover); color:var(--text); }
-.row-list .project-row.project-row .row-address-copy .icon { width:13px; height:13px; }
-.row-list .project-row.project-row .row-link-domain { display:inline-flex; align-items:center; gap:5px; min-height:0; height:24px; margin-left:-6px; padding:0 8px 0 6px; border:0; border-radius:6px; background:none; color:var(--accent); font:500 12.5px/1 var(--sans); cursor:pointer; white-space:nowrap; }
-.row-list .project-row.project-row .row-link-domain:hover { background:color-mix(in srgb,var(--accent) 12%,transparent); }
-.row-list .project-row.project-row .row-link-domain .icon { width:14px; height:14px; }
-.row-list .project-row.project-row .row-address-none { color:var(--muted); font:500 12.5px/1 var(--sans); }
-.row-list .project-row.project-row button.row-port-more { border:0; font:inherit; font-size:11.5px; color:var(--secondary); cursor:pointer; }
-.row-list .project-row.project-row button.row-port-more:hover { background:var(--fill-hover); color:var(--text); }
-.row-list .project-row.project-row button.row-port-more .icon { width:12px; height:12px; }
-.row-list .project-row.project-row :is(button.row-port-more,.row-address-copy,.row-link-domain):focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+
 /* Bigger invisible tap area for the small address buttons */
-.row-list .project-row.project-row :is(button.row-port-more,.row-link-domain) { position:relative; }
-.row-list .project-row.project-row :is(button.row-port-more,.row-link-domain)::after { content:""; position:absolute; inset:-9px -6px; }
-.row-list .project-row.project-row > .row-address.show-ports .row-address-main { display:none; }
-.row-list .project-row.project-row > .row-address.show-ports .row-ports { margin-left:0; flex-wrap:nowrap; overflow:hidden; }
 
 /* ==========================================================================
    Card extras:
@@ -4748,12 +4167,10 @@ main .row-list .project-row.project-row:has(> .row-note) > .row-console { visibi
 main:has(#services-body) { max-width:none !important; }
 
 /* Card hover and focus: an edge around the card, only where a click opens the project */
-.row-list .project-row.project-row:not(.adm-picked):hover:not(:has(.row-actions:hover,.row-address:hover,.row-detail:hover,[data-row-players]:hover)),
-.row-list .project-row.project-row:not(.adm-picked):has(:focus-visible) { box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 62%,transparent) !important; }
 
 /* Focus rings on the footer line, Access settings and the address */
-.row-list .project-row.project-row > .row-detail .row-console-line:focus-visible { outline:2px solid var(--accent) !important; outline-offset:-4px; border-radius:6px; }
-.row-list .project-row.project-row .row-address-link:focus-visible,.project-trow .row-address-link:focus-visible,.row-list .project-row.project-row > .row-actions .row-head-settings:focus-visible { outline:2px solid var(--accent) !important; outline-offset:2px; border-radius:6px; }
+
+.project-trow .row-address-link:focus-visible { outline:2px solid var(--accent) !important; outline-offset:2px; border-radius:6px; }
 
 /* Address through the proxy: "via play.example.com" */
 .row-address-link.is-via small { font-size:inherit; font-weight:400; color:var(--muted); }
@@ -4770,16 +4187,13 @@ main:has(#services-body) { max-width:none !important; }
 .dash-card-icon:not(.has-avatar) > .type-badge.is-bot { display:none; }
 
 /* Tiles: offline values read clearly, the graph is smaller and only there while the project runs */
-.row-list .project-row.project-row .row-metric.is-empty strong { color:var(--secondary) !important; }
+
 @media (min-width:601px) {
-  .row-list .project-row.project-row .row-metric .spark { height:22px !important; }
+
   /* Players: the names under the number, up to two lines; the tile opens the full list */
-  .row-list .project-row.project-row .row-metric-foot.is-names { padding-bottom:10px; }
-  .row-list .project-row.project-row .row-metric .row-player-names { display:-webkit-box !important; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden; white-space:normal !important; overflow-wrap:anywhere; line-height:15px; }
+
 }
-.row-list .project-row.project-row > .row-metric[data-row-players] { cursor:pointer; }
-.row-list .project-row.project-row > .row-metric[data-row-players]:hover { background:color-mix(in srgb,var(--text) 6%,transparent); }
-.row-list .project-row.project-row > .row-metric[data-row-players]:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+
 .player-list { display:grid; gap:2px; margin:10px 0 14px; padding:0; list-style:none; }
 .player-list li { display:flex; align-items:center; gap:10px; min-height:40px; padding:0 10px; border-radius:var(--r-control); background:color-mix(in srgb,var(--text) 4%,transparent); }
 .player-list .icon { width:16px; height:16px; color:var(--muted); }
@@ -4787,14 +4201,8 @@ main:has(#services-body) { max-width:none !important; }
 .player-chip .player-names::before { content:"· "; color:var(--muted); }
 
 /* Footer log line: time, message, warnings amber, errors red; a quiet bar while it loads */
-.row-list .project-row.project-row > .row-console .row-console-time { flex:none; margin-right:8px; color:var(--muted); font:500 11.5px/18px var(--mono,ui-monospace,monospace); font-variant-numeric:tabular-nums; }
-.row-list .project-row.project-row > .row-console.is-warn .row-console-text { color:color-mix(in srgb,var(--warning) 80%,var(--text)); }
-.row-list .project-row.project-row > .row-console.is-warn .row-console-line > .icon { color:var(--warning); }
-.row-list .project-row.project-row > .row-console.is-error .row-console-text { color:color-mix(in srgb,var(--danger) 80%,var(--text)); }
-.row-list .project-row.project-row > .row-console.is-error .row-console-line > .icon { color:var(--danger); }
-.row-console-skeleton { display:block; flex:0 1 55% !important; height:8px; border-radius:4px; background:color-mix(in srgb,var(--text) 10%,transparent); animation:row-sk-pulse 1.4s ease-in-out infinite; }
+
 @keyframes row-sk-pulse { 50% { opacity:.45; } }
-@media (prefers-reduced-motion:reduce) { .row-console-skeleton { animation:none; } }
 
 /* Section counter "4 of 7 online" */
 .row-group-sub { white-space:nowrap; font-variant-numeric:tabular-nums; }
@@ -4804,18 +4212,11 @@ main:has(#services-body) { max-width:none !important; }
 .adm-bell-count.is-dot { min-width:8px; width:8px; height:8px; padding:0; top:6px; right:6px; }
 
 /* Select mode: start/stop and ⋯ step aside, the checkbox takes their place */
-.row-list .project-row.project-row.adm-selecting > .row-actions,.project-trow.adm-selecting .row-actions { visibility:hidden !important; }
-.row-list .project-row.project-row.adm-selecting .row-main { padding-left:0 !important; }
-.row-list .project-row.project-row > .adm-pick { top:20px; right:16px; left:auto; width:26px; height:26px; }
-.row-list .project-row.project-row > .adm-pick input { width:17px; height:17px; }
+.project-trow.adm-selecting .row-actions { visibility:hidden !important; }
 
 /* Sort and layout controls next to the search */
 .heading-tools .sort-field { position:relative; display:inline-flex; flex:none; }
 .heading-tools .sort-field select { height:32px; min-height:32px; }
-.view-toggle { display:inline-flex; flex:none; gap:2px; padding:2px; border-radius:var(--r-control); box-shadow:inset 0 0 0 1px var(--line); }
-.view-toggle .icon-button { width:28px; min-width:28px; height:28px; min-height:28px !important; padding:0; border-radius:6px; color:var(--muted); }
-.view-toggle .icon-button .icon { width:16px; height:16px; }
-.view-toggle .icon-button.is-on { background:var(--fill-hover); color:var(--text); }
 
 /* ⋯ menu as a bottom sheet on phones */
 .row-menu-backdrop { position:fixed; inset:0; z-index:2699; background:#00000080; animation:row-fade .16s ease-out both; }
@@ -4890,56 +4291,24 @@ main .row-list.is-table { container:trows / inline-size; display:block !importan
 /* ---------- Phone card: name, numbers (or the band), then an action bar with the address ----------
    16 + 42 head + 10 + 28 numbers + 10 + 44 bar + 11 = 161 px, the same in every state. */
 @media (max-width:600px) {
-  main .row-list .project-row.project-row.project-row { grid-template-columns:max-content max-content minmax(0,1fr) !important; grid-template-areas:"main main main" "m1 m2 m3" "addr addr addr" !important; grid-template-rows:42px 28px 44px !important; row-gap:10px !important; padding:16px 16px 11px !important; }
-  main .row-list .project-row.project-row.project-row > .row-main { grid-area:main; height:42px; margin:0 !important; padding:0 !important; align-items:center; gap:10px; }
-  main .row-list .project-row.project-row.project-row > .row-main > .dash-card-icon { width:28px; height:28px; border-radius:8px !important; }
-  main .row-list .project-row.project-row.project-row > .row-main > .dash-card-icon .project-avatar { width:100%; height:100%; border-radius:inherit; }
-  main .row-list .project-row.project-row.project-row .row-title { flex:1 1 0; min-width:0; gap:4px; }
-  main .row-list .project-row.project-row.project-row .row-name { display:block; max-width:100%; white-space:nowrap; }
-  main .row-list .project-row.project-row.project-row .row-name strong { display:block !important; overflow:hidden; text-overflow:ellipsis; white-space:nowrap !important; line-height:20px; -webkit-line-clamp:none; }
-  main .row-list .project-row.project-row.project-row .row-meta { margin:0 !important; }
+
   /* Numbers row: three short values with a mini label, no graph */
-  main .row-list .project-row.project-row.project-row > .row-metric { height:28px; margin:0 !important; padding:0 !important; align-self:center; }
-  main .row-list .project-row.project-row.project-row > .row-metric :is(.spark,.row-metric-foot,.row-metric-label) { display:none !important; }
+
   /* The band takes the place of the numbers; the plain log line is not on the phone card */
-  main .row-list .project-row.project-row.project-row > .row-detail.row-console { display:none !important; }
-  main .row-list .project-row.project-row.project-row > .row-detail.row-note { grid-area:auto !important; grid-row:2 !important; grid-column:1 / -1 !important; align-self:center; height:28px; min-height:28px; margin:0 !important; padding:0 6px 0 10px !important; }
+
   /* Action bar: the address on the left, Start/Stop with its word and ⋯ on the right, 44 px, 12 px apart */
-  main .row-list .project-row.project-row.project-row > .row-address { grid-area:addr; display:flex; align-items:center; align-self:stretch; height:44px; min-height:44px !important; margin:0 !important; padding:0 152px 0 0 !important; }
-  main .row-list .project-row.project-row.project-row > .row-address .row-ports { display:none !important; }
-  main .row-list .project-row.project-row.project-row > .row-address.show-ports .row-address-main { display:flex !important; }
-  main .row-list .project-row.project-row.project-row > .row-address .row-address-copy { position:relative; display:inline-grid !important; opacity:1 !important; }
-  main .row-list .project-row.project-row.project-row > .row-address .row-address-copy::after { content:""; position:absolute; inset:-10px; }
-  main .row-list .project-row.project-row.project-row > .row-actions { inset:auto 16px 11px auto !important; gap:12px; }
-  main .row-list .project-row.project-row.project-row > .row-actions :is(.service-toggle,.icon-button) { width:44px; min-width:44px; height:44px; }
-  main .row-list .project-row.project-row.project-row > .row-actions :is(.service-toggle,.row-head-settings) { display:inline-flex !important; align-items:center; justify-content:center; gap:7px; width:auto; min-width:84px; padding:0 14px 0 12px !important; font:500 14px/1 var(--sans); }
-  main .row-list .project-row.project-row.project-row > .row-actions .row-head-settings { min-width:92px; background:color-mix(in srgb,var(--text) 7%,transparent) !important; color:var(--text); }
-  main .row-list .project-row.project-row.project-row > .row-actions :is(.service-toggle,.row-head-settings) .row-action-label { display:inline !important; }
-  main .row-list .project-row.project-row.project-row > .row-actions .service-toggle:has(.row-spinner) .row-action-label { display:none !important; }
-  main .row-list .project-row.project-row.project-row > .row-actions .row-head-settings .icon { width:17px; height:17px; }
+
   /* Select mode on the phone: the checkbox top right, no buttons in the bar */
-  main .row-list .project-row.project-row.project-row > .adm-pick { top:14px; right:14px; }
-  main .row-list .project-row.project-row.project-row.adm-selecting > .row-address { padding-right:0 !important; }
+
   /* Room under the last card for the thumb and the bulk bar */
   main #services-body { padding-bottom:88px; }
 }
 /* Very narrow phones: the bar buttons keep only their icon, the band its words */
-@media (max-width:600px) {
-  @container (max-width:279px) {
-    main .row-list .project-row.project-row.project-row > .row-actions :is(.service-toggle,.row-head-settings) { width:44px; min-width:44px; padding:0 !important; }
-    main .row-list .project-row.project-row.project-row > .row-actions :is(.service-toggle,.row-head-settings) .row-action-label { display:none !important; }
-    main .row-list .project-row.project-row.project-row > .row-address { padding-right:108px !important; }
-  }
-  @container (max-width:299px) {
-    main .row-list .project-row.project-row.project-row > .row-detail.row-note .card-alert > .icon:first-child { display:none; }
-  }
-}
+
 /* The address stays on one line (also "via …" and narrow cards): it ends in … instead of wrapping */
-.row-list .project-row.project-row > .row-address :is(.row-address-main,.row-address-link) { min-width:0; max-width:100%; flex-wrap:nowrap; white-space:nowrap; }
-.row-list .project-row.project-row > .row-address .row-address-link > span { display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.row-list .project-row.project-row > .row-address .row-address-link > .icon { flex:none; }
+
 .row-address-link.is-via small { display:inline !important; margin:0 !important; }
-@media (max-width:600px) { main .row-list .project-row.project-row.project-row > .row-actions .service-toggle.is-running { background:color-mix(in srgb,var(--text) 7%,transparent) !important; color:var(--text) !important; } }
+
 /* List view: the address text shows, the state pill has the same colours as on the card */
 .project-trow .trow-address .row-address-link > span { display:block !important; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .project-trow .trow-state .row-state { --state:var(--muted); flex:none; height:20px; font-weight:600; font-size:12px; color:var(--state); background:color-mix(in srgb,var(--state) 14%,transparent); }
@@ -4977,14 +4346,12 @@ main .row-list.is-table { container:trows / inline-size; display:block !importan
 }
 @media (max-width:600px) { main .page-heading .heading-tools .sort-field option { color:var(--text); background:var(--surface-raised); } }
 /* "Online since" fits the narrow tiles on wide screens */
-.row-list .project-row.project-row > .row-metric[data-stat="uptime"] .row-metric-label { gap:3px; letter-spacing:-.2px; }
+
 /* Phone: the tools row also goes under the title on pages without tabs (Game servers, Bots); layout buttons are 32px; in select mode a long name stops before the checkbox */
 @media (max-width:600px) {
   main .page-heading:has(.sort-field) { flex-wrap:wrap !important; }
   main .page-heading:has(.sort-field) .heading-tools { grid-column:1 / -1 !important; grid-row:2 !important; flex:1 1 100% !important; display:flex !important; flex-wrap:nowrap !important; justify-content:flex-start !important; gap:8px; width:100%; min-width:0; margin:0 !important; }
-  .view-toggle { padding:0; gap:0; }
-  .view-toggle .icon-button { width:32px; min-width:32px; height:32px; min-height:32px !important; border-radius:var(--r-control); }
-  main .row-list .project-row.project-row.project-row.adm-selecting > .row-main { padding-right:34px !important; }
+
 }
 /* Narrow phones with an extra tool (Game servers): Add keeps only its plus, the name stays for screen readers */
 @media (max-width:379px) {
@@ -4998,14 +4365,14 @@ main .row-list.is-table { container:trows / inline-size; display:block !importan
    amber = needs a look (breathes), red = down (heartbeat), amber stripes = maintenance.
    Only maintenance is also written in the meta line.
    ========================================================================== */
-.row-list .project-row.project-row,.row-list.is-table .project-trow { position:relative; }
+.row-list.is-table .project-trow { position:relative; }
 .row-edge { --edge:color-mix(in srgb,var(--text) 16%,transparent); position:absolute; left:0; top:0; bottom:0; z-index:3; width:3px; overflow:hidden; background:var(--edge); pointer-events:none; transition:width .18s var(--ease,ease-out),background-color .35s ease; }
 .row-edge::after { content:""; position:absolute; left:0; right:0; top:0; height:45%; background:linear-gradient(to bottom,transparent,rgba(255,255,255,.85),transparent); opacity:0; transform:translateY(-110%); }
 .row-edge.tone-ok { --edge:var(--success); }
 .row-edge.tone-busy { --edge:var(--info,#38bdf8); }
 .row-edge.tone-warn { --edge:var(--warning); }
 .row-edge.tone-bad { --edge:var(--danger); }
-.row-list .project-row.project-row:is(:hover,:focus-within) > .row-edge,.project-trow:is(:hover,:focus-within) > .row-edge { width:4px; }
+.project-trow:is(:hover,:focus-within) > .row-edge { width:4px; }
 
 /* Online: a light passes down the edge every few seconds, cards out of step with each other */
 .row-edge.tone-ok::after { opacity:.5; animation:edge-pass 9s ease-in-out infinite; }
@@ -5022,15 +4389,13 @@ main .row-list.is-table { container:trows / inline-size; display:block !importan
 .row-edge.tone-bad { animation:edge-beat 2.4s ease-in-out infinite; }
 @keyframes edge-beat { 0%,34%,100% { width:3px; } 8% { width:6px; } 16% { width:3px; } 24% { width:5px; } }
 /* Maintenance: amber stripes moving down */
-:is(.project-row,.project-trow).adm-in-maintenance > .row-edge { --edge:var(--warning); background:repeating-linear-gradient(-45deg,var(--warning) 0 5px,color-mix(in srgb,var(--warning) 30%,transparent) 5px 10px); background-size:100% 28px; animation:edge-stripes 1.4s linear infinite; }
-:is(.project-row,.project-trow).adm-in-maintenance > .row-edge::after { display:none; }
+:is(.project-trow).adm-in-maintenance > .row-edge { --edge:var(--warning); background:repeating-linear-gradient(-45deg,var(--warning) 0 5px,color-mix(in srgb,var(--warning) 30%,transparent) 5px 10px); background-size:100% 28px; animation:edge-stripes 1.4s linear infinite; }
+:is(.project-trow).adm-in-maintenance > .row-edge::after { display:none; }
 @keyframes edge-stripes { to { background-position:0 28px; } }
 @media (prefers-reduced-motion:reduce) { .row-edge,.row-edge::after { animation:none !important; transition:none; } .row-edge::after { opacity:0 !important; } }
 
 /* Meta line: the state is plain coloured text (no pill, no dot) and only there when it is not "Online" */
-main .row-list .project-row.project-row .row-meta .row-state:not(.is-maintenance) { height:auto !important; padding:0 !important; border-radius:0; background:none !important; font-weight:600; }
-main .row-list .project-row.project-row .row-meta .row-state:not(.is-maintenance)::before { display:none !important; }
-main .row-list .project-row.project-row .row-meta .row-state.stopped { color:var(--secondary); }
+
 /* List view: the edge marks the row, the Status column says the word without a pill */
 .row-list.is-table .project-trow .trow-state .row-state { height:auto; padding:0; background:none !important; }
 .row-list.is-table .project-trow .trow-state .row-state::before { display:none !important; }
@@ -5040,7 +4405,7 @@ main .row-list .project-row.project-row .row-meta .row-state.stopped { color:var
 .project-trow .trow-actions > .row-head-settings { order:1 !important; }
 .project-trow .trow-actions > .row-more { order:9 !important; }
 /* Maintenance: the striped edge already marks it, so the word is plain amber text like the other states (room for the uptime) */
-main .row-list .project-row.project-row .row-meta .row-state.is-maintenance { height:auto !important; padding:0 !important; border:0 !important; border-radius:0; background:none !important; font-weight:600; color:var(--warning); gap:4px; }
+
 /* Very narrow phones: the Import folder button on Game servers is 32px like the other tools, so the row fits at 320px */
 @media (max-width:379px) { main .heading-tools > [data-action="import-game"] { width:32px; min-width:32px; height:32px; min-height:32px !important; padding:0; } }
 /* Heading tools: all tools share one 32px line */
@@ -5078,8 +4443,6 @@ main .row-list .project-row.project-row .row-meta .row-state.is-maintenance { he
 @keyframes bm-hub { 50% { transform:scale(1.35); opacity:.75; } }
 
 /* "+1" when a player joins */
-.motion-float { position:fixed; z-index:3000; pointer-events:none; font:700 12px/1 var(--sans); color:var(--success); text-shadow:0 1px 6px #000a; }
-.motion-float.is-down { color:var(--muted); }
 
 /* The bell swings from its top */
 [data-adm-bell] > .icon { transform-origin:50% 12%; }
@@ -5097,7 +4460,7 @@ main .row-list .project-row.project-row .row-meta .row-state.is-maintenance { he
   .sidebar .nav-item[data-page="settings"] [data-icon] { transition:transform .25s var(--ease,ease-out); }
   .sidebar .nav-item[data-page="settings"]:hover [data-icon] { transform:rotate(60deg); }
   /* Pinned: the pin drops in */
-  .row-meta .row-pin { display:inline-block; animation:motion-pin .5s cubic-bezier(.3,1.6,.5,1) backwards; }
+
 }
 @keyframes motion-draw { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
 @keyframes motion-point { 50% { r:4.2; } }
@@ -5115,12 +4478,7 @@ main .row-list .project-row.project-row .row-meta .row-state.is-maintenance { he
 @media (max-width:600px) { .player-list .player-kick { height:40px; min-height:40px; } }
 /* Card hover takes the colour of the project's state instead of blue: green online, grey offline, sky blue busy, amber needs a look, red down.
    (Keyboard focus keeps the blue ring, so focus is always the same colour.) */
-.row-list .project-row.project-row { --tone:color-mix(in srgb,var(--text) 55%,transparent); }
-.row-list .project-row.project-row:has(> .row-edge.tone-ok) { --tone:var(--success); }
-.row-list .project-row.project-row:has(> .row-edge.tone-busy) { --tone:var(--info,#38bdf8); }
-.row-list .project-row.project-row:has(> .row-edge.tone-warn),.row-list .project-row.project-row.adm-in-maintenance { --tone:var(--warning); }
-.row-list .project-row.project-row:has(> .row-edge.tone-bad) { --tone:var(--danger); }
-.row-list .project-row.project-row:not(.adm-picked):hover:not(:has(.row-actions:hover,.row-address:hover,.row-detail:hover,[data-row-players]:hover)):not(:has(:focus-visible)) { box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 62%,transparent) !important; }
+
 /* List view rows: the hover line uses the state colour too */
 .row-list.is-table .project-trow { --tone:color-mix(in srgb,var(--text) 55%,transparent); }
 .row-list.is-table .project-trow:has(> .row-edge.tone-ok) { --tone:var(--success); }
@@ -5129,7 +4487,6 @@ main .row-list .project-row.project-row .row-meta .row-state.is-maintenance { he
 .row-list.is-table .project-trow:has(> .row-edge.tone-bad) { --tone:var(--danger); }
 .row-list.is-table .project-trow:hover:not(:has(:focus-visible)) { box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 45%,transparent); }
 /* Game server kind (Paper, Velocity…) as a quiet word in the line under the name */
-main .row-list .project-row.project-row .row-meta .row-kind { flex:none; color:var(--secondary); font-weight:500; }
 
 /* ==========================================================================
    Boot skeletons per page: the outline matches the page that loads (measured from the real page), so nothing jumps.
@@ -5144,25 +4501,13 @@ main:empty + .boot-skeleton { gap:20px; padding-top:28px; }
 .boot-skeleton .bsk-tabs .sk { width:76px; height:28px; }
 .boot-skeleton .bsk-right { display:flex; align-items:center; gap:8px; margin-left:auto; }
 /* Projects: same rows as a real card (head 60, address 24, tiles 92, footer band 44 = 285px) */
-.boot-skeleton .bsk-grid { grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); }
-.boot-skeleton .bsk-card2 { position:relative; display:grid; grid-template-rows:60px 24px 92px 44px; row-gap:15px; height:285px; box-sizing:border-box; padding:20px 18px 0; overflow:hidden; border-radius:var(--card-radius,12px); background:var(--surface); box-shadow:var(--material,0 0 0 1px var(--hairline) inset); }
+
 .boot-skeleton .bsk-edge { position:absolute; inset:0 auto 0 0; width:3px; height:auto; border-radius:0; }
-.boot-skeleton .bsk-c-head { display:flex; align-items:flex-start; gap:10px; }
+
 .boot-skeleton .bsk-c-lines { display:grid; flex:1; gap:8px; align-content:start; padding-top:2px; }
-.boot-skeleton .bsk-c-actions { display:flex; gap:8px; margin-left:auto; }
-.boot-skeleton .bsk-c-head .bsk-c-actions { margin-top:-2px; }
-.boot-skeleton .bsk-c-address { display:flex; align-items:center; gap:8px; }
-.boot-skeleton .bsk-chip2 { margin-left:auto; }
-.boot-skeleton .bsk-c-tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+
 .boot-skeleton .bsk-tile { display:grid; align-content:start; gap:12px; padding:12px 10px; border-radius:10px; background:#ffffff05; }
-.boot-skeleton .bsk-c-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 -18px; padding:0 18px; border-top:1px solid var(--line-subtle); }
-.boot-skeleton .bsk-c-numbers, .boot-skeleton .bsk-c-bar { display:none; }
-@media (max-width:600px) {
-  .boot-skeleton .bsk-card2 { grid-template-rows:42px 28px 44px; row-gap:10px; height:161px; padding:16px; }
-  .boot-skeleton .bsk-c-head .bsk-c-actions, .boot-skeleton .bsk-c-address, .boot-skeleton .bsk-c-tiles, .boot-skeleton .bsk-c-foot { display:none; }
-  .boot-skeleton .bsk-c-numbers, .boot-skeleton .bsk-c-bar { display:flex; align-items:center; gap:14px; }
-  .boot-skeleton .bsk-c-bar .bsk-c-actions { gap:4px; }
-}
+
 /* Panels used by the other pages */
 .boot-skeleton .bsk-panel { display:grid; align-content:start; gap:14px; min-width:0; padding:18px 16px; border-radius:var(--card-radius,12px); background:var(--surface); box-shadow:var(--material,0 0 0 1px var(--hairline) inset); }
 .boot-skeleton .bsk-panel-title { display:flex; align-items:center; gap:10px; height:20px; }
@@ -5223,9 +4568,6 @@ main:empty ~ footer { visibility:hidden; }
 
 /* Card address in a box like the tiles below it: domain, copy and ports sit in one field. The box fills the space
    between the head and the tiles, so the card keeps its height. Phone cards keep the address in the action bar. */
-@media (min-width:601px) {
-  main .row-list .project-row.project-row.project-row > .row-address { box-sizing:border-box; height:32px; min-height:32px !important; margin:10px 0 -4px !important; padding:0 5px 0 10px !important; border-radius:10px !important; background:rgba(0,0,0,.18) !important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.04) !important; }
-}
 
 /* ---------- List view: name block and phone second line ----------
    The name and its second line share one block so the icon stays centred next to both. The second line
@@ -5464,7 +4806,6 @@ main:empty + .boot-skeleton.is-projects { gap:16px; }
 #main .page-heading.has-tabs:has(#search):has(.sort-field) > .page-tabs { order:6; flex:0 1 auto; width:auto; max-width:100%; margin:10px auto 0 0 !important; }
 #main .page-heading.has-tabs:has(#search):has(.sort-field) > .heading-tools > .search-field { order:7; flex:1 1 120px !important; width:auto; min-width:120px; max-width:200px; margin-top:10px !important; }
 #main .page-heading.has-tabs:has(#search):has(.sort-field) > .heading-tools > .sort-field { order:8; margin-top:10px !important; }
-#main .page-heading.has-tabs:has(#search):has(.sort-field) > .heading-tools > .view-toggle { order:9; margin-top:10px !important; }
 
 @media (max-width:600px) {
   /* Phone: title and help; the tabs; then one row of 44px tools with the filter field filling the row. */
@@ -5478,8 +4819,7 @@ main:empty + .boot-skeleton.is-projects { gap:16px; }
   #main .page-heading.has-tabs:has(#search):has(.sort-field) > .heading-tools > .sort-field select { width:44px !important; min-width:44px; height:44px; min-height:44px; }
   #main .page-heading.has-tabs:has(#search):has(.sort-field) > .heading-tools > .sort-field > .icon { left:14.5px; }
   #main .page-heading.has-tabs:has(#search):has(.sort-field) > .heading-tools > .sort-field.is-set::after { top:8px; right:8px; }
-  #main .page-heading.has-tabs:has(#search):has(.sort-field) > .heading-tools > .view-toggle { order:9; }
-  #main .page-heading.has-tabs:has(#search):has(.sort-field) > .heading-tools > .view-toggle .icon-button { width:44px; min-width:44px; height:44px; min-height:44px !important; }
+
   #main .page-heading.has-tabs:has(#search):has(.sort-field) > .heading-tools > :is(.adm-select-toggle,[data-action="import-game"]) { width:44px !important; min-width:44px !important; height:44px !important; min-height:44px !important; }
   /* Add is the main action: it floats above the bottom bar, under the thumb. It steps aside while typing a filter or selecting. */
   #main .page-heading.has-tabs:has(#search):has(.sort-field) > .heading-tools > .button.primary { position:fixed; right:16px; bottom:calc(76px + env(safe-area-inset-bottom,0px)); z-index:20; width:auto !important; min-width:0 !important; height:52px; min-height:52px; padding:0 22px 0 18px !important; gap:8px !important; border-radius:26px; font-size:15px !important; font-weight:600; box-shadow:0 8px 24px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.12); }
@@ -5664,9 +5004,6 @@ main:empty + .boot-skeleton.is-projects { gap:16px; }
   #main .page-heading.has-tabs > .page-tabs > .page-tab.active { background:var(--fill-hover) !important; box-shadow:inset 0 0 0 1px var(--line) !important; color:var(--text); }
 
   /* List / cards switch: one segmented control instead of two outlined buttons. */
-  #main .page-heading .heading-tools > .view-toggle { gap:0; padding:0; border-radius:var(--r-control); background:var(--fill); box-shadow:none; }
-  #main .page-heading .heading-tools > .view-toggle .icon-button { border:0; border-radius:var(--r-control); background:transparent; box-shadow:none !important; color:var(--muted); }
-  #main .page-heading .heading-tools > .view-toggle .icon-button.is-on { background:var(--fill-hover); box-shadow:inset 0 0 0 1px var(--line) !important; color:var(--text); }
 
   /* Project head: status and address share one line, the address takes the rest of it. */
   .project-detail > .bento-hero > .status { height:44px !important; }
@@ -5770,9 +5107,6 @@ main:empty + .boot-skeleton.is-projects { gap:16px; }
    ========================================================================== */
 
 /* Cards: the same short status mark as the list rows, next to the project icon. */
-.row-list:not(.is-table) .project-row.project-row > .row-edge { left:6px; top:22px; bottom:auto; width:3px; height:24px; border-radius:3px; transition:height .18s var(--ease,ease-out),top .18s var(--ease,ease-out),background-color .35s ease; }
-@media (hover:hover) and (pointer:fine) { .row-list:not(.is-table) .project-row.project-row:is(:hover,:focus-within) > .row-edge { width:3px; top:18px; height:32px; } }
-@media (hover:none),(pointer:coarse) { .row-list:not(.is-table) .project-row.project-row:is(:hover,:focus-within) > .row-edge { width:3px; } }
 
 @media (max-width:600px) {
   /* Each meter's bar ends inside its own column. */
@@ -5947,8 +5281,8 @@ main:empty + .boot-skeleton.is-projects { gap:16px; }
 .status.error,.status.error .status-label,.error-text,.uptime-pct.is-low,.uptime-meta small.is-error,.adm-exp.tier-danger .adm-exp-pill,.adm-exp.tier-expired .adm-exp-pill { color:var(--danger-text); }
 .host-tone,.network-current-rates > div:last-child dd,.attention-more { color:var(--accent-text); }
 .bento-bar-legend span:first-child { color:color-mix(in srgb,var(--metric-color) 70%,var(--text)); }
-.project-trow .trow-address .row-link-domain,.row-list .project-row.project-row .row-link-domain { color:var(--accent-text); }
-.project-trow .trow-state .row-state:is(.error,.crashed),.row-list .project-row.project-row .row-meta .row-state:is(.error,.crashed) { --state:var(--danger-text); }
+.project-trow .trow-address .row-link-domain { color:var(--accent-text); }
+.project-trow .trow-state .row-state:is(.error,.crashed) { --state:var(--danger-text); }
 .project-trow .trow-sub > .trow-sub-state:is(.error,.crashed) { color:var(--danger-text); }
 /* Small red and grey labels in dialogs and the command palette reach 4.5:1 as well. */
 /* An older ".danger" rule is marked important, so this one has to be too. */
@@ -5977,9 +5311,7 @@ details.panel.network-map,details.panel.advanced-network { padding-left:16px; pa
 .row-list .service-toggle:not(.is-running) .row-action-label { color:var(--accent-text); }
 .row-menu-item.is-danger { color:var(--danger-text); }
 /* Stopped cards: the text stays grey but is no longer faded below 4.5:1; only the small graph stays faint. */
-.row-list .project-row.project-row.state-stopped > .row-detail.row-console { opacity:1; }
-.row-list .project-row.project-row:not(:is(.state-running,.state-unhealthy,.state-partial,.state-unverified,.state-retrying)) .row-metric :is(strong,.spark):not(.spark) { opacity:1; }
-.row-list .project-row.project-row:not(:is(.state-running,.state-unhealthy,.state-partial,.state-unverified,.state-retrying)) .row-metric .row-metric-foot { opacity:1; }
+
 /* Key hints (Enter, Esc) were 4.1:1. */
 kbd,.key-hint kbd,.help-keys kbd,.palette kbd { color:color-mix(in srgb,var(--muted) 70%,var(--text)); }
 /* The active menu item uses the same darker blue on narrow desktop windows as on wide ones (white text was 3.7:1). */
@@ -6033,7 +5365,7 @@ kbd,.key-hint kbd,.help-keys kbd,.palette kbd { color:color-mix(in srgb,var(--mu
 @media (prefers-reduced-motion:reduce) { #toasts .haven-toast.is-behind { opacity:0; } }
 /* Cards no longer get an outline in the state colour on hover or after a tap; like the list rows they only
    lighten a little. The blue keyboard focus ring stays. */
-.row-list .project-row.project-row:not(.adm-picked):hover:not(:has(.row-actions:hover,.row-address:hover,.row-detail:hover,[data-row-players]:hover)):not(:has(:focus-visible)) { box-shadow:inset 0 0 0 1px var(--line) !important; }
+
 /* Phone: the selection bar is docked above the bottom bar like the action bar on a project page (same strip, same
    filled 44px buttons) instead of a floating card. The title is on the left, "Select all" and close on the right. */
 @media (max-width:600px) {

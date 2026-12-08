@@ -2,120 +2,6 @@
   'use strict';
 
   /* ------------------------------------------------------------------
-     Console peek: quiet project tiles show the newest console line.
-     Only tiles on screen are polled, and only while the tab is visible.
-     ------------------------------------------------------------------ */
-  const consoleLines = new Map(); // id -> { text, fetchedAt }
-  const inflight = new Set();
-  const LIVE_EVERY = 5000, IDLE_EVERY = 60000, MAX_PARALLEL = 4;
-  const quietStates = new Set(['stopped', 'error']);
-
-  const cleanLine = text => String(text || '')
-    .replace(/\x1b\[[0-9;?]*[A-Za-z]/g, '')
-    .replace(/§[0-9a-fk-or]/gi, '')
-    .replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '')
-    .trim();
-
-  function lastLine(result) {
-    const raw = Array.isArray(result?.lines) && result.lines.length ? result.lines : String(result?.text || '').split('\n');
-    for (let i = raw.length - 1; i >= 0; i--) {
-      const line = cleanLine(typeof raw[i] === 'string' ? raw[i] : raw[i]?.text || raw[i]?.line || '');
-      if (line) return line.length > 240 ? `${line.slice(0, 240)}…` : line;
-    }
-    return '';
-  }
-
-  /* The line reads like a log: the time as HH:MM, without "[Server thread/INFO]:" style prefixes,
-     warnings in amber and errors in red. The full line stays in the tooltip. */
-  function parseLine(raw) {
-    let rest = String(raw || ''), time = '', level = '';
-    const t = rest.match(/^\[?(?:\d{4}-\d{2}-\d{2}[T ])?(\d{2}):(\d{2})(?::\d{2}(?:[.,]\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?\]?\s+/);
-    if (t) { time = `${t[1]}:${t[2]}`; rest = rest.slice(t[0].length); }
-    const p = rest.match(/^\[[^\]]*?\/?(INFO|WARN(?:ING)?|ERROR|SEVERE|FATAL|DEBUG|TRACE)\]:?\s*/i) || rest.match(/^(INFO|WARN(?:ING)?|ERROR|SEVERE|FATAL|DEBUG)\b[:\s-]+/i);
-    if (p) { level = p[1].toUpperCase(); rest = rest.slice(p[0].length); }
-    const tone = /^(ERROR|SEVERE|FATAL)$/.test(level) || !level && /\b(error|exception|fatal|crash(ed)?|failed)\b/i.test(rest) ? 'error'
-      : /^WARN/.test(level) || !level && /\b(warn(ing)?|can't keep up|overloaded|deprecated)\b/i.test(rest) ? 'warn' : '';
-    return { time, text: rest.trim() || String(raw || ''), tone };
-  }
-
-  function serviceFor(id) { return (state?.services || []).find(s => s.id === id); }
-
-  function consoleLine(s) {
-    if (!s || s.self) return '';
-    const seen = consoleLines.get(s.id), text = seen?.text;
-    // Not fetched yet: hold the space with a quiet placeholder bar (no text that could look stuck) so the card doesn't jump.
-    if (!seen) return `<div class="row-detail row-console is-loading" aria-hidden="true"><span class="row-console-line">${icon('terminal')}<span class="row-console-text row-console-skeleton"></span></span></div>`;
-    // An empty log keeps a quiet neutral line, so the tile has no unexplained gap.
-    if (!text) return `<div class="row-detail row-console is-empty"><span class="row-console-line">${icon('terminal')}<span class="row-console-text">${seen.failed ? 'Logs could not be loaded' : quietStates.has(s.state) ? 'No recent log output' : 'No log output yet'}</span></span></div>`;
-    const id = esc(s.id), line = parseLine(text);
-    return `<div class="row-detail row-console${line.tone ? ` is-${line.tone}` : ''}"><button type="button" class="row-console-line" data-action="logs" data-id="${id}" title="Open logs · ${esc(text)}" aria-label="Latest log line of ${esc(s.name)}: ${esc(line.text)}">${icon('terminal')}${line.time ? `<time class="row-console-time">${line.time}</time>` : ''}<span class="row-console-text">${esc(line.text)}</span></button></div>`;
-  }
-
-  function paintLine(id, text) {
-    const s = serviceFor(id);
-    document.querySelectorAll(`.project-row[data-card-id="${CSS.escape(id)}"] > .row-console:not(.row-foot-settings)`).forEach(slot => {
-      const real = !slot.matches('.is-loading, .is-empty'), button = slot.querySelector('button.row-console-line');
-      // A real line updates in place, so a focused line keeps its focus.
-      if (real && text && button) {
-        if (button.title === `Open logs · ${text}`) return;
-        const line = parseLine(text), span = button.querySelector('.row-console-text');
-        slot.classList.remove('is-warn', 'is-error'); if (line.tone) slot.classList.add(`is-${line.tone}`);
-        let time = button.querySelector('.row-console-time');
-        if (line.time && !time) { span.insertAdjacentHTML('beforebegin', '<time class="row-console-time"></time>'); time = button.querySelector('.row-console-time'); }
-        if (time) { if (line.time) time.textContent = line.time; else time.remove(); }
-        span.textContent = line.text; button.title = `Open logs · ${text}`; button.setAttribute('aria-label', `Latest log line of ${s?.name || id}: ${line.text}`);
-        span.classList.remove('is-fresh'); void span.offsetWidth; span.classList.add('is-fresh');
-        return;
-      }
-      // Placeholder ↔ real line ↔ "no output": different markup, so swap the whole slot.
-      const html = consoleLine(s);
-      if (!html) return slot.remove();
-      slot.insertAdjacentHTML('afterend', html);
-      if (text) slot.nextElementSibling?.querySelector('.row-console-text')?.classList.add('is-fresh');
-      slot.remove();
-    });
-  }
-
-  function onScreen(el) {
-    const r = el.getBoundingClientRect();
-    return r.bottom > -80 && r.top < innerHeight + 80 && r.width > 0;
-  }
-
-  async function pollConsole() {
-    if (document.hidden) return;
-    const now = Date.now();
-    const due = [...document.querySelectorAll('.row-list .project-row[data-card-id]:not(.is-self)')]
-      .filter(onScreen)
-      .map(el => el.dataset.cardId)
-      .filter((id, i, all) => all.indexOf(id) === i && !inflight.has(id))
-      .map(id => ({ id, s: serviceFor(id), seen: consoleLines.get(id) }))
-      .filter(({ s, seen }) => s && !s.self && (!seen || now - seen.fetchedAt >= (quietStates.has(s.state) ? IDLE_EVERY : LIVE_EVERY)))
-      .sort((a, b) => (a.seen?.fetchedAt || 0) - (b.seen?.fetchedAt || 0))
-      .slice(0, Math.max(0, (consoleLines.size < 12 ? MAX_PARALLEL + 2 : MAX_PARALLEL) - inflight.size));
-    await Promise.all(due.map(async ({ id }) => {
-      inflight.add(id);
-      try {
-        // A request that hangs ends after 10 s, so the placeholder never stays forever.
-        const result = await Promise.race([api(`/services/${encodeURIComponent(id)}/logs`), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 10000))]);
-        const text = lastLine(result), before = consoleLines.get(id)?.text || '';
-        consoleLines.set(id, { text, fetchedAt: Date.now() });
-        if (text !== before || !text) paintLine(id, text);
-      } catch {
-        const text = consoleLines.get(id)?.text || '';
-        consoleLines.set(id, { text, fetchedAt: Date.now(), failed: !text });
-        paintLine(id, consoleLines.get(id).text);
-      } finally { inflight.delete(id); }
-    }));
-  }
-
-  setInterval(pollConsole, 1500);
-  // First lines soon after the list appears, instead of up to 1.5 s later; scrolling new cards into view fetches them right away.
-  [300, 900].forEach(ms => setTimeout(pollConsole, ms));
-  let scrollPoll = 0;
-  addEventListener('scroll', () => { clearTimeout(scrollPoll); scrollPoll = setTimeout(pollConsole, 150); }, { capture: true, passive: true });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) pollConsole(); });
-
-  /* ------------------------------------------------------------------
      Admins online: who has Stuurhut open right now and where they are.
      Every open Stuurhut tab sends a heartbeat to POST /api/presence with the
      page it shows; the server answers with all sessions it heard from in
@@ -254,5 +140,5 @@
   setInterval(heartbeat, BEAT_EVERY);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) heartbeat(); });
 
-  window.HavenAdminUI = { consoleLine, presence: () => { const d = adminList(); return { count: d.others.length + 1, html: presencePanel(d) }; } };
+  window.HavenAdminUI = { presence: () => { const d = adminList(); return { count: d.others.length + 1, html: presencePanel(d) }; } };
 })();

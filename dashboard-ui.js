@@ -964,7 +964,7 @@ window.HavenQuick = (() => {
   let tour = null;
   function tourSteps(id) {
     const project = id ? `#/project/${encodeURIComponent(id)}` : '';
-    const row = '#services-body :is(.project-trow,.project-row):not(.is-self)';
+    const row = '#services-body .project-trow:not(.is-self)';
     const steps = [
       { title:'Welcome to Stuurhut', text:'Stuurhut runs the websites, game servers and bots on this computer and keeps them online. This tour shows what every part does. Nothing is started, stopped or changed along the way.' },
       { at:'#/overview', sel:'.sidebar .nav-item', title:'Five areas', text:'Projects, Monitoring, Updates & backups, Public access and Settings. Every part of Stuurhut is one step away from here.' },
@@ -1164,7 +1164,7 @@ window.HavenQuick = (() => {
   }
 
   // ---- Project tiles: arrows move by position on screen, j/k in reading order ----
-  const tiles = () => [...document.querySelectorAll('#main .row-list :is(.project-row, .project-trow)')].filter(visible).map(t => [t, t.getBoundingClientRect()]).sort(([, a], [, b]) => Math.abs(a.top - b.top) > 12 ? a.top - b.top : a.left - b.left).map(([t]) => t);
+  const tiles = () => [...document.querySelectorAll('#main .row-list .project-trow')].filter(visible).map(t => [t, t.getBoundingClientRect()]).sort(([, a], [, b]) => Math.abs(a.top - b.top) > 12 ? a.top - b.top : a.left - b.left).map(([t]) => t);
   const focusTile = t => { if (!t) return; const b = t.querySelector('.row-name'); b?.focus({ preventScroll: true }); t.scrollIntoView({ block: 'nearest' }); };
   function nextTile(from, key) {
     const a = from.getBoundingClientRect(), ax = a.left + a.width / 2;
@@ -1319,9 +1319,9 @@ window.HavenQuick = (() => {
       return move(event, nav, key);
     }
     // Project tiles.
-    const tile = t.closest?.('#main .row-list :is(.project-row, .project-trow)');
+    const tile = t.closest?.('#main .row-list .project-trow');
     if (tile) {
-      if (arrow && t.matches('.row-name, .project-row, .project-trow')) { const next = nextTile(tile, key); if (next) { event.preventDefault(); return focusTile(next); } return move(event, t, key); }
+      if (arrow && t.matches('.row-name, .project-trow')) { const next = nextTile(tile, key); if (next) { event.preventDefault(); return focusTile(next); } return move(event, t, key); }
       if (key === 'j' || key === 'k') { const all = tiles(), i = all.indexOf(tile); event.preventDefault(); return focusTile(all[Math.max(0, Math.min(all.length - 1, i + (key === 'j' ? 1 : -1)))]); }
       if (key === 'l' && !tile.classList.contains('is-self')) { event.preventDefault(); return fire({ 'data-action': 'logs', 'data-id': tile.dataset.cardId }); }
       if (key === '.') { event.preventDefault(); return tile.querySelector('.row-more')?.click(); }

@@ -793,8 +793,8 @@ window.HavenProjectUI = (() => {
     if (tab && tab.dataset.projectTab !== projectTab) { projectTab = tab.dataset.projectTab; render(); return; }
     // Clicking empty row space opens the project; controls inside the row keep their own behavior.
     // The gap between the buttons and around them is not a click target (no accidental project page).
-    const shell = event.target.closest('.project-row, .project-trow');
-    if (shell && !event.target.closest('button,a,input,select,label,summary,details,code,.row-detail,.row-actions,[role="button"]')) shell.querySelector('[data-open-project]')?.click();
+    const shell = event.target.closest('.project-trow');
+    if (shell && !event.target.closest('button,a,input,select,label,summary,details,code,.row-actions,[role="button"]')) shell.querySelector('[data-open-project]')?.click();
   });
   document.addEventListener('keydown', event => {
     const players = (event.key === 'Enter' || event.key === ' ') && event.target.closest?.('[data-row-players]');
