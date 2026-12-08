@@ -532,23 +532,15 @@ window.HavenQuick = (() => {
     const rows = (n, right = 2) => Array.from({ length:n }, (_, i) => `<span class="bsk-list-row">${sk('24px', 24, 'bsk-round')}${sk(`${[34, 26, 30, 22][i % 4]}%`, 12)}<span class="bsk-right">${Array.from({ length:right }, (_, k) => sk(k ? '64px' : '74px', 22)).join('')}</span></span>`).join('');
     const stat = () => panel(`${title('70px')}${sk('46%', 24)}${sk('62%', 10)}<span class="bsk-spark sk"></span>`, 'bsk-stat');
     if (['overview','websites','games','bots'].includes(page)) {
-      // The list is the default view; the cards outline only shows for someone who switched to cards.
       // The Needs attention block is as tall as it was on the last visit (0 = it was not there).
-      let cards = false, attention = 44; try { cards = localStorage.getItem('haven.view') === 'cards'; attention = Number(localStorage.getItem('haven.attentionHeight') ?? 44) || 0; } catch {}
+      let attention = 44; try { attention = Number(localStorage.getItem('haven.attentionHeight') ?? 44) || 0; } catch {}
       const cell = (cls, body) => `<span class="trow-cell ${cls}">${body}</span>`;
       const trow = (_, i) => `<div class="project-trow"><span class="sk bsk-edge"></span>${cell('trow-name', `${sk('26px', 26, 'bsk-icon')}<span class="trow-title">${sk(`${[96, 84, 128, 132, 110, 112, 70][i % 7]}px`, 14)}${sk('116px', 10, 'bsk-sub')}</span>`)}${cell('trow-state', sk('46px', 12))}${cell('trow-address', sk(`${[112, 104, 120, 126, 150][i % 5]}px`, 12))}${cell('trow-num', sk('34px', 12))}${cell('trow-num', sk('52px', 12))}${cell('trow-num trow-third', sk('56px', 12))}${cell('trow-actions', '<span class="sk bsk-btn"></span><span class="bsk-more"><span class="sk"></span></span>')}</div>`;
       const section = '<span class="bsk-section"><span class="sk bsk-section-dot"></span><span class="sk bsk-section-name"></span></span>';
       // Same classes as the real list, so the columns follow the same container rules at every width.
       const table = n => `${section}<div class="row-list is-table bsk-table"><div class="trow-head">${[44, 38, 48, 26, 46, 40].map((w, i) => `<span${i === 2 ? ' class="trow-address"' : i === 5 ? ' class="trow-third"' : ''}>${sk(`${w}px`, 10)}</span>`).join('')}<span></span></div>${Array.from({ length:n }, trow).join('')}</div>`;
-      const card = `<div class="bsk-card2"><span class="sk bsk-edge"></span>`
-        + `<div class="bsk-c-head">${sk('28px', 28, 'bsk-icon')}<span class="bsk-c-lines">${sk('62%', 14)}${sk('34%', 10)}</span><span class="bsk-c-actions">${sk('68px', 32, 'bsk-btn')}${sk('32px', 32, 'bsk-btn')}</span></div>`
-        + `<div class="bsk-c-address">${sk('48%', 12)}${sk('46px', 22, 'bsk-chip2')}</div>`
-        + `<div class="bsk-c-tiles">${'<span class="bsk-tile"><span class="sk" style="width:44%;height:10px"></span><span class="sk" style="width:58%;height:18px"></span></span>'.repeat(3)}</div>`
-        + `<div class="bsk-c-numbers">${sk('64px', 14)}${sk('72px', 14)}${sk('80px', 14)}</div>`
-        + `<div class="bsk-c-foot">${sk('58%', 11)}${sk('40px', 11)}</div>`
-        + `<div class="bsk-c-bar">${sk('46%', 12)}<span class="bsk-c-actions">${sk('84px', 44, 'bsk-btn')}${sk('44px', 44, 'bsk-btn')}</span></div></div>`;
-      const body = cards ? `${section}<div class="bsk-grid">${card.repeat(6)}</div>` : page === 'overview' ? table(7) + table(4) : table(6);
-      return `<div class="boot-skeleton is-projects${cards ? '' : ' is-list'}" aria-hidden="true">${head({ title:'80px', tabs:4, tools:[32, 190, 118, 62, 85, -71] })}<span class="sk bsk-meters"></span>${attention ? `<span class="sk bsk-attention" style="height:${attention}px"></span>` : ''}${body}</div>`;
+      const body = page === 'overview' ? table(7) + table(4) : table(6);
+      return `<div class="boot-skeleton is-projects is-list" aria-hidden="true">${head({ title:'80px', tabs:4, tools:[32, 190, 118, 85, -71] })}<span class="sk bsk-meters"></span>${attention ? `<span class="sk bsk-attention" style="height:${attention}px"></span>` : ''}${body}</div>`;
     }
     if (page === 'project') {
       const top = `<div class="bsk-head bsk-project-head">${sk('32px', 32, 'bsk-btn')}${sk('36px', 36, 'bsk-icon')}<span class="bsk-c-lines">${sk('220px', 20)}${sk('150px', 11)}</span><span class="bsk-tools">${sk('62px', 24, 'bsk-round')}${sk('216px', 32)}${sk('72px', 32)}${sk('74px', 32)}${sk('84px', 32)}${sk('32px', 32)}${sk('32px', 32)}${sk('32px', 32)}</span></div>`;
@@ -642,8 +634,6 @@ window.HavenQuick = (() => {
     ['data-action="new-game"','game','Create game server','Minecraft Java or SteamCMD'],
     ['data-action="add-bot"','bot','Add bot','From a folder or GitHub'],
     ['data-new-tunnel','cloud','Add tunnel','Cloudflare connector on this computer'],
-    ['data-list-view="list"','list','Show projects as a list','List view, one line per project'],
-    ['data-list-view="cards"','grid','Show projects as cards','Card view, a tile per project'],
     ['data-tour-start','info','Take the tour','A guided walk through everything Stuurhut can do'],
   ];
   let palette = null, results = [], active = 0, returnFocus = null;
@@ -667,7 +657,7 @@ window.HavenQuick = (() => {
     // Close first, then let the click bubble on to the existing document handlers.
     palette.addEventListener('click', event => {
       if (event.target === palette) return close();
-      if (event.target.closest('[data-page],[data-action],[data-open-project],[data-new-tunnel],[data-haven-settings],[data-list-view],[data-tour-start]')) close(false);
+      if (event.target.closest('[data-page],[data-action],[data-open-project],[data-new-tunnel],[data-haven-settings],[data-tour-start]')) close(false);
     });
     palette.addEventListener('close', () => { palette.classList.remove('is-open'); if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true }); returnFocus = null; });
     return palette;
@@ -744,8 +734,10 @@ window.HavenQuick = (() => {
     const address = game ? window.HavenGameDomains?.address(s) : s.domain;
     const reach = !bot && address ? game ? item(`data-game-copy="${id}"`,'copy','Copy join address') : `<a class="row-menu-item" role="menuitem" tabindex="-1" href="https://${esc(address)}" target="_blank" rel="noopener noreferrer">${icon('arrow')}<span>Open website</span></a>` : '';
     const busy = s.busy || s.state === 'stopping', pinned = window.HavenProjectUI?.pinned?.(s.id);
+    // The list of players (with Kick) opens from here; the number in the row only shows how many.
+    const names = game && !['stopped','error'].includes(s.state) && Array.isArray(s.players?.sample) ? s.players.sample.filter(Boolean).length : 0;
     return (owned(s) ? item(`data-action="restart" data-id="${id}" ${busy ? 'disabled' : ''}`,'restart','Restart') : '') +
-      item(`data-open-project="${id}"`,'grid','Open details') + reach +
+      item(`data-open-project="${id}"`,'grid','Open details') + reach + (names ? item(`data-row-players="${id}"`,'users','Players online') : '') +
       item(`data-pin-project="${id}"`,'pin',pinned ? 'Unpin from top' : 'Pin to top') +
       item(`data-action="logs" data-id="${id}"`,'terminal','Logs') + sep +
       item(`data-action="edit" data-id="${id}"`,'settings','Startup settings') +
@@ -838,6 +830,7 @@ window.HavenQuick = (() => {
 // Keys are never printed in the UI; the ? button next to the page search explains the page and its shortcuts.
 (() => {
   const fine = matchMedia('(pointer: fine)');
+  const phoneWide = matchMedia('(max-width:600px)');
   const topLayer = typeof HTMLElement.prototype.showPopover === 'function';
   const visible = el => !!(el && el.getClientRects().length);
   const listPages = ['overview','websites','games','bots'];
@@ -940,9 +933,8 @@ window.HavenQuick = (() => {
     const tabs = document.querySelectorAll('#main .page-tabs .page-tab, #main [data-settings-tab]').length;
     const here = [];
     if (listPages.includes(page) && !onProject()) {
-      const cards = !!document.querySelector('#main .row-list:not(.is-table)');
-      here.push(row('Move between projects', cards ? ['↑','↓','←','→'] : ['↑','↓']), row('Open the selected project', ['Enter']), row('Logs of the selected project', ['L']), row('Pin the selected project to the top', ['P']), row('More actions for the selected project', ['.']), row('Filter projects on this page', ['F']));
-      if (document.querySelector('#main .view-toggle')) here.push(row(cards ? 'Show as a list' : 'Show as cards', ['V']), row('Sort projects', ['S']));
+      here.push(row('Move between projects', ['↑','↓']), row('Open the selected project', ['Enter']), row('Logs of the selected project', ['L']), row('Pin the selected project to the top', ['P']), row('More actions for the selected project', ['.']), row('Filter projects on this page', ['F']));
+      if (document.querySelector('#main .sort-field')) here.push(row('Sort projects', ['S']));
       if (document.querySelector('#main .heading-tools .button.primary')) here.push(row('Add', ['N']));
       if (document.querySelector('#main [data-attention-filter]')) here.push(row('Show only what needs attention', ['A']));
     }
@@ -951,7 +943,8 @@ window.HavenQuick = (() => {
     const everywhere = [row('Move between buttons, fields and the sidebar', ['↑','↓','←','→']), row('Open a dropdown', ['Enter']), row('Search everything', [mac ? '⌘' : 'Ctrl', 'K', 'or', '/']), row('This help', ['?'])];
     const menus = [row('Move', ['↑','↓']), row('Choose', ['Enter']), row('Jump to an option', ['A–Z']), row('Close', ['Esc'])];
     const go = goKeys.map(([k,, label]) => row(label, ['G', 'then', k.toUpperCase()]));
-    const shortcuts = fine.matches ? group('On this page', here) + group('Everywhere', everywhere) + group('Menus and lists', menus) + group('Go to', go) : '';
+    // Keyboard shortcuts are for a desk: a phone-width screen gets the explanation and the tour only.
+    const shortcuts = fine.matches && !phoneWide.matches ? group('On this page', here) + group('Everywhere', everywhere) + group('Menus and lists', menus) + group('Go to', go) : '';
     const tourButton = `<button type="button" class="help-tour" data-tour-start>${icon('info')}<span><strong>Take the tour</strong><small>A guided walk through everything Stuurhut can do</small></span>${icon('chevron')}</button>`;
     return `${tourButton}<header class="help-head"><h2 id="help-title">${esc(title)}</h2><p>${esc(text)}</p></header>${shortcuts}`;
   }
@@ -979,7 +972,7 @@ window.HavenQuick = (() => {
       { at:'#/overview', sel:'#main .page-heading .page-tabs', title:'One kind at a time', text:'These tabs show only the websites, only the game servers or only the bots. The number is how many of each you have.' },
       { at:'#/overview', sel:`${row} .row-actions`, one:true, title:'Start, stop and more', text:'Start or stop a project with one button. The ⋯ menu holds the rest: restart, logs, pin to the top, open the website or copy the join address, startup settings and config files.' },
       { at:'#/overview', sel:'#main .attention-panel', optional:true, title:'Needs attention', text:'Projects that crashed, are unhealthy or stopped unexpectedly are listed here with the reason, next to buttons for the logs and a restart.' },
-      { at:'#/overview', sel:['#main .heading-tools .search-field', '#main .heading-tools .sort-field', '#main .heading-tools .view-toggle'], title:'Filter, sort and view', text:'Type to filter the projects, sort them by status, name, CPU or memory, and switch between the list and cards.' },
+      { at:'#/overview', sel:['#main .heading-tools .search-field', '#main .heading-tools .sort-field'], title:'Filter and sort', text:'Type to filter the projects and sort them by status, name, CPU or memory.' },
       { at:'#/overview', sel:'#main .heading-tools [data-adm-select]', optional:true, title:'Several projects at once', text:'Select lets you tick several projects and start, restart or stop them together, or put them in maintenance mode.' },
       { at:'#/overview', sel:'#main .heading-tools [data-action="add"]', optional:true, title:'Add a project', text:'Add an existing project from a folder or Git, host a bot, or set up a new Minecraft or SteamCMD game server. New projects stay stopped until you choose Start.' },
     ];
@@ -1005,7 +998,7 @@ window.HavenQuick = (() => {
       { at:'#/settings', sel:'#main .settings-tabs', title:'Settings', text:'Startup & app, Stuurhut updates, notifications, monitoring with Discord or webhook alerts, and advanced options such as a password for this dashboard.' },
       { sel:'[data-adm-bell]', optional:true, title:'Notifications', text:'The bell collects alerts, such as a crashed project or a domain that is about to expire, and keeps an activity log.' },
       { sel:'[data-quick-open]', optional:true, title:'Search everything', text:'Jump straight to any project, page or action by typing its name.' },
-      { at:'home', sel:'#main [data-page-help]', title:'That was the tour', text:'The ? button explains the page you are on and lists its keyboard shortcuts. The tour can be taken again from there at any time.' },
+      { at:'home', sel:'#main [data-page-help]', title:'That was the tour', text:fine.matches && !phoneWide.matches ? 'The ? button explains the page you are on and lists its keyboard shortcuts. The tour can be taken again from there at any time.' : 'The ? button explains the page you are on. The tour can be taken again from there at any time.' },
     );
     return steps;
   }
@@ -1359,7 +1352,6 @@ window.HavenQuick = (() => {
     if (key === 'f') { const input = $('#main .search-field input'); if (input) { event.preventDefault(); input.focus(); input.select(); } return; }
     if (key === 'n') { const add = $('#main .heading-tools .button.primary'); if (add) { event.preventDefault(); add.click(); } return; }
     if (key === 'a') { const filter = $('#main [data-attention-filter]'); if (filter) { event.preventDefault(); filter.click(); } return; }
-    if (key === 'v') { const other = $('#main .view-toggle [aria-pressed="false"]'); if (other) { event.preventDefault(); other.click(); } return; }
     if (key === 's') { const sort = $('#project-sort'); if (sort && visible(sort.closest('.sort-field'))) { event.preventDefault(); sort.focus({ preventScroll: true }); openSelect(sort); } }
   });
 

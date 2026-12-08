@@ -5994,3 +5994,135 @@ kbd,.key-hint kbd,.help-keys kbd,.palette kbd { color:color-mix(in srgb,var(--mu
 @media (min-width:601px) { .project-detail > .bento-hero > .bento-hero-top > .status { position:relative; top:4px; } }
 /* Numbers that count to a new value keep their width: every digit is equally wide. */
 .row-metric > strong,.strip-meter > strong,.side-meter-top > strong,.bento-metric-value,.chart-number,.network-rates dd,.network-current-rates dd { font-variant-numeric:tabular-nums; }
+
+/* Fifteenth pass: phone list rows get more air, and the second line is never cut off or dropped.
+   The facts (numbers or address) stay together: when they do not fit beside the state they move to a
+   visible next line and the row grows a little, instead of a fact disappearing. */
+@media (max-width:600px) {
+  /* Side margins as in the desktop list: 16px left (edge, 7px, icon) and 14px right. */
+  .row-list.is-table .project-trow { height:auto; min-height:68px; padding:8px 14px 8px 16px; }
+  .project-trow .trow-title { grid-template-columns:minmax(0,1fr); row-gap:3px; }
+  /* Every fact carries its own dot in a 13px slot; the line is shifted 13px left and that strip is clipped,
+     so a fact that starts a line shows no dot. */
+  .project-trow .trow-sub,.project-trow .trow-sub.is-metrics { flex-wrap:wrap; align-items:center; height:auto; min-width:0; min-height:20px; margin-left:-13px; overflow:visible; clip-path:inset(0 0 0 13px); line-height:20px; }
+  .project-trow .trow-sub > span.trow-sub-facts { display:flex; flex-wrap:wrap; flex:0 1 auto; min-width:0; max-width:100%; overflow:visible; }
+  .project-trow .trow-sub > span:not(.sr-only) + span::before { content:none; }
+  .project-trow .trow-sub-facts > span { flex:0 1 auto; min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+  .project-trow .trow-sub-facts > span::before { content:"\00b7"; display:inline-block; width:13px; text-align:center; font-weight:500; color:var(--muted); }
+  .project-trow .trow-sub > span.trow-sub-state { height:20px; margin-left:13px; padding:0 7px; line-height:20px; }
+  /* The state word is not shown on phone: the coloured edge says it, as on the cards. Screen readers still get it.
+     Maintenance keeps its word. */
+  .project-trow .trow-sub > span.trow-sub-state:not(.is-maintenance) { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .project-trow .trow-sub > span.trow-sub-state:not(.is-maintenance)::before { content:none; }
+}
+/* Narrow desktop (menu as a top bar): the bell there is not positioned, so its count badge hung on the bar's
+   right corner. The badge is anchored to the bell again. */
+@media (min-width:601px) and (max-width:999px) { .sidebar .adm-bell.adm-bell-side { position:relative; top:auto; right:auto; } }
+/* Several notifications at once form a stack instead of a column: the newest is shown in full, up to two older
+   ones peek out behind it and a small "+2" says how many wait. Pointing at the stack or tapping it opens the list. */
+#toasts { --peek:-7px; }
+#toasts .haven-toast.is-behind { position:absolute; inset:0; width:auto; max-width:none; min-height:0; pointer-events:none; opacity:calc(1 - .3 * var(--depth,1)); transform:translateY(calc(var(--peek) * var(--depth,1))) scaleX(calc(1 - .06 * var(--depth,1))); }
+#toasts .haven-toast.is-behind > * { visibility:hidden; }
+#toasts .haven-toast.is-behind.is-deep { opacity:0; }
+#toasts .haven-toast.is-out { position:absolute; bottom:0; left:50%; width:var(--w); margin-left:calc(var(--w) / -2); }
+#toasts.is-stacked::after { content:attr(data-more); position:absolute; top:-9px; right:-9px; min-width:20px; height:20px; padding:0 6px; border-radius:10px; background:var(--surface-hover); box-shadow:0 0 0 2px var(--canvas); font:600 11px/20px var(--sans); font-variant-numeric:tabular-nums; text-align:center; color:var(--text); }
+@media (max-width:600px) {
+  #toasts { --peek:7px; }
+  #toasts .haven-toast.is-out { top:0; bottom:auto; }
+}
+@media (prefers-reduced-motion:reduce) { #toasts .haven-toast.is-behind { opacity:0; } }
+/* Cards no longer get an outline in the state colour on hover or after a tap; like the list rows they only
+   lighten a little. The blue keyboard focus ring stays. */
+.row-list .project-row.project-row:not(.adm-picked):hover:not(:has(.row-actions:hover,.row-address:hover,.row-detail:hover,[data-row-players]:hover)):not(:has(:focus-visible)) { box-shadow:inset 0 0 0 1px var(--line) !important; }
+/* Phone: the selection bar is docked above the bottom bar like the action bar on a project page (same strip, same
+   filled 44px buttons) instead of a floating card. The title is on the left, "Select all" and close on the right. */
+@media (max-width:600px) {
+  .adm-bulkbar { left:0; right:0; bottom:calc(60px + env(safe-area-inset-bottom,0px)); z-index:25; width:auto; max-width:none; margin:0; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; padding:6px 16px 10px; border:0; border-top:1px solid var(--line-subtle); border-radius:0; background:color-mix(in srgb,var(--canvas) 90%,transparent); -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px); box-shadow:none; }
+  .adm-bulkbar .adm-bulk-count { grid-area:1 / 1 / 2 / -1; justify-self:start; align-self:center; max-width:calc(100% - 168px); overflow:hidden; text-overflow:ellipsis; font-size:15px; text-align:left; }
+  .adm-bulkbar > .text-button { grid-area:1 / 1 / 2 / -1; justify-self:end; align-self:center; min-height:44px; margin-right:52px; padding:0 6px; font-size:14px; }
+  .adm-bulkbar > .icon-button { position:static; grid-area:1 / 1 / 2 / -1; justify-self:end; width:44px; height:44px; background:var(--surface-raised); }
+  .adm-bulkbar .button { height:44px; min-height:44px; padding:0 10px; border-radius:8px; font-size:14px; }
+  body:has(.adm-bulkbar) #main { padding-bottom:64px; }
+  /* The bar steps aside while typing in the search field, as the project bar does. */
+  body:has(#main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea):focus) .adm-bulkbar { display:none; }
+}
+/* The card view is gone; the list is the only layout. Loading outline on phone: the search field takes the room
+   the layout switch had, as in the real heading. */
+@media (max-width:600px) {
+  .boot-skeleton.is-projects .bsk-tools > .sk:nth-child(4) { width:32px !important; }
+}
+@media (min-width:361px) and (max-width:600px) {
+  .boot-skeleton.is-projects .bsk-tools > .sk:nth-child(2) { flex:1 1 auto; width:auto !important; }
+}
+/* Phone, while selecting: the hidden Start/Stop and menu buttons no longer keep their column, so the name and the
+   numbers get the full width of the row. */
+@media (max-width:600px) { .row-list.is-table .project-trow.adm-selecting .trow-actions { display:none; } }
+/* Phone, 440 to 600px wide: the Maintenance button on a project page showed only its wrench while Settings beside
+   it had its word. It carries its word at every phone width now. */
+@media (max-width:600px) {
+  .bento-hero-actions.project-actions > .adm-hero-mm { display:inline-flex; align-items:center; justify-content:center; color:var(--text); }
+  .bento-hero-actions.project-actions > .adm-hero-mm.is-on { color:var(--warning); }
+  .bento-hero-actions.project-actions > .adm-hero-mm .adm-hero-mm-label { display:inline; }
+}
+/* Phone, project page: when the name and its details fit on one line the head was lower than the ? button, which
+   then sat right on the address box. The head is always at least as tall as the button, so the address keeps its distance. */
+@media (max-width:600px) { .project-detail > .bento-hero > .bento-hero-top > .bento-hero-title { min-height:46px; align-content:center; } }
+/* Domains: with two provider cards side by side in a narrow window the Manage button ran out of its card.
+   When the pair has less than 760px the state moves under the name, as it already does on phone. */
+.provider-grid { container-type:inline-size; }
+@container (min-width:638px) and (max-width:759px) {
+  .provider-card { grid-template-columns:28px minmax(0,1fr) auto; grid-template-rows:auto auto; column-gap:12px; row-gap:2px; }
+  .provider-card .provider-logo { grid-column:1; grid-row:1 / 3; align-self:center; }
+  .provider-card > div { grid-column:2; grid-row:1; min-width:0; }
+  .provider-card .status { grid-column:2; grid-row:2; justify-self:start; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .provider-card .button { grid-column:3; grid-row:1 / 3; align-self:center; }
+}
+/* Phone, top bar: the bell sat against the left edge of its round button, so the hover circle and the gap to the
+   search button were off. It is centred like the search icon. With unread notifications it shows the same small dot
+   as the bell in the sidebar (the dot had grown into an empty 16px disc here). */
+@media (max-width:600px) {
+  .topbar .topbar-right > .adm-bell-top { align-items:center; justify-content:center; }
+  .topbar .adm-bell-top .adm-bell-count.is-dot { top:10px; right:10px; width:8px; min-width:8px; height:8px; }
+}
+/* Phone, dialogs: the footer buttons stay in view while the form scrolls, but they sat right on the bottom edge of the
+   dialog until the very end. The footer now carries the dialog's bottom margin itself, so the room below is always there. */
+@media (max-width:600px) {
+  #modal-content > form:last-child > .modal-actions:last-child,#modal-content > .modal-actions:last-child { margin-bottom:-16px; padding-bottom:16px; }
+  /* The domain form has more below its buttons, so its footer keeps its own room instead. */
+  #publish-editor > .modal-actions { padding-bottom:12px; }
+}
+/* Phone: the project icon in a list row is larger (40px instead of 26px), so it fills the taller row and is easy to recognise. */
+@media (max-width:600px) {
+  .row-list.is-table .project-trow .trow-name { gap:12px; }
+  .row-list.is-table .project-trow .trow-name .dash-card-icon { width:40px; height:40px; border-radius:10px; }
+  .row-list.is-table .project-trow .trow-name .dash-card-icon > .icon { width:22px; height:22px; }
+}
+/* Narrow phones: a step smaller, so the name and the figures keep their room. */
+@media (max-width:360px) {
+  .row-list.is-table .project-trow .trow-name { gap:10px; }
+  .row-list.is-table .project-trow .trow-name .dash-card-icon { width:32px; height:32px; border-radius:8px; }
+  .row-list.is-table .project-trow .trow-name .dash-card-icon > .icon { width:20px; height:20px; }
+}
+/* The loading outline draws the icon at the same sizes. */
+@media (max-width:600px) { .bsk-table .project-trow .trow-name .bsk-icon { width:40px !important; height:40px !important; border-radius:10px; } }
+@media (max-width:360px) { .bsk-table .project-trow .trow-name .bsk-icon { width:32px !important; height:32px !important; border-radius:8px; } }
+/* Traffic details (Monitoring): the open panel was a loose floating box with uneven gaps and its own scrollbar. It is
+   now one tidy table: column heads, a block per source with its totals, and the note under a hairline. */
+.network-details[open] > .overview-details-body { left:0; right:0; bottom:calc(100% + 6px); max-height:none; overflow:visible; padding:14px 16px; border-radius:12px; }
+.network-details[open] > .overview-details-body > * { margin:0; border:0; }
+.network-details[open] > .overview-details-body > .network-column-labels { padding:0 0 8px; font-size:12px; color:var(--muted); }
+.network-details[open] > .overview-details-body > :is(.host-network,.projects-network) { align-items:center; min-height:0; padding:0; }
+.network-details[open] > .overview-details-body > :is(.host-network,.projects-network) :is(h4,dl,dd,dt) { margin:0; padding:0; }
+.network-details[open] > .overview-details-body > :is(.host-network,.projects-network) h4 { font-size:13px; }
+.network-details[open] > .overview-details-body > :is(.host-network,.projects-network) dd { font-size:15px; line-height:22px; }
+.network-details[open] > .overview-details-body > .projects-network { margin-top:12px; padding-top:12px; border-top:1px solid var(--line-subtle); }
+.network-details[open] > .overview-details-body > .network-totals { margin-top:6px; font-size:12.5px; }
+.network-details[open] > .overview-details-body > .network-caption { margin-top:2px; font-size:12px; line-height:17px; color:var(--muted); }
+.network-details[open] > .overview-details-body > .network-scope-note { margin-top:12px; padding-top:10px; border-top:1px solid var(--line-subtle); font-size:12px; line-height:17px; color:var(--muted); }
+.network-details > summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+/* Public access, connection rows: the status sat in a wide column of its own, far from both the ports and the settings
+   button. It now sits against the settings button on the right, and the ports get the room that frees up. */
+@media (min-width:761px) {
+  .network-route { grid-template-columns:minmax(140px,1.2fr) minmax(130px,1.4fr) 18px minmax(150px,2fr) 104px 30px; }
+  .network-route .status { justify-self:end; }
+}

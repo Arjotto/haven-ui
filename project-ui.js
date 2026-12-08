@@ -10,7 +10,7 @@ window.HavenProjectUI = (() => {
   const find = id => id && (state.haven?.id === id ? state.haven : state.services.find(s => s.id === id));
   const running = s => !['stopped','error'].includes(s.state);
   const networkRate = network => network?.available && known(network.received) && known(network.sent) ? network.received + network.sent : null;
-  /* List preferences, kept on this computer: sort order, cards or list, and pinned projects first. */
+  /* List preferences, kept on this computer: sort order and pinned projects first. */
   Object.assign(icons, {
     pin:'<path d="M12 16v6"/><path d="M8.5 3h7l-1 6 3.5 4v3H6v-3l3.5-4Z"/>',
     list:'<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
@@ -20,8 +20,6 @@ window.HavenProjectUI = (() => {
   const pref = (key, fallback) => { try { return localStorage.getItem(`haven.${key}`) ?? fallback; } catch { return fallback; } };
   const setPref = (key, value) => { try { localStorage.setItem(`haven.${key}`, value); } catch {} };
   let pins = new Set(); try { pins = new Set(JSON.parse(pref('pins', '[]'))); } catch {}
-  // The list is the default layout; cards stay one click away.
-  const view = () => pref('view', 'list') === 'cards' ? 'cards' : 'list';
   const sorts = { default:'Default', status:'Status', name:'Name', cpu:'CPU', memory:'Memory' };
   const sortBy = () => Object.hasOwn(sorts, pref('sort', 'default')) ? pref('sort', 'default') : 'default';
   const statusRank = s => needsAttention(s) ? 0 : /^(starting|stopping|restarting|retrying|preparing)/.test(s.state) ? 1 : running(s) ? 2 : 3;
@@ -40,10 +38,10 @@ window.HavenProjectUI = (() => {
     window.render();
     toast(pins.has(id) ? 'Pinned to the top of the list.' : 'Unpinned.');
   }
-  // Sort and layout controls next to the page search.
+  // Sort control next to the page search.
   function listTools() {
-    const v = view(), by = sortBy();
-    return `<label class="sort-field${by !== 'default' ? ' is-set' : ''}" title="Sort projects: ${sorts[by] || sorts.default}">${icon('sort')}<span class="sr-only">Sort projects</span><select id="project-sort" aria-label="Sort projects">${Object.entries(sorts).map(([key, label]) => `<option value="${key}"${key === by ? ' selected' : ''}>${label}</option>`).join('')}</select></label><div class="view-toggle" role="group" aria-label="Layout"><button type="button" class="icon-button${v === 'list' ? ' is-on' : ''}" data-list-view="list" aria-pressed="${v === 'list'}" aria-label="Show as list" title="List">${icon('list')}</button><button type="button" class="icon-button${v === 'cards' ? ' is-on' : ''}" data-list-view="cards" aria-pressed="${v === 'cards'}" aria-label="Show as cards" title="Cards">${icon('grid')}</button></div>`;
+    const by = sortBy();
+    return `<label class="sort-field${by !== 'default' ? ' is-set' : ''}" title="Sort projects: ${sorts[by] || sorts.default}">${icon('sort')}<span class="sr-only">Sort projects</span><select id="project-sort" aria-label="Sort projects">${Object.entries(sorts).map(([key, label]) => `<option value="${key}"${key === by ? ' selected' : ''}>${label}</option>`).join('')}</select></label>`;
   }
   // Tile numbers stay short so three tiles fit side by side: 1,009 B/s -> 1 KB/s, 12.4 MB/s -> 12 MB/s, 1.2 GB stays.
   function tileBytes(n) {
@@ -303,7 +301,6 @@ window.HavenProjectUI = (() => {
   }
   /* ---------- project rows ---------- */
   // Only Stuurhut adds its version to the line under the name.
-  const rowMeta = s => s.self ? `v${s.version}` : '';
   // What kind of Minecraft server it is, as a word in the line under the name.
   const kindText = s => { const k = s.type === 'minecraft' && presets[s.gamePreset]; return k ? `<span class="row-kind" title="${esc(k[2])}">${k[0]}</span>` : ''; };
   // Every listening port the project uses (configured and observed), once per protocol and port.
@@ -350,17 +347,12 @@ window.HavenProjectUI = (() => {
     if (via) return `<button type="button" class="row-address-link is-via" data-row-copy="${esc(via)}" aria-label="Copy join address ${esc(via)}, players join through ${esc(proxy.name)}" title="Players join through ${esc(proxy.name)} · copy address"><span><small>via </small>${esc(via)}</span>${icon('copy')}</button>`;
     return `<button type="button" class="row-link-domain" data-project-domain-link="${s.self ? 'haven' : esc(s.id)}" aria-label="Link domain for ${esc(s.name)}">${icon('plus')}Link domain</button>`;
   }
-  // Card tiles: CPU and memory always sit in the same place so cards compare at a glance; the third tile fits the type.
-  //   website: traffic · game server: players · bot: online time. Phones show the same three inline, with a short label.
+  // The three numbers of a project: CPU and memory always, the third fits the type.
+  //   website: traffic · game server: players · bot: online time.
   const tileKeys = s => ['cpu','memory', isGame(s) ? 'players' : s.type === 'bot' ? 'uptime' : 'network'];
   const tileShort = { cpu:'CPU', memory:'RAM', network:'Net', players:'Players', uptime:'Since' };
   const tileLabels = { cpu:'CPU', memory:'Memory', network:'Traffic', players:'Players', uptime:'Online since' };
-  // The graph tooltip names the period the samples cover.
-  function sparkPeriod() {
-    const list = state.workloadSamples || [], span = list.length > 1 ? (list.at(-1).at - list[0].at) / 1000 : 0;
-    return span >= 5400 ? `last ${Math.round(span / 3600)} h` : span >= 60 ? `last ${Math.round(span / 60)} min` : span > 0 ? `last ${Math.round(span)} s` : '';
-  }
-  // One short value per tile, the same on the cards and in the list view. An offline project shows "—".
+  // One short value per number. An offline project shows "—".
   function metricValue(s, key) {
     const on = running(s);
     if (key === 'cpu' || key === 'memory' || key === 'network') {
@@ -374,27 +366,6 @@ window.HavenProjectUI = (() => {
     const since = on && s.startedAt ? new Date(s.startedAt) : null, today = since && since.toDateString() === new Date().toDateString();
     const time = since && since.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' }), day = since && since.toLocaleDateString('en-GB', { day:'numeric', month:'short' });
     return { value: since, text: !since ? '—' : today ? time : day, sub: !since ? 'Not running' : today ? 'Today' : `at ${time}`, full: since ? since.toLocaleString('en-GB', { dateStyle:'medium', timeStyle:'short' }) : '' };
-  }
-  function rowMetric(s, key, rank = 1) {
-    const m = metricValue(s, key), glyph = key === 'players' ? 'users' : key === 'uptime' ? 'clock' : key;
-    const cell = (value, foot, title = '', attrs = '') => `<div class="row-metric${m.text === '—' ? ' is-empty' : ''}" data-stat="${key}" data-rank="${rank}" data-short="${tileShort[key]}"${title ? ` title="${esc(title)}"` : ''}${attrs}><span class="row-metric-label">${icon(glyph)}${tileLabels[key]}</span><strong>${value}</strong>${foot}</div>`;
-    if (key === 'cpu' || key === 'memory' || key === 'network') {
-      // Offline: no graph, just "—". Online: a small graph whose tooltip names the period.
-      const values = series(s.id, key), tone = key === 'cpu' ? 'lavender' : key === 'memory' ? 'cyan' : 'lime', period = sparkPeriod();
-      const traffic = key === 'network' && known(m.value) && s.network?.available ? `in ${rate(s.network.received)} · out ${rate(s.network.sent)}` : '';
-      const title = known(m.value) ? `${tileLabels[key]} ${m.full}${traffic ? ` (${traffic})` : ''}${period ? ` · graph: ${period}` : ''}` : `${tileLabels[key]}: not running`;
-      return cell(m.text, known(m.value) ? spark(values, tone, key) : '', title);
-    }
-    if (key === 'players') {
-      // Names wrap under the number (no graph); with names the tile opens the full list.
-      const more = known(m.value) && m.value > m.names.length ? m.value - m.names.length : 0;
-      const sub = !running(s) ? 'Offline' : !known(m.value) ? 'Not reported' : m.names.length ? `${esc(m.names.join(', '))}${more ? ` +${more}` : ''}` : m.value ? `${m.value} online` : 'No players';
-      const value = known(m.value) ? `${m.value}${m.max ? `<small>/${m.max}</small>` : ''}` : '—';
-      const open = m.names.length ? ` tabindex="0" role="button" data-row-players="${esc(s.id)}" aria-label="${esc(`${m.value} ${m.value === 1 ? 'player' : 'players'} online on ${s.name}: ${m.names.join(', ')}. Show the list`)}"` : '';
-      return cell(value, `<span class="row-metric-foot is-names"><span class="row-metric-sub row-player-names">${sub}</span></span>`, m.names.length ? `Online: ${m.names.join(', ')}` : '', open);
-    }
-    // Bots: when the bot came online. The time since then is already in the line under the name.
-    return cell(m.text, `<span class="row-metric-foot"><span class="row-metric-sub">${m.sub}</span></span>`, m.full ? `Online without a restart since ${m.full}` : '');
   }
   function showPlayers(id) {
     const s = find(id), m = s && metricValue(s, 'players');
@@ -438,48 +409,15 @@ window.HavenProjectUI = (() => {
   const cardStateWords = { running:'Online', stopped:'Offline', partial:'Partial', unverified:'Unverified', retrying:'Retrying', external:'Unmanaged' };
   const cardStateWord = (stateClass, label) => cardStateWords[stateClass.split(' ')[0]] || label;
   const crashed = s => s.state === 'error' && /crash|exit(ed)? (with )?code/i.test(s.error || '');
-  // Very long names keep their end ("… - S11"): that is usually the part that tells two servers apart.
-  const cardName = n => n.length > 40 ? `${n.slice(0, 27).trimEnd()}…${n.slice(-10).trimStart()}` : n;
-  // The band says why in a few words; the full message stays in the tooltip and the logs.
-  const shortReason = t => String(t).replace(/\s*\(exit code (-?\d+)\)/i, ' (exit $1)').replace(/\b(?:[a-z_$][\w$]*\.)+([A-Z][\w$]*(?:Error|Exception))\b/g, '$1').replace(/^Server crashed:\s*/i, '').replace(/^Health check failed:\s*[A-Z]+ \S+ returned\s+/i, 'HTTP ').replace(/^Health check failed:\s*/i, 'Health check: ');
   function cardState(s) {
     const stateBadge = badge(s), stateClass = (stateBadge.match(/class="status ([^"]+)"/) || [])[1] || '';
     return { stateClass, stateWord: crashed(s) && !/^starting/.test(stateClass) ? 'Crashed' : cardStateWord(stateClass, (stateBadge.match(/aria-label="([^"]+)"/) || [])[1] || s.state) };
   }
-  // The coloured edge on the left of the card carries the state.
+  // The coloured edge on the left of the row carries the state.
   const edgeTone = (s, stateClass, busyNow) => busyNow || /^(starting|stopping|restarting|preparing)/.test(stateClass) ? 'busy' : /^(error|crashed)/.test(stateClass) || crashed(s) ? 'bad' : /^(unhealthy|partial|retrying|unverified|external)/.test(stateClass) ? 'warn' : /^running/.test(stateClass) ? 'ok' : 'off';
-  const edgeLabels = { ok:'Online', off:'Offline', busy:'Busy', warn:'Needs a look', bad:'Down' };
-  // The edge, the main button and the band show the state, so the card only reads the word out (last in the meta line).
-  const stateSr = stateWord => `<span class="sr-only">${stateWord}</span>`;
   const iconFor = (s, large = false) => projectIcon(s, s.type === 'bot' ? 'bot' : isGame(s) ? 'game' : s.self ? 'self' : '', s.self ? 'shield' : s.type === 'bot' ? 'bot' : isGame(s) ? 'game' : 'globe', large);
   const pinMark = s => pins.has(s.id) ? `<i class="row-pin" role="img" aria-label="Pinned" title="Pinned to the top">${icon('pin')}</i>` : '';
-  function row(s) {
-    const self = !!s.self, game = isGame(s), bot = s.type === 'bot', id = esc(s.id);
-    // Unverified readiness is no running action: it gets one line like a problem, so the band keeps its height.
-    const current = projectActivity(s), unverified = current?.status === 'unverified';
-    const problems = alerts(s), activity = unverified ? '' : activityPanel(s);
-    const update = self ? window.HavenSelfUI.updateStatus(true) : window.HavenOperationsUI.updateStatus(s,false,true);
-    // A problem shows on the card itself: the reason in a few words, Logs, and the fix the "Needs attention" panel offers.
-    const reason = problems[0] || '', on = s.managed || ['running','starting','retrying'].includes(s.state), busy = s.busy || s.state === 'stopping' || s.state === 'external';
-    const ownership = self ? '' : actions(s,'ownership'), conflict = !current ? window.HavenProjectPorts.conflictAction(s,s.error || '') : '';
-    // The band offers Restart while the project runs (the main toggle is Stop then); Start would only repeat the main button.
-    const fix = ownership || conflict || (!self && on && s.error && reason === s.error ? `<button type="button" class="button small primary row-note-fix" data-action="restart" data-id="${id}" ${busy ? 'disabled' : ''} aria-label="Restart ${esc(s.name)}" title="Restart">${icon('restart')}<span class="row-note-fix-label">Restart</span></button>` : '');
-    const logsButton = self ? '' : `<button type="button" class="text-button row-note-logs" data-action="logs" data-id="${id}" aria-label="Logs for ${esc(s.name)}">Logs</button>`;
-    const checkNote = unverified ? `<p class="card-alert" role="status" title="${esc(`The project is running, but Stuurhut cannot yet verify which process answers ${game ? 'on its port' : 'its health check'}. Stuurhut will check again.`)}">${icon('activity')}<span>Readiness unverified</span>${logsButton}</p>` : '';
-    const alert = reason ? `<p class="card-alert" role="status" title="${esc(reason)}">${icon('activity')}<span>${esc(shortReason(reason))}</span>${logsButton}${fix}</p>` : '';
-    // One message at a time: a running action (Starting…) wins over the problem it is fixing, a problem wins over an update.
-    const note = activity || checkNote || alert || update, noteTone = activity || !(checkNote || alert) ? '' : s.state === 'error' ? ' note-danger' : ' note-warning';
-    const { stateClass, stateWord } = cardState(s), tone = edgeTone(s, stateClass, !!current?.active);
-    const uptime = s.startedAt && running(s) && !/^(starting|stopping|restarting|preparing)/.test(stateClass) ? duration((Date.now() - s.startedAt) / 1000) : '', meta = rowMeta(s), mmState = window.HavenAdminTools?.badge?.(s) || '';
-    return `<article class="project-row ${bot ? 'is-bot' : game ? 'is-game' : 'is-website'} ${self ? 'is-self' : ''} ${activityClass(s)} state-${esc(s.state)}${window.HavenAdminTools?.cardClass?.(s) || ''}" data-card-id="${id}" aria-label="${esc(s.name)}">${window.HavenAdminTools?.cardTop?.(s) || ''}<span class="row-edge tone-${tone}" aria-hidden="true" title="${edgeLabels[tone]}"></span>
-      <div class="row-main">${iconFor(s)}<div class="row-title"><button class="row-name" data-open-project="${id}" aria-label="View ${esc(s.name)}" title="${esc(s.name)}"><strong>${esc(cardName(s.name)).replace(/([_.-])(?=.)/g, '$1<wbr>')}</strong></button><small class="row-meta">${pinMark(s)}${mmState}${kindText(s)}${uptime ? `<span class="row-uptime" title="Up ${uptime}">${icon('clock')}${uptime}</span>` : ''}${meta ? `<span class="row-meta-text">${esc(meta)}</span>` : ''}${stateSr(stateWord)}</small></div></div>
-      <div class="row-actions">${self ? `<button class="icon-button row-head-settings" data-haven-settings aria-label="Access settings" title="Access settings">${icon('settings')}<span class="row-action-label">Access</span></button>` : actions(s,'row')}<button class="icon-button row-more" data-row-menu="${id}" aria-haspopup="menu" aria-expanded="false" aria-label="More actions for ${esc(s.name)}" title="More">${icon('more')}</button></div>
-      <div class="row-address${openPorts.has(s.id) ? ' show-ports' : ''}" data-project-address="${id}">${rowAddress(s)}</div>
-      ${tileKeys(s).map((key, i) => rowMetric(s,key,i + 1)).join('')}
-      ${self ? `<div class="row-detail row-console row-foot-settings"><button type="button" class="row-console-line" data-haven-settings>${icon('settings')}<span class="row-console-text">Access settings</span></button></div>` : window.HavenAdminUI?.consoleLine?.(s) || ''}${note ? `<div class="row-detail row-note${noteTone}">${note}</div>` : ''}
-    </article>`;
-  }
-  /* List view: one line per project with the same facts as the card, for comparing many projects at once. */
+  /* The project list: one line per project, for comparing many projects at once. */
   function tableRow(s) {
     const self = !!s.self, game = isGame(s), bot = s.type === 'bot', id = esc(s.id), { stateClass, stateWord } = cardState(s);
     const uptime = s.startedAt && running(s) && !/^(starting|stopping|restarting|preparing)/.test(stateClass) ? duration((Date.now() - s.startedAt) / 1000) : '', mmState = window.HavenAdminTools?.badge?.(s) || '';
@@ -491,7 +429,7 @@ window.HavenProjectUI = (() => {
     const subState = mmState ? 'Maintenance' : stateWord !== 'Online' ? stateWord : '';
     const num = (key, cls = '') => { const m = metricValue(s, key); return `<span class="trow-cell trow-num${cls}${m.text === '—' ? ' is-empty' : ''}" role="cell" data-label="${tileShort[key]}"${m.names?.length ? ` title="${esc(`Online: ${m.names.join(', ')}`)}"` : ''}>${m.text}</span>`; };
     return `<div class="project-trow ${bot ? 'is-bot' : game ? 'is-game' : 'is-website'}${self ? ' is-self' : ''} state-${esc(s.state)}${window.HavenAdminTools?.cardClass?.(s) || ''}" role="row" data-card-id="${id}" aria-label="${esc(s.name)}">
-      <span class="row-edge tone-${edgeTone(s, stateClass, !!projectActivity(s)?.active)}" aria-hidden="true"></span><span class="trow-cell trow-name" role="cell">${window.HavenAdminTools?.cardTop?.(s) || ''}${iconFor(s)}<span class="trow-title"><button class="row-name" data-open-project="${id}" aria-label="View ${esc(s.name)}" title="${esc(s.name)}"><strong>${esc(s.name)}</strong></button><small class="trow-sub${running(s) ? ' is-metrics' : ''}">${subState ? `<span class="trow-sub-state ${mmState ? 'is-maintenance' : stateClass}">${subState}</span>` : `<span class="sr-only">${stateWord}, </span>`}${subItems.map(text => `<span>${esc(text)}</span>`).join('')}</small></span>${pinMark(s)}</span>
+      <span class="row-edge tone-${edgeTone(s, stateClass, !!projectActivity(s)?.active)}" aria-hidden="true"></span><span class="trow-cell trow-name" role="cell">${window.HavenAdminTools?.cardTop?.(s) || ''}${iconFor(s)}<span class="trow-title"><button class="row-name" data-open-project="${id}" aria-label="View ${esc(s.name)}" title="${esc(s.name)}"><strong>${esc(s.name)}</strong></button><small class="trow-sub${running(s) ? ' is-metrics' : ''}">${subState ? `<span class="trow-sub-state ${mmState ? 'is-maintenance' : stateClass}">${subState}</span>` : `<span class="sr-only">${stateWord}, </span>`}${subItems.length ? `<span class="trow-sub-facts">${subItems.map(text => `<span>${esc(text)}</span>`).join('')}</span>` : ''}</small></span>${pinMark(s)}</span>
       <span class="trow-cell trow-state" role="cell">${mmState ? `${mmState}<span class="sr-only">, ${stateWord}</span>` : `<span class="row-state ${stateClass}${stateWord === 'Online' ? ' is-normal' : ''}">${stateWord}</span>`}${uptime && !bot ? `<span class="trow-uptime">${uptime}</span>` : ''}</span>
       <span class="trow-cell trow-address" role="cell"><span class="row-address-main">${rowAddressLink(s)}</span></span>
       ${num('cpu')}${num('memory')}${num(tileKeys(s)[2], ' trow-third')}
@@ -505,7 +443,7 @@ window.HavenProjectUI = (() => {
     const head = (key, label) => `<span role="columnheader"${by === key ? ` aria-sort="${key === 'name' ? 'ascending' : key === 'status' ? 'other' : 'descending'}"` : ''}><button type="button" class="trow-sort${by === key ? ' is-on' : ''}${key === 'name' ? ' is-up' : ''}" data-sort-by="${key}" title="${by === key ? 'Back to the default order' : `Sort by ${hint[key]}`}">${label}</button></span>`;
     return `<div class="row-list is-table" role="table" aria-label="Projects"><div class="trow-head" role="row">${head('name','Project')}${head('status','Status')}<span role="columnheader" class="trow-address">Address</span>${head('cpu','CPU')}${head('memory','Memory')}<span role="columnheader" class="trow-third">${third}</span><span role="columnheader"><span class="sr-only">Actions</span></span></div>${items.map(tableRow).join('')}</div>`;
   }
-  const rowList = items => view() === 'list' ? tableList(items) : `<div class="row-list">${items.map(row).join('')}</div>`;
+  const rowList = items => tableList(items);
   // The section counter is written out: "4 of 7 online".
   const onlineCount = items => { const up = items.filter(s => ['running','unverified'].includes(s.state)).length; return `<span class="row-group-sub${up === items.length ? ' is-all' : ''}" title="${up} of ${items.length} online"><i aria-hidden="true"></i>${up} of ${items.length} online</span>`; };
   function rowGroup(label, glyph, items, extra = '') {
@@ -840,8 +778,6 @@ window.HavenProjectUI = (() => {
       setPref('sort', sortBy() === key ? 'default' : key); window.render();
       return document.querySelector(`#main [data-sort-by="${key}"]`)?.focus({ preventScroll:true });
     }
-    const layout = event.target.closest('[data-list-view]');
-    if (layout) { if (layout.dataset.listView !== view()) { setPref('view', layout.dataset.listView); window.render(); } return; }
     const copy = event.target.closest('[data-row-copy]');
     if (copy) { navigator.clipboard?.writeText(copy.dataset.rowCopy).then(() => toast('Address copied.'), () => toast('Could not copy the address.', true)); return; }
     const ports = event.target.closest('[data-row-ports]');

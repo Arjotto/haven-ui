@@ -139,10 +139,62 @@ window.HavenSileo = (() => {
      Tone comes from the error flag and the wording: error (red), warning
      (amber), info (blue, for work that has started) or success (green).
      The bar along the bottom shows how long the toast stays; hovering or
-     focusing it pauses the countdown. Repeats bump a "×2" counter. */
+     focusing it pauses the countdown. Repeats bump a "×2" counter.
+     Several at once form a stack: only the newest is shown in full, the
+     older ones wait behind it (a "+2" says how many) and do not count down
+     until they are in front, so nothing leaves unseen. Pointing at the
+     stack, focusing it or tapping it opens the whole list. */
   const TOAST_TIME = { success: 3200, info: 3200, warning: 7000, error: 10000 };
   const TOAST_GLYPH = { success: 'check', info: 'activity', warning: 'info', error: 'close' };
   const TOAST_MAX = 4;
+
+  // Lays the toasts out again: which one is in front, which wait behind it, and which count down.
+  function restack(container) {
+    if (!container) return;
+    const stackable = container.id === 'toasts';
+    const live = [...container.querySelectorAll('.haven-toast:not(.is-leaving)')];
+    if (live.length < 2) { container.classList.remove('is-open'); clearTimeout(container._shut); }
+    const open = container.classList.contains('is-open');
+    live.forEach((node, index) => {
+      const depth = live.length - 1 - index, behind = stackable && !open && depth > 0;
+      node.classList.toggle('is-behind', behind);
+      node.classList.toggle('is-deep', behind && depth > 2);
+      node.style.setProperty('--depth', depth);
+      node.inert = behind;
+      node._hold?.(stackable && (open || depth > 0));
+    });
+    const stacked = stackable && !open && live.length > 1;
+    container.classList.toggle('is-stacked', stacked);
+    if (stacked) container.dataset.more = `+${live.length - 1}`; else delete container.dataset.more;
+  }
+  function openStack(container, touch) {
+    clearTimeout(container._shut);
+    if (!container.classList.contains('is-open')) { container.classList.add('is-open'); restack(container); }
+    // A finger does not leave like a mouse does: the list closes by itself after a while.
+    if (touch) container._shut = setTimeout(() => closeStack(container), 6000);
+  }
+  function closeStack(container) {
+    clearTimeout(container._shut);
+    if (!container.classList.contains('is-open')) return;
+    container.classList.remove('is-open'); restack(container);
+  }
+  function watchStack() {
+    const container = $('#toasts');
+    if (!container || container._stack) return;
+    container._stack = true;
+    container.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse' && container.classList.contains('is-stacked')) openStack(container); });
+    container.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') { clearTimeout(container._shut); container._shut = setTimeout(() => { if (!container.contains(document.activeElement)) closeStack(container); }, 250); } });
+    container.addEventListener('focusin', () => { if (container.classList.contains('is-stacked')) openStack(container); });
+    container.addEventListener('focusout', () => setTimeout(() => { if (!container.contains(document.activeElement) && !container.matches(':hover')) closeStack(container); }, 0));
+    // A tap on the stack opens it; only a tap on an open list reaches the toast itself.
+    container.addEventListener('click', event => {
+      if (!container.classList.contains('is-stacked') || event.target.closest('.haven-toast-close')) return;
+      event.stopPropagation(); openStack(container, true);
+    }, true);
+    document.addEventListener('pointerdown', event => { if (container.classList.contains('is-open') && !container.contains(event.target)) closeStack(container); }, true);
+    // Toasts also move between the page and an open dialog; each move is laid out again.
+    for (const box of [container, $('#modal-toasts')]) if (box) new MutationObserver(() => restack(box)).observe(box, { childList: true });
+  }
 
   function toastTone(text, error) {
     if (error) return 'error';
@@ -158,7 +210,8 @@ window.HavenSileo = (() => {
     const tone = toastTone(raw, error);
     const key = `${tone}:${raw}`;
     const existing = [...container.querySelectorAll('.haven-toast:not(.is-leaving)')].find(node => node.dataset.toastKey === key);
-    if (existing?._bump) { existing._bump(); return; }
+    if (existing?._bump) { existing._bump(); if (existing !== container.lastElementChild) container.append(existing); restack(container); return; }
+    watchStack();
     const { title, body } = splitMessage(raw);
 
     const el = document.createElement('div');
@@ -171,32 +224,45 @@ window.HavenSileo = (() => {
       <button type="button" class="haven-toast-close" aria-label="Dismiss notification">${icon('close')}</button>
       <span class="haven-toast-progress is-${tone}" aria-hidden="true"></span>`;
     container.append(el);
-    // Keep the stack short: the oldest toast makes room.
-    const live = [...container.querySelectorAll('.haven-toast:not(.is-leaving)')];
-    if (live.length > TOAST_MAX) live.slice(0, live.length - TOAST_MAX).forEach(node => node._dismiss?.());
+    // Keep the stack short: the oldest toast makes room, confirmations before errors.
+    const live = [...container.querySelectorAll('.haven-toast:not(.is-leaving)')].filter(node => node !== el);
+    const errorsLast = [...live.filter(node => !node.classList.contains('tone-error')), ...live.filter(node => node.classList.contains('tone-error'))];
+    errorsLast.slice(0, Math.max(0, live.length + 1 - TOAST_MAX)).forEach(node => node._dismiss?.());
     requestAnimationFrame(() => el.classList.add('is-in'));
 
     const progress = el.querySelector('.haven-toast-progress');
     const duration = TOAST_TIME[tone];
-    let remaining = duration, startedAt = Date.now(), timer = 0, closed = false, paused = false, count = 1;
+    // paused: the pointer or focus is on this toast. held: it waits behind another one, or the list is open.
+    let remaining = duration, startedAt = Date.now(), timer = 0, closed = false, paused = false, held = false, count = 1;
     const run = () => { clearTimeout(timer); startedAt = Date.now(); timer = setTimeout(dismiss, remaining); };
+    const stop = () => { clearTimeout(timer); remaining = Math.max(1200, remaining - (Date.now() - startedAt)); };
+    const mark = () => el.classList.toggle('is-paused', paused || held);
     function dismiss() {
       if (closed) return;
       closed = true; clearTimeout(timer);
+      const box = el.parentElement;
+      // The front toast of a stack fades out in place while the next one takes its spot.
+      if (box?.classList.contains('is-stacked') && !el.classList.contains('is-behind')) { el.style.setProperty('--w', `${el.offsetWidth}px`); el.classList.add('is-out'); }
       el.classList.add('is-leaving'); el.classList.remove('is-in');
       setTimeout(() => el.remove(), 220);
+      restack(box);
     }
     function pause() {
       if (paused || closed) return;
-      paused = true; clearTimeout(timer);
-      remaining = Math.max(1200, remaining - (Date.now() - startedAt));
-      el.classList.add('is-paused');
+      paused = true; if (!held) stop();
+      mark();
     }
     function resume() {
       if (!paused || closed || el.matches(':hover') || el.contains(document.activeElement)) return;
-      paused = false; el.classList.remove('is-paused'); run();
+      paused = false; mark(); if (!held) run();
     }
     el._dismiss = dismiss;
+    el._hold = on => {
+      if (closed || held === on) return;
+      held = on;
+      if (!paused) { if (on) stop(); else run(); }
+      mark();
+    };
     el._bump = () => {
       if (closed) return;
       count += 1;
@@ -205,7 +271,7 @@ window.HavenSileo = (() => {
       remaining = duration;
       progress.classList.remove(`is-${tone}`); void progress.offsetWidth; progress.classList.add(`is-${tone}`);
       el.classList.remove('is-bumped'); void el.offsetWidth; el.classList.add('is-bumped');
-      if (!paused) run();
+      if (!paused && !held) run();
     };
     el.addEventListener('pointerenter', pause);
     el.addEventListener('pointerleave', () => setTimeout(resume, 0));
@@ -215,6 +281,7 @@ window.HavenSileo = (() => {
     // A confirmation goes away when tapped.
     if (tone === 'success' || tone === 'info') el.addEventListener('click', dismiss);
     run();
+    restack(container);
   }
 
   /* ---------- 2. Tooltips: a pill that expands into a body, above or below the target ---------- */

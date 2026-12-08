@@ -237,7 +237,8 @@ function heading(_eyebrow, title, _description, action = '') {
   return `<div class="page-heading${section ? ' has-tabs' : ''}"><div class="heading-title"><h1>${section ? section.title : title}</h1></div>${section ? sectionTabs(section) : ''}${end}</div>`;
 }
 function helpButton() {
-  return '<button type="button" class="help-button" data-page-help aria-haspopup="dialog" aria-expanded="false" aria-label="About this page and keyboard shortcuts" title="Help">?</button>';
+  const keys = matchMedia('(pointer: fine)').matches && !matchMedia('(max-width:600px)').matches;
+  return `<button type="button" class="help-button" data-page-help aria-haspopup="dialog" aria-expanded="false" aria-label="About this page${keys ? ' and keyboard shortcuts' : ''}" title="Help">?</button>`;
 }
 function projectActivity(s) {
   if (s.self) return null;
